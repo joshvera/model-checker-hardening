@@ -20,9 +20,10 @@ The repository builds five checkers at pinned revisions:
 | [WarpSpec](https://github.com/praveenperera/warpspec), in Rust | `make warpspec-build` | `WARPSPEC_REV` | cargo and a C compiler |
 | [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `EVERYSTATE_REV` | cargo |
 | [tlx](https://github.com/tlaplus-x/tlx), in Rust | `make tlx-build` | `TLX_REV` | cargo and a C compiler |
+| [Spock](https://github.com/joshvera/spock), in Rust (this fork only) | `make spock-build` | `SPOCK_REV` | cargo and Python 3 |
 
 Each checker is staged under `target/checkers/<checker>-<rev12>`: a binary for
-Manyan, tla-rs, everystate and tlx, or a bundle directory for WarpSpec. To build another
+Manyan, tla-rs, everystate and tlx, or a bundle directory for WarpSpec and Spock. To build another
 revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
 
 ## 2. Initializing a corpus
@@ -38,6 +39,7 @@ A file with a `[generic]` table describes the checker. The repository ships thes
 | `generic/warpspec-gpu.toml` | WarpSpec NVIDIA GPU with TLC, state invariants only |
 | `generic/everystate.toml` | everystate with TLC |
 | `generic/tlx.toml` | tlx with TLC, in `-tlc` mode with one worker |
+| `generic/spock.toml` | Spock with TLC, state invariants only, through a translation of `{ir}` |
 
 Name one at `init`:
 

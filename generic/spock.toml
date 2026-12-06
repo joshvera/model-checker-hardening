@@ -1,0 +1,23 @@
+# Spock, compared with TLC as the generic checker (ADR 0033). joshvera's fork only. Build it,
+# then name this file at init:
+#
+#   make spock-build
+#   ./bin/fuzztla init --how=pbt --corpus corpus-spock --generic generic/spock.toml
+#
+# Spock reads no TLA+: spock_tlc.py (joshvera/spock redteam/fuzztla) translates the module's
+# typed JSON IR to Spock, runs `spock check`, and answers with TLC's exit statuses and
+# statistics line. The translation covers invariants only, without Apalache.tla, Variants.tla
+# or fairness. Where no systemd user manager runs (macOS, CI), set [workflow.generic]
+# max_heap_mb = 0; the wrapper limits spock's memory itself (SPOCK_FUZZ_MEM_MB, default 4096).
+#
+# init copies the bundle into the corpus's tools/. Keep its revision in step with SPOCK_REV in
+# the Makefile.
+[generic]
+name = "Spock"
+compatibility = "tlc"
+executable = "../target/checkers/spock-7db83ce2f4e1/spock_tlc.py"
+files = ["../target/checkers/spock-7db83ce2f4e1/tla2spock.py", "../target/checkers/spock-7db83ce2f4e1/spock", "../target/checkers/spock-7db83ce2f4e1/VERSION"]
+arguments = ["{ir}", "{config}"]
+apalache = false
+fairness = false
+properties = false
