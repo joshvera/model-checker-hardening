@@ -13,6 +13,7 @@ WARPSPEC_REPO ?= https://github.com/praveenperera/warpspec
 WARPSPEC_REV ?= 6ba9097e5be6f13ccf717d711c2acc7022a17bef
 EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
 TLX_REPO ?= https://github.com/tlaplus-x/tlx
+SPOCK_REPO ?= https://github.com/joshvera/spock
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
 CHECKERS_DIR ?= target/checkers
 # A release tag of the tlc-build workflow, tlc-YYYYMMDD-<sha12>.
@@ -27,9 +28,12 @@ TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
 EVERYSTATE_REV ?= d29a5f40b0c0f05a664d0fda877342ef8fb05564
 # The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development.
 TLX_REV ?= 1140ecb59284e7bcf90ef01e6cfbb383d6aa0450
+# The Spock revision that spock-build builds (ADR 0033; joshvera's fork only): a commit of
+# joshvera/spock that has redteam/fuzztla.
+SPOCK_REV ?= adea6928c7cdf185ab1494d12a1a410197fca3ac
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
-	manyan-build tla-rs-build everystate-build tlx-build warpspec-build architecture user-manual
+	manyan-build tla-rs-build everystate-build tlx-build warpspec-build spock-build architecture user-manual
 
 compile:
 	$(MVN) compile
@@ -164,6 +168,19 @@ everystate-build:
 # (ADR 0033). Needs git, cargo and a C compiler.
 tlx-build:
 	$(call build-rust-checker,tlx,$(TLX_REPO),$(TLX_REV),tlx)
+
+# Builds Spock at SPOCK_REV as a bundle in $(CHECKERS_DIR)/spock-<rev12>: spock, and its
+# redteam/fuzztla wrapper and translator, which turn FuzzTLA's typed IR into Spock and answer
+# as TLC (generic/spock.toml). Needs git, cargo and Python 3.
+spock-build:
+	@set -eu; \
+	$(call checkout-checker,spock,$(SPOCK_REPO),$(SPOCK_REV)) \
+	$(RUST_CHECKER_BUILD) -p spock-cli --bin spock; \
+	bundle=$(CHECKERS_DIR)/spock-$$(printf %.12s $$rev); \
+	mkdir -p $$bundle; \
+	cp $$src/target/release/spock $$src/redteam/fuzztla/spock_tlc.py $$src/redteam/fuzztla/tla2spock.py $$bundle/; \
+	printf 'commit %s\n' $$rev > $$bundle/VERSION; \
+	echo "Spock $$rev in $$bundle"
 
 # Builds both WarpSpec executables as a portable bundle for the generic checker.
 warpspec-build:
