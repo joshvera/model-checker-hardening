@@ -606,6 +606,9 @@ async function executePlan(github, owner, repo, operations, core) {
 async function synchronize({ github, context, core }) {
   const findings = loadFindings();
   const { owner, repo } = context.repo;
+  if (`${owner}/${repo}` === "tlaplus/model-checker-hardening") {
+    throw new Error("joshvera's fork never files findings on tlaplus/model-checker-hardening");
+  }
   const issues = await github.paginate(
     github.rest.issues.listForRepo,
     versionedRequest({
