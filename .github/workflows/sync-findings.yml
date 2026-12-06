@@ -40,8 +40,11 @@ jobs:
       - name: Test finding synchronization
         run: node --test .github/scripts/sync-findings.test.cjs
 
+  # This fork (joshvera) runs its own campaigns. The sync files issues on the repository that
+  # runs it (context.repo), never another; the condition keeps it to this fork by name, so a
+  # copy elsewhere, or a change to the script, can't file on tlaplus/model-checker-hardening.
   sync:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.repository == 'joshvera/model-checker-hardening'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
