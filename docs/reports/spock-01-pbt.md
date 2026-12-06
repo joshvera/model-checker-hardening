@@ -79,7 +79,7 @@ lists the rules.
 
 ## Next
 
-- Long campaigns with a persistent corpus on a larger machine, starting at Spock `adea692`.
+- Long campaigns with a persistent corpus on a larger machine, starting at Spock `7db83ce` (test-generation after PR 54).
 - Widen the fragment once the invariant-only corpus stays clean: temporal properties and
   fairness map to Spock's `properties` and `fairness`.
 - Spock-specific defects go to `findings/spock/`; intended Spock-vs-TLC differences to

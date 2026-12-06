@@ -30,7 +30,7 @@ EVERYSTATE_REV ?= d29a5f40b0c0f05a664d0fda877342ef8fb05564
 TLX_REV ?= 1140ecb59284e7bcf90ef01e6cfbb383d6aa0450
 # The Spock revision that spock-build builds (ADR 0033; joshvera's fork only): a commit of
 # joshvera/spock that has redteam/fuzztla.
-SPOCK_REV ?= adea6928c7cdf185ab1494d12a1a410197fca3ac
+SPOCK_REV ?= 7db83ce2f4e1ceb82f68638d13335de39d90e78b
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
 	manyan-build tla-rs-build everystate-build tlx-build warpspec-build spock-build architecture user-manual

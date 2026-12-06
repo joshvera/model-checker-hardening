@@ -15,8 +15,8 @@
 [generic]
 name = "Spock"
 compatibility = "tlc"
-executable = "../target/checkers/spock-adea6928c7cd/spock_tlc.py"
-files = ["../target/checkers/spock-adea6928c7cd/tla2spock.py", "../target/checkers/spock-adea6928c7cd/spock", "../target/checkers/spock-adea6928c7cd/VERSION"]
+executable = "../target/checkers/spock-7db83ce2f4e1/spock_tlc.py"
+files = ["../target/checkers/spock-7db83ce2f4e1/tla2spock.py", "../target/checkers/spock-7db83ce2f4e1/spock", "../target/checkers/spock-7db83ce2f4e1/VERSION"]
 arguments = ["{ir}", "{config}"]
 apalache = false
 fairness = false
