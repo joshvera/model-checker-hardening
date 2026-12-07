@@ -25,6 +25,8 @@
 #   literals), partial operators beyond the literal shapes, apalache-cli-001's non-existing variant
 #   option and z3 UNKNOWN, tlc-007's pair of errors, and apalache-bmc-024 beyond the literal
 #   shapes of choose-literal-without-witness: a CHOOSE whose predicate is false at run time.
+# - initial-state-order-error-or-violation: which of an error or a violation a checker meets
+#   first depends on its order on initial states (for TLC, SANY's interning order), not on a shape.
 # - Frequent operators whose defect depends on the operand values: order-sensitive-set-fold (the
 #   combinator's order sensitivity) and tlc-004 (a CHOOSE over a set of 10^5 functions; the large
 #   sets it needs are caught by powerset, function-set-expansion and integer-range).

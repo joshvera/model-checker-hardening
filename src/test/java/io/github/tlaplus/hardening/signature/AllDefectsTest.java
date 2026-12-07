@@ -37,6 +37,7 @@ class AllDefectsTest {
             "conformance/constant-false-invariant.md",
             "conformance/constant-property-tlc-rejects.md",
             "conformance/empty-function-set.md",
+            "conformance/initial-state-order-error-or-violation.md",
             "conformance/label-inside-except.md",
             "conformance/lazy-function-constructor.md",
             "conformance/let-operand-grouping.md",
