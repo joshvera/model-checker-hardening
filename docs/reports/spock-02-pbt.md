@@ -61,7 +61,8 @@ in the second and third rows: Spock skipped an evaluation that TLC performs.
 
 ## Remaining disagreements
 
-1. **Order of initial states** (`7f095de8`, `b670e514`, `54565034`). The invariant fails with
+1. **Order of initial states** (`7f095de8`, `b670e514`, `54565034`;
+   [conformance note](../../conformance/initial-state-order-error-or-violation.md)). The invariant fails with
    an evaluation error in one initial state and is FALSE in another. TLC checked the violating
    state first and reports a counterexample. Spock checked the failing state first and reports
    `spec_eval`. Both verdicts are consistent with TLA<sup>+</sup>; they differ only in which
@@ -84,5 +85,4 @@ in the second and third rows: Spock skipped an evaluation that TLC performs.
 
 - Rerun at the translator in PR 79, then grow the corpus to 500,000 to 1,000,000 entries.
   That is the scale of upstream's Manyan and everystate campaigns.
-- Record the order difference under `conformance/`, and give the triager a signature for
-  aggregator disagreements caused by apalache-printer-009.
+- Give the triager a signature for aggregator disagreements caused by apalache-printer-009.
