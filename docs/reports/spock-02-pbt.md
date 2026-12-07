@@ -29,7 +29,7 @@ disagreement comes from one of three sources: a Spock defect, a translator defec
 | Workers | `MAX_CPUS=3`: tlc 1, generic 3, `run --max-cpus=3` |
 | TLC | `TLC2 Version 2026.12.06.053005 (rev: ee917f6)` |
 | FuzzTLA | joshvera/model-checker-hardening `4db5488` (`4db5488140a07c1df9b31897fa1b9fbf920c3fdf`) |
-| Spock | joshvera/spock `2531072` (`25310722c6ddab8d40f0e642f0ebe2f0bf39b8cd`), `--profile gate`, Rust 1.97.1; rechecks with the same binary and the translator at `d9095a5` |
+| Spock | joshvera/spock `2531072` (`25310722c6ddab8d40f0e642f0ebe2f0bf39b8cd`), `--profile gate`, Rust 1.97.1; rechecks with the same binary and the translator at `8a1e789` |
 | Apalache | not run |
 | Machine | Apple M4 Max, 16 cores, 128 GiB; OpenJDK 25.0.5.1 |
 | Run | 2026-12-07 01:18 to 04:58 UTC, `redteam/fuzztla/run-local.sh 100000`, seed 7999367159882842052, 99 generations |
@@ -54,7 +54,7 @@ IR test cases cover them.
 | Every binder domain of `{e : x \in S, y \in T}`, every factor of `S \X T`, and every domain of `[x \in S, y \in T \|-> e]` is evaluated, even after an empty one | 8 |
 | `DOMAIN [x \in S \|-> e]` builds the function, evaluating `e` at every `x` | 3 |
 | `<<[x \in S \|-> e], ...>>[i]` evaluates `e` only if `i` picks that function | 1 |
-| `(-1)^1692523605` and `1^5043575` (Spock crashes: one recursive call per unit of the exponent hit the 100,000-call limit) | 2 crashes |
+| `(-1)^1692523605` and `1^5043575` (Spock crashes: one recursive call per unit of the exponent hit the 100,000-call limit; TLC, run on them afterwards, errors in both, and so does Spock now) | 2 crashes |
 
 Entries that TLC errors on and Spock passes are the soundness-relevant kind. All of them were
 in the second and third rows: Spock skipped an evaluation that TLC performs.
