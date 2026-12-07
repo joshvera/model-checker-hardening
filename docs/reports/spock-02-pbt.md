@@ -16,7 +16,7 @@ disagreement comes from one of three sources: a Spock defect, a translator defec
 - **Five remain.**
   - Three are an order difference between initial states.
   - One is a value the translator cannot express.
-  - One is a FuzzTLA printer bug that makes TLC check a different module from the IR.
+  - One is the known printer defect [`apalache-printer-009`](../../findings/apalache-printer/apalache-printer-009.md), which makes TLC check a different module from the IR.
 - **Spock is cheap here.** Its summed worker time was 2 h 12 min, against TLC's 7 h 40 min.
   That includes translation, which runs in Python for each entry.
 
@@ -69,16 +69,19 @@ in the second and third rows: Spock skipped an evaluation that TLC performs.
 2. **`{Int}` as a set element** (`0b4ee514`). `\E p \in { e : m \in {Int}, n \in {1, 2, 3} }`
    with `m` unused. TLC holds `Int` as a value. Spock's sets are finite, so the translator
    fails there.
-3. **FuzzTLA prints a nested CASE without parentheses** (`327929dd`). The IR has
+3. **A nested CASE printed without parentheses** (`327929dd`): the open finding
+   [`apalache-printer-009`](../../findings/apalache-printer/apalache-printer-009.md). The IR has
    `CASE p -> (CASE q -> a [] r -> b) [] FALSE -> FALSE [] OTHER -> FALSE`. The printed module
    leaves out the parentheses. SANY therefore attaches the trailing arms to the inner CASE, and
    TLC errors with "Attempted to evaluate a CASE with no conditions true" (line 2794 of the
    module). Spock follows the IR and reports a counterexample. Every checker that reads the IR
-   rather than the printed module would disagree with TLC here.
+   rather than the printed module would disagree with TLC here. The triager marked the entry
+   `NEW`: the signatures for apalache-printer-009 match the parser failure it can cause (a
+   label under a `CHOOSE`), but not an aggregator disagreement.
 
 ## Next
 
 - Rerun at the translator in PR 79, then grow the corpus to 500,000 to 1,000,000 entries.
   That is the scale of upstream's Manyan and everystate campaigns.
-- Record the order difference and the printer bug under `conformance/` and `findings/` once
-  the reporting route for the printer bug is settled.
+- Record the order difference under `conformance/`, and give the triager a signature for
+  aggregator disagreements caused by apalache-printer-009.
