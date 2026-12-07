@@ -15,7 +15,7 @@ disagreement comes from one of three sources: a Spock defect, a translator defec
   locate each error.
 - **Five remain.**
   - Three are an order difference between initial states.
-  - One is a value the translator cannot express.
+  - One is a value Spock cannot express; the translator now refuses it.
   - One is the known printer defect [`apalache-printer-009`](../../findings/apalache-printer/apalache-printer-009.md), which makes TLC check a different module from the IR.
 - **Spock is cheap here.** Its summed worker time was 2 h 12 min, against TLC's 7 h 40 min.
   That includes translation, which runs in Python for each entry.
@@ -67,8 +67,9 @@ in the second and third rows: Spock skipped an evaluation that TLC performs.
    `spec_eval`. Both verdicts are consistent with TLA<sup>+</sup>; they differ only in which
    state each tool checks first.
 2. **`{Int}` as a set element** (`0b4ee514`). `\E p \in { e : m \in {Int}, n \in {1, 2, 3} }`
-   with `m` unused. TLC holds `Int` as a value. Spock's sets are finite, so the translator
-   fails there.
+   with `m` unused. TLC holds `Int` as a value. Spock's sets are finite, so it cannot, and the
+   translator failed there: a wrong answer on our side. The translator now refuses such a
+   module (exit 1, a generic-checker crash the aggregator does not compare).
 3. **A nested CASE printed without parentheses** (`327929dd`): the open finding
    [`apalache-printer-009`](../../findings/apalache-printer/apalache-printer-009.md). The IR has
    `CASE p -> (CASE q -> a [] r -> b) [] FALSE -> FALSE [] OTHER -> FALSE`. The printed module
