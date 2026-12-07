@@ -55,6 +55,5 @@ Inv == x = "never"
 ====
 ```
 
-TLC reports `x = ""` (exit 12). Without `Early`, `"q"` is interned first, and TLC reports
-`x = "q"`. In the same way, after `Early == <<"zz", "qq">>`, TLC prints `{"qq", "zz", "mm"}`
+TLC reports `x = ""` (exit 12), the state of the string interned first. In the same way, after `Early == <<"zz", "qq">>`, TLC prints `{"qq", "zz", "mm"}`
 as `{"zz", "qq", "mm"}`.
