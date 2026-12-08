@@ -630,12 +630,10 @@ class Translator:
             test = self.membership(None, s, env, ctx, xs=x)
             lets = ""
             if s["kind"] == "OperEx" and s["oper"] == "SET_ENUM":
-                # TLC evaluates the enumeration's elements even when dom is empty, and sorting
-                # Int with another element is an error; {Int} alone errors only on a test.
+                # TLC evaluates the enumeration's elements even when dom is empty; testing an
+                # element of dom against Int is an error (see membership).
                 finite = [e for e in s["args"] if not is_infinite(e)]
                 lets = "".join(f"let {self.new_name('v')} = {self.expr(e, env, ctx)}; " for e in finite)
-                if len(s["args"]) > 1:
-                    return f"{{ let {x} = {d}; {lets}{self.fail(parse_type(dom['type']))} }}"
         else:
             # TLC evaluates both operands, so an error in s shows even when dom is empty.
             v = self.new_name("t")
