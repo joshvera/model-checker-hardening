@@ -53,7 +53,14 @@ jobs:
         run: mvn -B -q -DskipTests package && ./bin/fuzztla --version
       - name: Build spock
         if: env.MODE != 'capture'
-        run: make spock-build
+        # rust-cache restores spock-src/target before the clone, so make the directory a
+        # repository that spock-build's checkout can fetch into.
+        run: |
+          src=target/checkers/spock-src
+          if [ -d "$src" ] && [ ! -d "$src/.git" ]; then
+            git init -q "$src" && git -C "$src" remote add origin https://github.com/joshvera/spock
+          fi
+          make spock-build
       - name: Translator tests, end to end
         if: env.MODE != 'capture'
         run: SPOCK=$(ls -d target/checkers/spock-[0-9a-f]*/spock | head -1) python3 -m unittest discover -s script/spock/tests -v
