@@ -1,6 +1,6 @@
 """crashes.py DIR: fail when a Spock crash in a campaign is neither a refusal nor a timeout.
 
-DIR holds `fuzztla print --envelope` outputs (*.envelope) of the 02gen-crash entries. A
+DIR is a corpus's 02gen-crash directory, which holds each crash's diagnostic (*.stacktrace). A
 refusal (`Spock translation: unsupported: ...`, exit 1) marks a module outside the
 translated fragment, and a timeout a module too big for the budget; anything else is a
 crash of the translator, the wrapper or Spock, which a campaign must not hide."""
@@ -15,7 +15,7 @@ def unexpected(text):
 
 
 def main(directory):
-    bad = sorted(p.stem for p in pathlib.Path(directory).glob("*.envelope") if unexpected(p.read_text()))
+    bad = sorted(p.stem for p in pathlib.Path(directory).glob("*.stacktrace") if unexpected(p.read_text()))
     for h in bad:
         print(f"unexpected Spock crash: {h}")
     return 1 if bad else 0

@@ -35,7 +35,8 @@ if [ "$mode" != capture ]; then
   python3 -m pip install -q -r "$mch/script/requirements.txt" >/dev/null 2>&1 || true
   python3 "$mch/script/triager.py" "$corpus" || true
   cp "$corpus"/*triage.csv "$corpus/differ/" 2>/dev/null || true
-  python3 "$here/crashes.py" "$corpus/differ/02gen-crash" || status=1
+  cp "$corpus"/02gen-crash/*.stacktrace "$corpus/differ/02gen-crash/" 2>/dev/null || true
+  python3 "$here/crashes.py" "$corpus/02gen-crash" || status=1
 fi
 # Artifacts don't reach every reader, so on CI the log carries them too, as a base64 tarball.
 if [ -z "${CI:-}" ]; then

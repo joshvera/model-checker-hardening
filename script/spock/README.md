@@ -13,7 +13,7 @@ for `generic/spock.toml`.
 | `tla2spock.py` | FuzzTLA's typed JSON IR (`{ir}`) to a `.spock` spec |
 | `spock_tlc.py` | the generic checker: translate, `spock check --json --workers 1`, TLC's exit statuses and statistics line |
 | `campaign.sh` | init a corpus with Spock vs TLC, run it, print the disagreements (TLA+ and IR) and triage them; fails on an unexpected Spock crash |
-| `crashes.py` | that check: a Spock crash other than a refusal or a timeout |
+| `crashes.py` | that check: a Spock crash other than a refusal or a timeout, read from each crash's `.stacktrace` |
 | `run-local.sh` | build FuzzTLA and spock, then run `campaign.sh`, on a Mac or any big machine |
 | `configure.py` | the campaign's settings in a fresh corpus's `config.toml` |
 | `capture.sh`, `capture.toml` | a stand-in checker that keeps FuzzTLA's inputs, for developing the translator |
