@@ -76,7 +76,10 @@ operator, LET and LAMBDA where it is applied and keeps TLC's semantics where Spo
   the right side of `\`, and in `IsFiniteSet` (FALSE). When the filtering side is empty, the
   other is still evaluated, as TLC does, so an error in it shows. Elsewhere they are an error,
   as in TLC.
+  Testing membership in an enumeration that holds one (`x \in {Int, S}`) is an error, as TLC's
+  comparison of a value with `Int` is; so is building `S \intersect {Int, T}`.
   As a value TLC can hold, they are refused (exit 1, unsupported): a set element (`{Int}`),
+  `Int \union S`,
   the element in `Int \in S`, the left side of `Int \subseteq S`, a variable's value
   (`x' = Int`), and a function over them (`[x \in Int |-> e]`) other than one applied at once.
   Spock's types aren't values and its sets and maps are finite, so there is no port.

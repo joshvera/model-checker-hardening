@@ -418,6 +418,9 @@ class Translator:
                 return f"(all {x} in {P(0)} {{ {test} }})"
             return f"({P(0)} <= {P(1)})"
         if o == "SET_UNION2":
+            if is_infinite(a[0]) or is_infinite(a[1]):
+                # TLC holds Int \union S as a lazy value.
+                raise Unsupported("Int, Nat or STRING as a value")
             return f"({P(0)} | {P(1)})"
         if o == "SET_INTERSECT":
             # TLC enumerates the left set (the right one if only that is enumerable) and tests
@@ -627,12 +630,12 @@ class Translator:
             test = self.membership(None, s, env, ctx, xs=x)
             lets = ""
             if s["kind"] == "OperEx" and s["oper"] == "SET_ENUM":
-                # TLC evaluates the enumeration's elements even when dom is empty.
+                # TLC evaluates the enumeration's elements even when dom is empty, and sorting
+                # Int with another element is an error; {Int} alone errors only on a test.
                 finite = [e for e in s["args"] if not is_infinite(e)]
-                if finite:
-                    v = self.new_name("t")
-                    lets = f"let {v} = {{{', '.join(self.expr(e, env, ctx) for e in finite)}}}; "
-                    test = f"({x} in {v})"
+                lets = "".join(f"let {self.new_name('v')} = {self.expr(e, env, ctx)}; " for e in finite)
+                if len(s["args"]) > 1:
+                    return f"{{ let {x} = {d}; {lets}{self.fail(parse_type(dom['type']))} }}"
         else:
             # TLC evaluates both operands, so an error in s shows even when dom is empty.
             v = self.new_name("t")
@@ -650,12 +653,12 @@ class Translator:
             if k == "TlaNatSet":
                 return f"({xs} >= 0)"
         if s["kind"] == "OperEx" and s["oper"] == "SET_ENUM" and any(is_infinite(e) for e in s["args"]):
-            # x is a finite set here (an element of a set Spock can build), so it is none of the
-            # infinite elements.
+            # TLC compares x with Int, which is an error ("Attempted to compare overridden value
+            # Int with non-overridden value"), after evaluating x and the other elements.
             finite = [e for e in s["args"] if not is_infinite(e)]
-            if not finite:
-                return f"({xs} != {xs})"
-            return f"({xs} in {{{', '.join(self.expr(e, env, ctx) for e in finite)}}})"
+            lets = "".join(f"let {self.new_name('v')} = {self.expr(e, env, ctx)}; " for e in finite)
+            v = self.new_name("x")
+            return f"{{ let {v} = {xs}; {lets}{self.fail(('Bool',))} }}"
         if s["kind"] == "OperEx" and s["oper"] == "SET_POWERSET":
             # TLC tests x \in SUBSET S as x \subseteq S, without building SUBSET S.
             return f"({xs} <= {self.paren(self.expr(s['args'][0], env, ctx))})"
