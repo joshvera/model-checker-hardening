@@ -1,0 +1,72 @@
+# Spock as the generic checker (script/spock, joshvera's fork only): the translator's tests and a
+# 200-entry smoke campaign, Spock vs TLC, when a change touches it. Real campaigns run on a big
+# machine (script/spock/run-local.sh); their reports are docs/reports/spock-NN-pbt.md.
+name: Spock
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "capture (keep generated inputs) or campaign"
+        default: campaign
+      entries:
+        description: max_entries of the campaign
+        default: "200"
+  pull_request:
+    branches: [main]
+    paths: [script/spock/**, generic/spock.toml, Makefile, .github/workflows/spock.yml]
+  push:
+    branches: [main]
+    paths: [script/spock/**, generic/spock.toml, Makefile, .github/workflows/spock.yml]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  MODE: ${{ inputs.mode || 'campaign' }}
+  ENTRIES: ${{ inputs.entries || '200' }}
+
+jobs:
+  spock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - uses: dtolnay/rust-toolchain@stable
+        if: env.MODE != 'capture'
+      - uses: Swatinem/rust-cache@v2
+        if: env.MODE != 'capture'
+        with:
+          workspaces: target/checkers/spock-src
+      - name: Translator tests
+        run: python3 -m unittest discover -s script/spock/tests -v
+      - name: Build FuzzTLA
+        run: mvn -B -q -DskipTests package && ./bin/fuzztla --version
+      - name: Build spock
+        if: env.MODE != 'capture'
+        run: make spock-build
+      - name: Translator tests, end to end
+        if: env.MODE != 'capture'
+        run: SPOCK=$(ls -d target/checkers/spock-[0-9a-f]*/spock | head -1) python3 -m unittest discover -s script/spock/tests -v
+      - name: Campaign
+        run: script/spock/campaign.sh "$PWD/corpus" "$MODE" "$ENTRIES"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spock-${{ env.MODE }}
+          path: |
+            corpus/summary.txt
+            corpus/*triage.csv
+            corpus/config.toml
+            corpus/differ/
+            capture/
+          if-no-files-found: warn
