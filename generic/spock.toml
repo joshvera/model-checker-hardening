@@ -4,7 +4,7 @@
 #   make spock-build
 #   ./bin/fuzztla init --how=pbt --corpus corpus-spock --generic generic/spock.toml
 #
-# Spock reads no TLA+: spock_tlc.py (joshvera/spock redteam/fuzztla) translates the module's
+# Spock reads no TLA+: spock_tlc.py (script/spock) translates the module's
 # typed JSON IR to Spock, runs `spock check`, and answers with TLC's exit statuses and
 # statistics line. The translation covers invariants only, without Apalache.tla, Variants.tla
 # or fairness. Where no systemd user manager runs (macOS, CI), set [workflow.generic]
@@ -15,8 +15,8 @@
 [generic]
 name = "Spock"
 compatibility = "tlc"
-executable = "../target/checkers/spock-7db83ce2f4e1/spock_tlc.py"
-files = ["../target/checkers/spock-7db83ce2f4e1/tla2spock.py", "../target/checkers/spock-7db83ce2f4e1/spock", "../target/checkers/spock-7db83ce2f4e1/VERSION"]
+executable = "../target/checkers/spock-07d728b24dd8/spock_tlc.py"
+files = ["../target/checkers/spock-07d728b24dd8/tla2spock.py", "../target/checkers/spock-07d728b24dd8/spock", "../target/checkers/spock-07d728b24dd8/VERSION"]
 arguments = ["{ir}", "{config}"]
 apalache = false
 fairness = false
