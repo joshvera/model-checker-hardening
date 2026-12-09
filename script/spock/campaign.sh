@@ -27,6 +27,11 @@ for d in $dirs; do
     [ "$mode" = capture ] && continue
     "$mch/bin/fuzztla" print --corpus "$corpus" --apalache-ir "$f" > "$corpus/differ/$d/$h.json" 2>/dev/null || true
     "$mch/bin/fuzztla" print --corpus "$corpus" --envelope "$f" > "$corpus/differ/$d/$h.envelope" 2>&1 || true
+    # The known-defect shapes of the module, which shapes.py reads for printer defects.
+    if [ "$d" = 03aggregator-fail ]; then
+      "$mch/bin/fuzztla" print --corpus "$corpus" --known-defects "$mch/signatures/all-defects.toml" "$f" \
+        > "$corpus/differ/$d/$h.known" 2>&1 || true
+    fi
   done
 done
 status=0
@@ -35,6 +40,8 @@ if [ "$mode" != capture ]; then
   python3 -m pip install -q -r "$mch/script/requirements.txt" >/dev/null 2>&1 || true
   python3 "$mch/script/triager.py" "$corpus" || true
   cp "$corpus"/*triage.csv "$corpus/differ/" 2>/dev/null || true
+  # Printer defects leave no diagnostic to triage: name them by the module's shape.
+  python3 "$here/shapes.py" "$corpus" || status=1
   cp "$corpus"/02gen-crash/*.stacktrace "$corpus/differ/02gen-crash/" 2>/dev/null || true
   python3 "$here/crashes.py" "$corpus/02gen-crash" || status=1
 fi
