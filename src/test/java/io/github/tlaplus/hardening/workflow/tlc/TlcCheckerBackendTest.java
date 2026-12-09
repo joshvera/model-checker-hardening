@@ -127,6 +127,55 @@ class TlcCheckerBackendTest {
         assertEquals("detail", result.diagnostic());
     }
 
+    /** findings/TLC/tlc-002.md: module errors that TLC maps to exit status 255 (ADR 0035). */
+    @ParameterizedTest
+    @ValueSource(ints = {
+        EC.TLC_MODULE_APPLY_EMPTY_SEQ, EC.TLC_MODULE_DIVISION_BY_ZERO, EC.TLC_MODULE_ARGUMENT_ERROR,
+        EC.TLC_MODULE_ARGUMENT_NOT_IN_DOMAIN, EC.TLC_MODULE_NULL_POWER_NULL, EC.TLC_MODULE_OVERFLOW,
+        EC.TLC_MODULE_COMPUTING_CARDINALITY, EC.TLC_MODULE_ONE_ARGUMENT_ERROR,
+        EC.TLC_MODULE_APPLYING_TO_WRONG_VALUE, EC.TLC_MODULE_VALUE_JAVA_METHOD_OVERRIDE
+    })
+    void classifiesAModuleErrorCodeAsAFailure(int errorCode) {
+        assertEquals(EC.ExitStatus.ERROR, EC.ExitStatus.errorConstantToExitStatus(errorCode));
+
+        var result = TlcOutcomeClassifier.classifyErrorCode(errorCode, "detail");
+
+        assertEquals(StageOutcome.FAIL, result.outcome());
+        assertEquals(CheckerFailureCode.SPEC_EVAL, result.failureCode().orElseThrow());
+    }
+
+    @Test
+    void leavesOtherGeneralErrorsACrash() {
+        var result = TlcOutcomeClassifier.classifyErrorCode(EC.GENERAL, "detail");
+
+        assertEquals(StageOutcome.CRASH, result.outcome());
+    }
+
+    @Test
+    void classifiesHeadOfTheEmptySequenceInNextAsAFailure(@TempDir Path directory) throws Exception {
+        var scratch = Files.createDirectory(directory.resolve("scratch"));
+        var source = """
+                ---- MODULE FuzzInput ----
+                EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+                VARIABLE exprValue
+                Init == exprValue = 0
+                Next == exprValue' = Head(<<>>)
+                Inv == TRUE
+                Fairness == TRUE
+                Spec == Init /\\ [][Next]_exprValue /\\ Fairness
+                Prop == TRUE
+                Liveness == Fairness => Prop
+                ====
+                """;
+
+        var result = TlcCheckerBackend.check(scratch, List.of(), new ToolInput(source, 0),
+                new TlcSettings(CONFIG, SeedConfig.derive(0)), TIMEOUT);
+
+        assertEquals(StageOutcome.FAIL, result.outcome(), result.diagnostic());
+        assertEquals(CheckerFailureCode.SPEC_EVAL, result.failureCode().orElseThrow());
+        assertTrue(result.diagnostic().contains("mapped to exit status 255"), result.diagnostic());
+    }
+
     @Test
     void classifiesAnUndefinedHeadAsSpecificationEvaluationFailure(
             @TempDir Path directory) throws Exception {

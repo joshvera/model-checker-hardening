@@ -34,7 +34,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
-import java.util.regex.Pattern;
 import org.apalache_mc.tla.jir.TlaExpressions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -50,13 +49,6 @@ class GraphModuleCheckersTest {
     /** Apalache type-checks a module in seconds; the bound only has to catch a hang. */
     private static final CheckerStageConfig CONFIG = new CheckerStageConfig(10, 120, 1024, 1);
     private static final List<CorpusStage> CHECKERS = List.of(CorpusStage.TLC, CorpusStage.APALACHE);
-    /**
-     * The open finding findings/TLC/tlc-002.md: TLC reports an evaluation error raised in a
-     * standard-module operator, such as {@code x % 0} in Next, under a TLC_MODULE_* constant
-     * that exits 255, which the workflow records as a crash. Deep spines reach such errors often.
-     */
-    private static final Pattern KNOWN_TLC_CRASH =
-            Pattern.compile("TLC error code 21(69|7\\d|8\\d) mapped to exit status 255");
     /** The shortest distance of a sampled reachable target, so the checkers unroll deep spines. */
     private static final int DEEP = 10;
 
@@ -114,10 +106,6 @@ class GraphModuleCheckersTest {
                         var result = worker.check(new ToolInput(backend.renderer().apply(artifact), artifact.request()));
                         var context = stage.displayName() + " on " + graph.graph() + " with target " + graph.target()
                                 + ": " + result.diagnostic();
-                        if (result.outcome() == StageOutcome.CRASH && stage == CorpusStage.TLC
-                                && KNOWN_TLC_CRASH.matcher(result.diagnostic()).find()) {
-                            continue;
-                        }
                         assertNotEquals(StageOutcome.CRASH, result.outcome(), context);
                         if (result.outcome() == StageOutcome.FAIL) {
                             continue;

@@ -6,6 +6,11 @@ import io.github.tlaplus.hardening.common.Key;
 import io.github.tlaplus.hardening.common.Role;
 import io.github.tlaplus.hardening.workflow.worker.StageOutcome;
 import io.github.tlaplus.hardening.workflow.worker.ToolResult;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.stream.Collectors;
 import tlc2.output.EC;
 
 /**
@@ -21,14 +26,35 @@ public final class TlcOutcomeClassifier {
      */
     static final String INTEGER_TOO_BIG = "TLC can't handle a number this big.";
 
+    /**
+     * Every {@code EC.TLC_MODULE_*} constant: the errors a standard-module operator raises, such as
+     * {@code Head(<<>>)} or {@code x % 0}. TLC maps most of them to the general exit status 255,
+     * although each is an evaluation failure (findings/TLC/tlc-002.md, ADR 0035). Read from
+     * {@link EC} so that a constant a later TLC adds is covered without an allowlist.
+     */
+    static final Set<Integer> MODULE_ERRORS = Arrays.stream(EC.class.getFields())
+            .filter(field -> field.getName().startsWith("TLC_MODULE_"))
+            .filter(field -> Modifier.isStatic(field.getModifiers()) && field.getType() == int.class)
+            .map(TlcOutcomeClassifier::constant)
+            .collect(Collectors.toUnmodifiableSet());
+
     private TlcOutcomeClassifier() {}
 
     static ToolResult classifyErrorCode(int errorCode, String diagnostic) {
-        if (errorCode == EC.TLC_INTEGER_TOO_BIG) {
+        var exitStatus = EC.ExitStatus.errorConstantToExitStatus(errorCode);
+        if (errorCode == EC.TLC_INTEGER_TOO_BIG
+                || (exitStatus == EC.ExitStatus.ERROR && MODULE_ERRORS.contains(errorCode))) {
             return ToolResult.failure(CheckerFailureCode.SPEC_EVAL, diagnostic);
         }
-        return classifyExitStatus(
-                EC.ExitStatus.errorConstantToExitStatus(errorCode), diagnostic);
+        return classifyExitStatus(exitStatus, diagnostic);
+    }
+
+    private static int constant(Field field) {
+        try {
+            return field.getInt(null);
+        } catch (IllegalAccessException exception) {
+            throw new IllegalStateException("cannot read EC." + field.getName(), exception);
+        }
     }
 
     /**
