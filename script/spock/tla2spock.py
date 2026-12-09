@@ -508,6 +508,10 @@ class Translator:
         if o == "EXCEPT":
             return self.except_(a, env, ctx)
         if o == "TUPLE":
+            if any(domain_of_fun_ctor(x) for x in a):
+                # TLC takes DOMAIN [x \\in S |-> e] inside a tuple without evaluating e, but
+                # evaluates e everywhere else (DOMAIN alone, in a set, in a comparison).
+                raise Unsupported("DOMAIN of a function constructor inside a tuple")
             if t[0] == "Seq":
                 if not a:
                     return self.helper("empty_seq", t) + "()"
@@ -1070,6 +1074,21 @@ def read_cfg(text):
 
 def is_fun_ctor(e):
     return e["kind"] == "OperEx" and e["oper"] == "FUN_CTOR" and len(e["args"]) == 3
+
+
+def domain_of_fun_ctor(e):
+    """Whether e contains DOMAIN [x \\in S |-> b]."""
+    stack = [e]
+    while stack:
+        x = stack.pop()
+        if x.get("kind") == "OperEx":
+            if x["oper"] == "DOMAIN" and is_fun_ctor(x["args"][0]):
+                return True
+            stack.extend(y for y in x["args"] if isinstance(y, dict))
+        elif x.get("kind") == "LetInEx":
+            stack.append(x["body"])
+            stack.extend(d["body"] for d in x.get("decls", []) if isinstance(d, dict) and "body" in d)
+    return False
 
 
 INFINITE_SETS = ("TlaIntSet", "TlaNatSet", "TlaStrSet")

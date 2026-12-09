@@ -95,6 +95,9 @@ CASES = {
     "tuple_picks_bad": (lazy_pair(2), ERROR),
     "domain_builds": (domain_of(op("Int", "CHOOSE3", name("Int", "b"), ints(1), B(False))), ERROR),
     "domain_ok": (domain_of(I(5)), PASS),
+    # TLC skips the body under DOMAIN only inside a tuple (51d6cb83): refused
+    "domain_in_tuple": (eq(op("Set(Str)", "FUN_APP",
+                              op("Seq(Set(Str))", "TUPLE", domain_of(I(5))["args"][0]), I(1)), S1), REFUSED),
     # Int, Nat and STRING where TLC tests membership without enumerating
     # (a constant-level invariant that is FALSE is an error in TLC, so these mention step)
     "finite_nat": (op("Bool", "OR", op("Bool", "FiniteSets!IsFiniteSet", NAT), op("Bool", "GT", STEP, I(0))),
