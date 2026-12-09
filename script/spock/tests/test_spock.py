@@ -122,11 +122,21 @@ CASES = {
     "union_subset_17": (eq(op("Set(Int)", "SET_UNARY_UNION", op(SS, "SET_POWERSET", upto(17))), upto(17)), ERROR),
     "union": (eq(op("Set(Int)", "SET_UNARY_UNION", op(SS, "SET_ENUM", ints(1), upto(3), ints())), upto(3)), PASS),
     # Int as a value TLC holds: refused
-    "member_of_enum_with_int": (op("Bool", "SET_IN", ints(1, 2, 3), op(SS, "SET_ENUM", INT, ints(1, 2, 3))), PASS),
+    # comparing a value with Int is an error in TLC ("Attempted to compare overridden value Int")
+    "member_of_enum_with_int": (op("Bool", "SET_IN", ints(1, 2, 3), op(SS, "SET_ENUM", INT, ints(1, 2, 3))), ERROR),
+    "not_member_of_enum_with_int": (op("Bool", "SET_NOT_IN", op("Set(Int)", "SET_ENUM"), op(SS, "SET_ENUM", INT, ints(1))),
+                                    ERROR),
+    "cap_enum_with_int": (eq(op(SS, "SET_INTERSECT", op(SS, "SET_ENUM", ints(1)), op(SS, "SET_ENUM", INT, ints(1))),
+                             op(SS, "SET_ENUM", ints(1))), ERROR),
+    "cap_empty_enum_with_int": (eq(op(SS, "SET_INTERSECT", op(SS, "SET_ENUM"), op(SS, "SET_ENUM", INT, ints(1))),
+                                   op(SS, "SET_ENUM")), PASS),
+    "cap_int_alone_empty": (eq(op(SS, "SET_INTERSECT", op(SS, "SET_ENUM"), op(SS, "SET_ENUM", INT)),
+                               op(SS, "SET_ENUM")), PASS),
     "int_element": (eq(card(op("Set(Int)", "SET_MAP", I(1), name("Set(Int)", "m"), op(SS, "SET_ENUM", INT))), I(1)),
                     REFUSED),
     "int_in": (op("Bool", "NOT", op("Bool", "SET_IN", INT, op(SS, "SET_ENUM"))), REFUSED),
     "int_subseteq": (op("Bool", "SET_SUBSET_EQ", INT, INT), REFUSED),
+    "int_union": (op("Bool", "SET_IN", I(1), op("Set(Int)", "SET_UNION2", INT, ints(1))), REFUSED),
     "fun_over_int": (op("Bool", "SET_IN", op("(Int -> Int)", "FUN_CTOR", I(1), name("Int", "a"), INT),
                         op("Set((Int -> Int))", "SET_ENUM")), REFUSED),
 }
