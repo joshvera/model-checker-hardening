@@ -7,12 +7,7 @@ on:
       - "findings/**"
       - ".github/scripts/**"
       - ".github/workflows/sync-findings.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "findings/**"
-      - ".github/scripts/**"
-      - ".github/workflows/sync-findings.yml"
+  workflow_call:
   workflow_dispatch:
     inputs:
       max_creates:

@@ -1,0 +1,91 @@
+# Every pull request into main runs this workflow, and its last job, `required`, is the one
+# status check the main ruleset requires. It calls each suite as a reusable workflow: CI and
+# the integration tests always, the path-scoped suites when the pull request touches their
+# paths. `required` passes only when every suite passed or was skipped for its paths, so a
+# skipped suite never leaves the check pending and a failed one always blocks the merge.
+# Pushes to main still run each suite from its own `push` trigger.
+name: Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      spock: ${{ steps.filter.outputs.spock }}
+      findings: ${{ steps.filter.outputs.findings }}
+      triage: ${{ steps.filter.outputs.triage }}
+    steps:
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            spock:
+              - "script/spock/**"
+              - "generic/spock.toml"
+              - "Makefile"
+              - ".github/workflows/spock.yml"
+              - ".github/workflows/gate.yml"
+            findings:
+              - "findings/**"
+              - ".github/scripts/**"
+              - ".github/workflows/sync-findings.yml"
+              - ".github/workflows/gate.yml"
+            triage:
+              - "script/**"
+              - "findings/**"
+              - "conformance/**"
+              # The campaign report reads the export-db schema.
+              - "src/main/java/io/github/tlaplus/hardening/database/**"
+              - ".github/workflows/triage.yml"
+              - ".github/workflows/gate.yml"
+
+  ci:
+    uses: ./.github/workflows/build.yml
+
+  integration:
+    uses: ./.github/workflows/integration.yml
+
+  spock:
+    needs: changes
+    if: needs.changes.outputs.spock == 'true'
+    uses: ./.github/workflows/spock.yml
+
+  findings:
+    needs: changes
+    if: needs.changes.outputs.findings == 'true'
+    # The sync job asks for issues: write; it is skipped on pull requests, but a called
+    # workflow may not ask for more than its caller grants.
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/sync-findings.yml
+
+  triage:
+    needs: changes
+    if: needs.changes.outputs.triage == 'true'
+    uses: ./.github/workflows/triage.yml
+
+  required:
+    if: always()
+    needs: [changes, ci, integration, spock, findings, triage]
+    runs-on: ubuntu-latest
+    steps:
+      - name: every suite passed or was skipped for its paths
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success" or .result == "skipped")' > /dev/null
