@@ -1,12 +1,7 @@
 name: Sync findings
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "findings/**"
-      - ".github/scripts/**"
-      - ".github/workflows/sync-findings.yml"
+  # Pull requests and pushes to main run it through gate.yml, which holds its paths.
   workflow_call:
   workflow_dispatch:
     inputs:

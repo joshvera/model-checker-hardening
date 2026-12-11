@@ -1,17 +1,20 @@
-# Every pull request into main runs this workflow, and its last job, `required`, is the one
-# status check the main ruleset requires. It calls each suite as a reusable workflow: CI and
-# the integration tests always, the path-scoped suites when the pull request touches their
-# paths. `required` passes only when every suite passed or was skipped for its paths, so a
-# skipped suite never leaves the check pending and a failed one always blocks the merge.
-# Pushes to main still run each suite from its own `push` trigger.
+# Every pull request into main, and every push to main, runs this workflow; its last job,
+# `required`, is the one status check the main ruleset requires. It calls each suite as a
+# reusable workflow: CI and the integration tests always, the path-scoped suites when the
+# change touches their paths (listed here, the suites' only copy). `required` passes only when
+# every suite passed or was skipped for its paths, so a skipped suite never leaves the check
+# pending and a failed one always blocks the merge. On a push to main the findings suite also
+# files issues (its sync job).
 name: Gate
 
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
 
 concurrency:
-  group: gate-${{ github.event.pull_request.number }}
+  group: gate-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 permissions:
@@ -28,6 +31,7 @@ jobs:
       findings: ${{ steps.filter.outputs.findings }}
       triage: ${{ steps.filter.outputs.triage }}
     steps:
+      - uses: actions/checkout@v5
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -66,8 +70,8 @@ jobs:
   findings:
     needs: changes
     if: needs.changes.outputs.findings == 'true'
-    # The sync job asks for issues: write; it is skipped on pull requests, but a called
-    # workflow may not ask for more than its caller grants.
+    # The sync job files issues on pushes to main (it is skipped on pull requests), and a
+    # called workflow may not ask for more than its caller grants.
     permissions:
       contents: read
       issues: write

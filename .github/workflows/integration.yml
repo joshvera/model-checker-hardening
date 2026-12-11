@@ -1,8 +1,7 @@
 name: Integration tests
 
 on:
-  push:
-    branches: [main]
+  # Pull requests and pushes to main run it through gate.yml.
   workflow_call:
 
 permissions:

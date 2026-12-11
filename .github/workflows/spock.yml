@@ -12,10 +12,8 @@ on:
       entries:
         description: max_entries of the campaign
         default: "200"
+  # Pull requests and pushes to main run it through gate.yml, which holds its paths.
   workflow_call:
-  push:
-    branches: [main]
-    paths: [script/spock/**, generic/spock.toml, Makefile, .github/workflows/spock.yml]
 
 permissions:
   contents: read
