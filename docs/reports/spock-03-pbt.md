@@ -126,5 +126,9 @@ it fed an initial state that a later conjunct ruled out, so TLC passed while Spo
 - The lazy function constructor gap (item 4) is a semantic difference only for
   `DOMAIN [x \in S |-> e]` inside a tuple; the translator refuses that shape (fork PR 10).
   `f23fdd20` and `a939ad02` were not reduced, so `a939ad02` stays unexplained.
-- No campaign has run at the pinned `SPOCK_REV` or after ADR 0035, so this report says
-  nothing about that revision beyond the CI smoke.
+- Every one of the 44 entries is now a case in
+  [`script/spock/regressions`](../../script/spock/regressions/README.md), replayed in CI
+  against TLC and Spock at `SPOCK_REV`. Its `cases.tsv`, not this list, is the current count.
+- A 1,000,000-entry run at the pinned `SPOCK_REV` stopped early (a TLC worker did not start
+  within 30 s) and predates ADR 0035. Its 43 disagreements are cases too; most are not
+  explained.

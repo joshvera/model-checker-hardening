@@ -26,10 +26,12 @@ The fork adds Spock as a generic checker and nothing else:
 - one harness change, [ADR 0035](docs/decisions/0035-tlc-module-errors.md) (TLC module
   errors at exit 255 are evaluation failures).
 
-These campaigns found no defect in Spock. Every disagreement traced so far was in the
-translator, in the harness, or in an intended difference; the reports list the ones not
-yet explained. Nothing in [`findings/`](findings/) came from them, and no finding has been
-filed upstream from this fork.
+No disagreement from these campaigns has been attributed to a Spock defect, and some are
+not explained: most of them come from a fourth run of 1,000,000 entries that stopped early
+and has no report. [`script/spock/regressions`](script/spock/regressions/README.md) holds
+every disagreement with its cause, and CI replays each one against TLC and Spock. Nothing
+in [`findings/`](findings/) came from these campaigns, and no finding has been filed
+upstream from this fork.
 
 > [!TIP]
 > Read a short [blog post](https://protocols-made-fun.com/who-checks-the-model-checkers.html) or the [detailed report](https://arxiv.org/abs/2612.06013) on the tool design and findings.

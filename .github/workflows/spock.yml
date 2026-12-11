@@ -1,5 +1,7 @@
-# Spock as the generic checker (script/spock, joshvera's fork only): the translator's tests and a
-# 200-entry smoke campaign, Spock vs TLC, when a change touches it. Real campaigns run on a big
+# Spock as the generic checker (script/spock, joshvera's fork only): the translator's tests, a
+# replay of every campaign disagreement (script/spock/regressions) against TLC and Spock, and a
+# 200-entry smoke campaign, Spock vs TLC. It runs when a change touches them, and weekly, since
+# FuzzTLA's TLC is a snapshot that moves. Real campaigns run on a big
 # machine (script/spock/run-local.sh); their reports are docs/reports/spock-NN-pbt.md.
 name: Spock
 
@@ -14,10 +16,12 @@ on:
         default: "200"
   pull_request:
     branches: [main]
-    paths: [script/spock/**, generic/spock.toml, Makefile, .github/workflows/spock.yml]
+    paths: [script/spock/**, generic/spock.toml, Makefile, pom.xml, .github/workflows/spock.yml]
   push:
     branches: [main]
-    paths: [script/spock/**, generic/spock.toml, Makefile, .github/workflows/spock.yml]
+    paths: [script/spock/**, generic/spock.toml, Makefile, pom.xml, .github/workflows/spock.yml]
+  schedule:
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: read
@@ -64,6 +68,11 @@ jobs:
       - name: Translator tests, end to end
         if: env.MODE != 'capture'
         run: SPOCK=$(ls -d target/checkers/spock-[0-9a-f]*/spock | head -1) python3 -m unittest discover -s script/spock/tests -v
+      - name: Replay the campaign disagreements
+        if: env.MODE != 'capture'
+        run: |
+          python3 script/spock/regressions/replay.py --tlc target/tla2tools.jar \
+            --spock-tlc "$(ls -d target/checkers/spock-[0-9a-f]*/spock_tlc.py | head -1)"
       - name: Campaign
         run: script/spock/campaign.sh "$PWD/corpus" "$MODE" "$ENTRIES"
       - uses: actions/upload-artifact@v4
