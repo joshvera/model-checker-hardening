@@ -1,4 +1,7 @@
-"""configure.py CONFIG ENTRIES [MAX_CPUS]: set a fresh corpus's config.toml for a Spock campaign.
+"""configure.py CONFIG ENTRIES [MAX_CPUS] [SEED]: set a fresh corpus's config.toml for a Spock campaign.
+
+With SEED, the generator's seed is fixed ([seeds] generator), so CI's smoke campaign draws
+the same modules on every run and a change in its counts comes from the code, not the draw.
 
 With MAX_CPUS, every checker's workers are capped at it: `fuzztla run --max-cpus` refuses a
 config whose workers exceed the limit, and init sizes them from the machine's cores."""
@@ -6,6 +9,7 @@ import re, sys
 
 path, entries = sys.argv[1], sys.argv[2]
 max_cpus = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
+seed = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else None
 text = open(path).read()
 
 def set_key(text, table, key, value):
@@ -27,6 +31,8 @@ text = set_key(text, "workflow", "checkers", '["tlc", "generic"]')
 text = set_key(text, "workflow", "max_entries", entries)
 text = set_key(text, "workflow.generic", "max_heap_mb", "0")
 text = set_key(text, "workflow.generic", "timeout_sec", "60")
+if seed is not None:
+    text = set_key(text, "seeds", "generator", str(seed))
 if max_cpus:
     for table in ("workflow.tlc", "workflow.tlcn", "workflow.apalache", "workflow.generic"):
         m = re.search(r"(?m)^\[" + re.escape(table) + r"\]\s*$", text)

@@ -15,6 +15,7 @@ for `generic/spock.toml`.
 | `campaign.sh` | init a corpus with Spock vs TLC, run it, print the disagreements (TLA+ and IR) and triage them; fails on an unexpected Spock crash |
 | `shapes.py` | names a NEW disagreement after a printer defect when its module has that defect's shape in `signatures/all-defects.toml` (apalache-printer-009) |
 | `crashes.py` | that check: a Spock crash other than a refusal or a timeout, read from each crash's `.stacktrace` |
+| `gate.py` | fail a campaign on a NEW disagreement, or one that compared too little |
 | `run-local.sh` | build FuzzTLA and spock, then run `campaign.sh`, on a Mac or any big machine |
 | `configure.py` | the campaign's settings in a fresh corpus's `config.toml` |
 | `capture.sh`, `capture.toml` | a stand-in checker that keeps FuzzTLA's inputs, for developing the translator |
@@ -35,9 +36,11 @@ Translator gaps are fixed here. Nothing is filed on tlaplus/model-checker-harden
 Josh's say-so.
 
 GitHub Actions (`.github/workflows/spock.yml`) runs the tests and a 200-entry smoke campaign
-when a change touches this directory, `generic/spock.toml` or `SPOCK_REV`. Its disagreements
-are the `spock-campaign` artifact, and a base64 tarball between `BEGIN-TARBALL` and
-`END-TARBALL` in the Campaign step's log.
+with a fixed seed on every pull request and push to main. `gate.py` fails it on a Spock-vs-TLC
+disagreement that no finding or conformance note explains (triager label `NEW`), and when
+fewer than 180 entries agree or Spock gives fewer than 40 verdicts, so a campaign in which
+Spock refuses everything does not pass. Its disagreements are the `spock-campaign` artifact,
+and a base64 tarball between `BEGIN-TARBALL` and `END-TARBALL` in the Campaign step's log.
 
 FuzzTLA limits each checker's memory with a systemd user scope, which CI runners and macOS
 lack, so campaigns set `[workflow.generic] max_heap_mb = 0` and `spock_tlc.py` limits spock's
