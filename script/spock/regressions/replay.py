@@ -21,7 +21,15 @@ Each case names its cause (cases.tsv); the cause says what must hold:
 | `refused` | the translator refuses the entry (exit 1, `Spock translation: unsupported`) |
 | `printer-009` | Spock's verdict is the pinned one and differs from TLC's; TLC reports a CASE with no true guard; the IR has the shape of apalache-printer-009 (a CASE nested in a non-last arm) |
 | `tlc-nowarning` | Spock's verdict is the pinned one and differs from TLC's; TLC with `-nowarning` gives Spock's verdict (fork issue #9) |
-| `init-order`, `lazy-fun-ctor`, `unexplained` | Spock's verdict is the pinned one and differs from TLC's |
+| `init-order` | Spock's verdict is the pinned one and differs from TLC's; where Spock fails, TLC with `-continue` (which goes on past a violation) fails too (conformance/initial-state-order-error-or-violation.md) |
+| `tlc-next-disjunct` | Spock's verdict is the pinned one and differs from TLC's; `Next` has a disjunct `TRUE \/ e` before any primed variable is set, which TLC splits into two actions and so evaluates `e`, where Spock short-circuits |
+| `lazy-fun-ctor`, `infinite-value`, `unexplained` | Spock's verdict is the pinned one and differs from TLC's |
+
+`lazy-fun-ctor` (TLC never evaluates the body of `[x \in S |-> e]` that is not applied, for
+example in a record field that is not selected) and `infinite-value` (`Int`, `Nat` or
+`STRING` held as a value, in a tuple or a CASE arm, which the translator turns into an error
+where TLC holds it) are translator gaps found by reading the modules; nothing checks them
+beyond the pin.
 
 For every cause, TLC's verdict must be the one the campaign recorded for the entry (the
 envelope's `tlc` stage): otherwise TLC changed, or the replay does not run TLC as the campaign
@@ -48,8 +56,9 @@ CASES = HERE / "cases.tsv"
 MODULES = HERE.parents[2] / "src/main/resources/tla2sany/StandardModules"
 CFG = "SPECIFICATION Spec\nINVARIANT Inv\n"
 TIMEOUT = 300
-CAUSES = ("fixed", "refused", "printer-009", "tlc-nowarning", "init-order", "lazy-fun-ctor",
-          "unexplained")
+CAUSES = ("fixed", "refused", "printer-009", "tlc-nowarning", "init-order", "tlc-next-disjunct",
+          "lazy-fun-ctor", "infinite-value", "unexplained")
+NEXT_DISJUNCT = re.compile(r"^Next ==\n  \(\(step < 5\n {8}/\\ \(TRUE\n {10}\\/ ", re.M)
 CASE_ERROR = "Attempted to evaluate a CASE with no conditions true"
 VERDICTS = ("pass", "counterexample", "fail", "crash", "refused")
 DISTINCT = re.compile(r"(\d+) distinct states? found")
@@ -178,6 +187,10 @@ def check(case, observed):
             why.append("TLC does not report a CASE with no true guard")
     if cause == "tlc-nowarning" and extra["nowarning"] != spock_now:
         why.append(f"TLC -nowarning says {extra['nowarning']}, not Spock's {spock_now}")
+    if cause == "init-order" and "continue" in extra and extra["continue"] != "fail":
+        why.append(f"TLC -continue says {extra['continue']}: no evaluation error past the violation")
+    if cause == "tlc-next-disjunct" and not extra["disjunct"]:
+        why.append("Next has no leading TRUE \\/ disjunct")
     return why
 
 
@@ -192,6 +205,10 @@ def replay(case, jar, spock_tlc):
             extra["nowarning"] = tlc(jar, tla, work, "-nowarning")[0]
         if case["cause"] == "printer-009":
             extra["shape"] = nested_case_arm(read_ir(ir))
+        if case["cause"] == "init-order" and case["spock"] == "fail":
+            extra["continue"] = tlc(jar, tla, work, "-continue")[0]
+        if case["cause"] == "tlc-next-disjunct":
+            extra["disjunct"] = bool(NEXT_DISJUNCT.search(tla.read_text()))
     observed = (tlc_now, tlc_n, spock_now, spock_n, recorded_tlc(envelope), extra)
     detail = {"tlc": tlc_out[-600:], "spock": spock_out[-600:]}
     return case, observed, detail

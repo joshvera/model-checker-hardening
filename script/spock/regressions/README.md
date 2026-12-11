@@ -20,17 +20,20 @@ runs it on every change to `script/spock`, `SPOCK_REV` or `pom.xml` (which pins 
 - `spock-100k`: [spock-02](../../../docs/reports/spock-02-pbt.md).
 - `spock-500k`: [spock-03](../../../docs/reports/spock-03-pbt.md).
 - `spock-1m`: 1,000,000 entries at `SPOCK_REV` 07d728b, translator at 5642879. The run
-  stopped early and was never triaged; its cases were classified when they were committed.
+  stopped early and was never triaged; its cases were classified when they were committed
+  (2026-12-11).
 
 ## Causes
 
-A cause is what the replay checks, not a judgement typed in: `fixed` asserts agreement,
-`printer-009` asserts the module shape and TLC's CASE error, `tlc-nowarning` asserts that TLC
-with `-nowarning` gives Spock's verdict. `init-order`
-([conformance note](../../../conformance/initial-state-order-error-or-violation.md)),
-`lazy-fun-ctor` and `unexplained` only pin Spock's verdict, so a change in it shows. An
-`unexplained` case is a disagreement nobody has traced: it may be a translator gap, an
-intended difference, or a Spock defect.
+Where it can, a cause is something the replay checks, not a judgement typed in: `fixed`
+asserts agreement; `printer-009` the module shape and TLC's CASE error; `tlc-nowarning` that
+TLC with `-nowarning` gives Spock's verdict; `init-order`
+([conformance note](../../../conformance/initial-state-order-error-or-violation.md)) that
+TLC with `-continue` fails where Spock does; `tlc-next-disjunct` the `TRUE \/ e` disjunct
+TLC splits into its own action. `lazy-fun-ctor` and `infinite-value` are translator gaps
+found by reading the modules, and `unexplained` is a disagreement nobody has traced (a
+translator gap, an intended difference, or a Spock defect); these only pin Spock's verdict, so
+a change in it shows.
 
 When a change to the translator or Spock moves a case, the replay fails. Record the new
 outcome in `cases.tsv` (`--observe OUT.tsv` writes what was seen) together with the change.

@@ -59,6 +59,17 @@ class Check(unittest.TestCase):
         self.assertTrue(replay.check(c, observed("pass", "fail", nowarning="pass")))
 
 
+    def test_init_order_needs_tlc_to_fail_past_the_violation(self):
+        c = case("init-order", "fail")
+        self.assertEqual(replay.check(c, observed("counterexample", "fail", **{"continue": "fail"})), [])
+        self.assertTrue(replay.check(c, observed("counterexample", "fail", **{"continue": "pass"})))
+
+    def test_next_disjunct_needs_the_shape(self):
+        c = case("tlc-next-disjunct", "counterexample")
+        self.assertEqual(replay.check(c, observed("fail", "counterexample", disjunct=True)), [])
+        self.assertTrue(replay.check(c, observed("fail", "counterexample", disjunct=False)))
+
+
 class Shape(unittest.TestCase):
     def test_nested_case_in_a_non_last_arm(self):
         inner = oper("CASE", name("g"), name("v"))
