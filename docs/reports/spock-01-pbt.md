@@ -10,7 +10,7 @@ them. Spock campaigns are numbered `spock-NN` so they never collide with upstrea
 
 ## Summary
 
-- **No Spock defect found.** Five campaigns of 200 and 1,000 entries. Every disagreement was
+- **No disagreement was attributed to Spock.** Five campaigns of 200 and 1,000 entries. Every disagreement was
   the translator missing a TLC rule; each was fixed in the translator and rechecked against the
   verdicts TLC recorded for those entries.
 - **The last campaign agreed on every entry.** Campaign 5, with the translator at Spock

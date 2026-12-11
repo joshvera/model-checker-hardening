@@ -9,8 +9,10 @@ the run. It now lives in this repository, at [`script/spock`](../../script/spock
 
 ## Summary
 
-- **No Spock defect found.** 496,375 entries were compared, and 44 disagreed. Every Spock-side
-  cause was in the translator or in a value Spock cannot express. 777 entries crashed in Spock.
+- **No disagreement was attributed to Spock; 4 were unexplained when this report was
+  written.** 496,375 entries were compared, and 44 disagreed. Every cause located was in the
+  translator, the harness, or a value Spock cannot express. The 4 unexplained are the 3 TLC
+  stage entries and `a939ad02` (see [After the report](#after-the-report)). 777 entries crashed in Spock.
   770 of those are the translator refusing `{Int}` as a set element, as intended.
 - **The translator is fixed for 18 of the 44.** joshvera/spock
   [PR 93](https://github.com/joshvera/spock/pull/93) and this repository's `script/spock` at
@@ -114,3 +116,15 @@ it fed an initial state that a later conjunct ruled out, so TLC passed while Spo
 - Locate the TLC stage's difference from TLC run alone (item 3).
 - Give the triager a signature for aggregator disagreements caused by apalache-printer-009.
   Those make up 17 of the 26 remaining disagreements.
+
+## After the report
+
+- The 3 TLC stage entries (item 3) are explained: the standalone reruns passed
+  `-nowarning`, under which TLC evaluates `e` in `TRUE \/ e` after all primed variables are
+  assigned. Default TLC short-circuits, as the TLC stage did, and Spock is stricter than
+  default TLC on these entries (fork issue #9).
+- The lazy function constructor gap (item 4) is a semantic difference only for
+  `DOMAIN [x \in S |-> e]` inside a tuple; the translator refuses that shape (fork PR 10).
+  `f23fdd20` and `a939ad02` were not reduced, so `a939ad02` stays unexplained.
+- No campaign has run at the pinned `SPOCK_REV` or after ADR 0035, so this report says
+  nothing about that revision beyond the CI smoke.

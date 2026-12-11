@@ -1,6 +1,8 @@
 # Findings
 
-This directory contains confirmed defects found by the testing framework. Each
+This directory contains confirmed defects found by the testing framework in
+upstream's campaigns (tlaplus/model-checker-hardening). joshvera's fork has added none:
+its Spock campaigns found no Spock defect (see the top-level README, "This fork"). Each
 finding file is the source of truth for one GitHub issue. Its globally unique
 basename is also the stable synchronization ID, for example
 `apalache-printer-001.md`.

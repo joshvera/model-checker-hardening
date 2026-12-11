@@ -8,7 +8,7 @@ disagreement comes from one of three sources: a Spock defect, a translator defec
 
 ## Summary
 
-- **No Spock defect found.** 99,605 entries were compared, and 25 disagreed. Spock crashed on 2.
+- **No disagreement was attributed to Spock.** 99,605 entries were compared, and 25 disagreed. Spock crashed on 2.
   Every Spock-side cause was in the translator. joshvera/spock
   [PR 79](https://github.com/joshvera/spock/pull/79) fixes 20 of the 25 and both crashes.
   Each fixed entry was rerun against the verdict TLC recorded for it, and TLC was rerun to
