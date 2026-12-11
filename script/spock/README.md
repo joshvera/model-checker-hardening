@@ -94,9 +94,10 @@ operator, LET and LAMBDA where it is applied and keeps TLC's semantics where Spo
   (n * 2^(n-1)) against the same limit.
 - TLC builds `[x \in S |-> e]` without evaluating `e` until something forces the function
   (applying, comparing or fingerprinting it); Spock builds maps eagerly. A constructor applied
-  at once, or picked out of a tuple by `<<...>>[i]`, is translated to match. One whose body may
-  fail (any operator outside a small total set) as an element of a tuple or record, and
-  `DOMAIN [x \in S |-> e]` inside a tuple, are refused, since TLC may never evaluate the body.
+  at once, or picked out of a tuple by `<<...>>[i]`, is translated to match. Elsewhere, such as
+  a constructor stored in a record or tuple that nothing forces, Spock evaluates `e` and may
+  fail where TLC passes: an intended difference
+  ([conformance note](../../conformance/lazy-function-constructor.md)).
 - `^` with base 0, 1 or -1 is computed in closed form; any other base overflows by exponent 32.
 
 What the translator can't handle exits 1 (a crash in FuzzTLA's terms) with

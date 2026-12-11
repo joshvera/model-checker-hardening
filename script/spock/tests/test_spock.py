@@ -95,9 +95,11 @@ CASES = {
     "tuple_picks_bad": (lazy_pair(2), ERROR),
     "domain_builds": (domain_of(op("Int", "CHOOSE3", name("Int", "b"), ints(1), B(False))), ERROR),
     "domain_ok": (domain_of(I(5)), PASS),
-    # TLC skips the body under DOMAIN only inside a tuple (51d6cb83): refused
+    # TLC may never force a constructor's body; Spock builds maps eagerly (see DIFFERENCES)
     "domain_in_tuple": (eq(op("Set(Str)", "FUN_APP",
-                              op("Seq(Set(Str))", "TUPLE", domain_of(I(5))["args"][0]), I(1)), S1), REFUSED),
+                              op("Seq(Set(Str))", "TUPLE",
+                                 domain_of(op("Int", "Sequences!Head", op("Seq(Int)", "TUPLE")))["args"][0]),
+                              I(1)), S1), PASS),
     # Int, Nat and STRING where TLC tests membership without enumerating
     # (a constant-level invariant that is FALSE is an error in TLC, so these mention step)
     "finite_nat": (op("Bool", "OR", op("Bool", "FiniteSets!IsFiniteSet", NAT), op("Bool", "GT", STEP, I(0))),
@@ -149,7 +151,7 @@ CASES = {
                                        op("(Int -> Int)", "FUN_CTOR",
                                           op("Int", "Sequences!Head", op("Seq(Int)", "TUPLE")),
                                           name("Int", "q"), ints(1))),
-                                    val("Str", "TlaStr", "f0")), val("Str", "TlaStr", "v")), REFUSED),
+                                    val("Str", "TlaStr", "f0")), val("Str", "TlaStr", "v")), PASS),
     "total_fun_in_record": (eq(op("Str", "FUN_APP",
                                   op("{ f0: Str, f1: (Int -> Int) }", "RECORD",
                                      val("Str", "TlaStr", "f0"), val("Str", "TlaStr", "v"),
@@ -159,6 +161,11 @@ CASES = {
     "fun_over_int": (op("Bool", "SET_IN", op("(Int -> Int)", "FUN_CTOR", I(1), name("Int", "a"), INT),
                         op("Set((Int -> Int))", "SET_ENUM")), REFUSED),
 }
+
+
+# Cases where Spock differs from TLC by design, with Spock's exit status: TLC never forces a
+# function constructor's body there (conformance/lazy-function-constructor.md).
+DIFFERENCES = {"domain_in_tuple": ERROR, "partial_fun_in_record": ERROR}
 
 
 def module(inv):
@@ -205,7 +212,7 @@ class EndToEnd(unittest.TestCase):
                     ir.write_text(json.dumps(module(inv)))
                     run = subprocess.run([sys.executable, str(HERE.parent / "spock_tlc.py"), str(ir), str(cfg)],
                                          env=env, capture_output=True, text=True, timeout=120)
-                    want = 1 if expected == REFUSED else expected
+                    want = 1 if expected == REFUSED else DIFFERENCES.get(case, expected)
                     self.assertEqual(run.returncode, want, run.stdout + run.stderr)
 
 
