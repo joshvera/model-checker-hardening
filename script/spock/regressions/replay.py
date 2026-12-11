@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replays every Spock-vs-TLC campaign disagreement against TLC and Spock, and checks each
+r"""Replays every Spock-vs-TLC campaign disagreement against TLC and Spock, and checks each
 against the outcome recorded for it in cases.tsv.
 
     replay.py --tlc tla2tools.jar --spock-tlc BUNDLE/spock_tlc.py [--jobs N] [--only HASH,...]
@@ -19,17 +19,16 @@ Each case names its cause (cases.tsv); the cause says what must hold:
 |---|---|
 | `fixed` | Spock's verdict is TLC's; when both pass, the distinct-state counts are equal |
 | `refused` | the translator refuses the entry (exit 1, `Spock translation: unsupported`) |
-| `printer-009` | Spock's verdict is the pinned one and differs from TLC's; TLC reports a CASE with no true guard; the IR has the shape of apalache-printer-009 (a CASE nested in a non-last arm) |
+| `printer-009` | Spock's verdict is the pinned one and differs from TLC's; Spock on the IR as SANY misreads the printed module (`rewrites.misparse`) gives TLC's verdict, or, where that rewrite does not apply, the IR has the shape of apalache-printer-009 (a CASE nested in a non-last arm) and TLC reports a CASE with no true guard |
 | `tlc-nowarning` | Spock's verdict is the pinned one and differs from TLC's; TLC with `-nowarning` gives Spock's verdict (fork issue #9) |
 | `init-order` | Spock's verdict is the pinned one and differs from TLC's; where Spock fails, TLC with `-continue` (which goes on past a violation) fails too (conformance/initial-state-order-error-or-violation.md) |
 | `tlc-next-disjunct` | Spock's verdict is the pinned one and differs from TLC's; `Next` has a disjunct `TRUE \/ e` before any primed variable is set, which TLC splits into two actions and so evaluates `e`, where Spock short-circuits |
-| `lazy-fun-ctor`, `infinite-value`, `unexplained` | Spock's verdict is the pinned one and differs from TLC's |
+| `lazy-fun-ctor` | Spock's verdict is the pinned one and differs from TLC's; TLC on the module with every unapplied function constructor forced (`rewrites.force`) gives Spock's verdict |
+| `infinite-value`, `unexplained` | Spock's verdict is the pinned one and differs from TLC's |
 
-`lazy-fun-ctor` (TLC never evaluates the body of `[x \in S |-> e]` that is not applied, for
-example in a record field that is not selected) and `infinite-value` (`Int`, `Nat` or
-`STRING` held as a value, in a tuple or a CASE arm, which the translator turns into an error
-where TLC holds it) are translator gaps found by reading the modules; nothing checks them
-beyond the pin.
+`infinite-value` (`Int`, `Nat` or `STRING` held as a value, in a tuple or a CASE arm, which the
+translator turns into an error where TLC holds it) is a translator gap found by reading the
+modules; nothing checks it beyond the pin.
 
 For every cause, TLC's verdict must be the one the campaign recorded for the entry (the
 envelope's `tlc` stage): otherwise TLC changed, or the replay does not run TLC as the campaign
@@ -49,6 +48,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+import rewrites  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 RAW = HERE / "raw"
@@ -180,11 +181,14 @@ def check(case, observed):
         why.append(f"expected Spock to say {case['spock']}, it says {spock_now}")
     if spock_now == tlc_now:
         why.append("the known difference is gone: record it")
-    if cause == "printer-009":
+    if cause == "printer-009" and extra["misparsed"] != tlc_now:
         if not extra["shape"]:
             why.append("the IR has no CASE nested in a non-last arm")
         if CASE_ERROR not in extra["tlc_out"]:
-            why.append("TLC does not report a CASE with no true guard")
+            why.append(f"Spock on the misparsed IR says {extra['misparsed']}, and TLC reports no CASE "
+                       "with no true guard")
+    if cause == "lazy-fun-ctor" and extra["forced"] != spock_now:
+        why.append(f"TLC with forced function constructors says {extra['forced']}, not Spock's {spock_now}")
     if cause == "tlc-nowarning" and extra["nowarning"] != spock_now:
         why.append(f"TLC -nowarning says {extra['nowarning']}, not Spock's {spock_now}")
     if cause == "init-order" and "continue" in extra and extra["continue"] != "fail":
@@ -204,7 +208,20 @@ def replay(case, jar, spock_tlc):
         if case["cause"] == "tlc-nowarning":
             extra["nowarning"] = tlc(jar, tla, work, "-nowarning")[0]
         if case["cause"] == "printer-009":
-            extra["shape"] = nested_case_arm(read_ir(ir))
+            tree = read_ir(ir)
+            extra["shape"] = nested_case_arm(tree)
+            extra["misparsed"] = None
+            if rewrites.misparse(tree):
+                d = work / "misparsed"
+                d.mkdir()
+                (d / "FuzzInput.json").write_text(json.dumps(tree))
+                extra["misparsed"] = spock(spock_tlc, d / "FuzzInput.json", d)[0]
+        if case["cause"] == "lazy-fun-ctor":
+            d = work / "forced"
+            d.mkdir()
+            forced, _ = rewrites.force(tla.read_text())
+            (d / "FuzzInput.tla").write_text(forced)
+            extra["forced"] = tlc(jar, d / "FuzzInput.tla", d)[0]
         if case["cause"] == "init-order" and case["spock"] == "fail":
             extra["continue"] = tlc(jar, tla, work, "-continue")[0]
         if case["cause"] == "tlc-next-disjunct":

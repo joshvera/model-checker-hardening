@@ -25,15 +25,22 @@ runs it on every change to `script/spock`, `SPOCK_REV` or `pom.xml` (which pins 
 
 ## Causes
 
-Where it can, a cause is something the replay checks, not a judgement typed in: `fixed`
-asserts agreement; `printer-009` the module shape and TLC's CASE error; `tlc-nowarning` that
-TLC with `-nowarning` gives Spock's verdict; `init-order`
-([conformance note](../../../conformance/initial-state-order-error-or-violation.md)) that
-TLC with `-continue` fails where Spock does; `tlc-next-disjunct` the `TRUE \/ e` disjunct
-TLC splits into its own action. `lazy-fun-ctor` and `infinite-value` are translator gaps
-found by reading the modules, and `unexplained` is a disagreement nobody has traced (a
-translator gap, an intended difference, or a Spock defect); these only pin Spock's verdict, so
-a change in it shows.
+Where it can, a cause is something the replay checks, not a judgement typed in:
+
+- `fixed`: Spock agrees with TLC.
+- `refused`: the translator refuses the module.
+- `printer-009`: Spock, on the IR rewritten the way SANY misreads the printed module
+  (`rewrites.misparse`), gives TLC's verdict; where the rewrite does not apply, the IR has the
+  defect's shape and TLC reports a CASE with no true guard.
+- `tlc-nowarning`: TLC with `-nowarning` gives Spock's verdict.
+- `init-order` ([conformance note](../../../conformance/initial-state-order-error-or-violation.md)):
+  TLC with `-continue` fails where Spock fails.
+- `tlc-next-disjunct`: `Next` has the `TRUE \/ e` disjunct TLC splits into its own action.
+- `lazy-fun-ctor`: TLC, on the module with every unapplied function constructor forced
+  (`rewrites.force`), gives Spock's verdict.
+- `infinite-value`: a translator gap found by reading the modules (`Int` or `Nat` held as a
+  value); only Spock's verdict is pinned.
+- `unexplained`: a disagreement nobody has traced; only Spock's verdict is pinned.
 
 When a change to the translator or Spock moves a case, the replay fails. Record the new
 outcome in `cases.tsv` (`--observe OUT.tsv` writes what was seen) together with the change.

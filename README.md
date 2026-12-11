@@ -26,10 +26,11 @@ The fork adds Spock as a generic checker and nothing else:
 - one harness change, [ADR 0035](docs/decisions/0035-tlc-module-errors.md) (TLC module
   errors at exit 255 are evaluation failures).
 
-No disagreement from these campaigns has been attributed to a Spock defect, and a few are
-not explained (cause `unexplained`), most of them from a fourth run of 1,000,000 entries
-that stopped early and has no report. [`script/spock/regressions`](script/spock/regressions/README.md) holds
-every disagreement with its cause, and CI replays each one against TLC and Spock. Nothing
+No disagreement from these campaigns has been attributed to a Spock defect. A fourth run of
+1,000,000 entries stopped early and has no report; its disagreements were triaged with the
+others. [`script/spock/regressions`](script/spock/regressions/README.md) holds
+every disagreement with its cause, and CI replays each one against TLC and Spock and, for
+most causes, checks the cause too. Nothing
 in [`findings/`](findings/) came from these campaigns, and no finding has been filed
 upstream from this fork.
 

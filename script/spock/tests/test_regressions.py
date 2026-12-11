@@ -10,6 +10,7 @@ import unittest
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "regressions"))
 import replay  # noqa: E402
+import rewrites  # noqa: E402
 
 
 def case(cause, spock="-"):
@@ -46,12 +47,21 @@ class Check(unittest.TestCase):
         self.assertTrue(replay.check(case("init-order", "fail"), observed("counterexample", "pass")))
         self.assertTrue(replay.check(case("unexplained", "fail"), observed("fail", "fail")))
 
-    def test_printer_009_needs_the_shape_and_the_case_error(self):
+    def test_printer_009_needs_the_misparse_or_the_shape_and_the_case_error(self):
         out = replay.CASE_ERROR + "."
         c = case("printer-009", "counterexample")
-        self.assertEqual(replay.check(c, observed("fail", "counterexample", shape=True, tlc_out=out)), [])
-        self.assertTrue(replay.check(c, observed("fail", "counterexample", shape=False, tlc_out=out)))
-        self.assertTrue(replay.check(c, observed("fail", "counterexample", shape=True, tlc_out="")))
+        self.assertEqual(replay.check(c, observed("fail", "counterexample", misparsed="fail")), [])
+        self.assertEqual(replay.check(c, observed("fail", "counterexample", misparsed=None, shape=True,
+                                                  tlc_out=out)), [])
+        self.assertTrue(replay.check(c, observed("fail", "counterexample", misparsed=None, shape=False,
+                                                 tlc_out=out)))
+        self.assertTrue(replay.check(c, observed("fail", "counterexample", misparsed="counterexample",
+                                                 shape=True, tlc_out="")))
+
+    def test_lazy_fun_ctor_needs_forced_tlc_to_agree_with_spock(self):
+        c = case("lazy-fun-ctor", "fail")
+        self.assertEqual(replay.check(c, observed("pass", "fail", forced="fail")), [])
+        self.assertTrue(replay.check(c, observed("pass", "fail", forced="pass")))
 
     def test_tlc_nowarning_must_give_spocks_verdict(self):
         c = case("tlc-nowarning", "fail")
@@ -79,6 +89,29 @@ class Shape(unittest.TestCase):
         self.assertFalse(replay.nested_case_arm(oper("CASE", name("a"), name("b"), name("c"), inner)))
         # A CASE in a guard or the OTHER value is printed where no arm follows it.
         self.assertFalse(replay.nested_case_arm(oper("CASE_OTHER", inner, name("a"), name("b"))))
+
+
+class Rewrites(unittest.TestCase):
+    def test_misparse_moves_the_outer_arms_into_the_tail_case(self):
+        inner = oper("CASE", name("h"), name("w"))
+        outer = oper("CASE_OTHER", name("o"), name("g"), inner, name("g2"), name("v2"))
+        self.assertEqual(rewrites.misparse(outer), 1)
+        self.assertEqual(outer, oper("CASE", name("g"), oper("CASE_OTHER", name("o"), name("h"), name("w"),
+                                                              name("g2"), name("v2"))))
+
+    def test_misparse_leaves_a_case_that_ends_its_own_text(self):
+        # A nested CASE with OTHER closes before the outer arms; nothing moves.
+        inner = oper("CASE_OTHER", name("x"), name("h"), name("w"))
+        outer = oper("CASE", name("g"), inner, name("g2"), name("v2"))
+        self.assertEqual(rewrites.misparse(outer), 0)
+
+    def test_force_wraps_unapplied_constructors_only(self):
+        tla = "---- MODULE M ----\nVARIABLE x\nA == [k \\in S |-> e]\nB == [k \\in S |-> e][1]\nC == [f |-> 1]\n"
+        forced, n = rewrites.force(tla)
+        self.assertEqual(n, 1)
+        self.assertIn("A == Force([k \\in S |-> e])", forced)
+        self.assertIn("B == [k \\in S |-> e][1]", forced)
+        self.assertIn("Force(f) ==", forced)
 
 
 class Cases(unittest.TestCase):
