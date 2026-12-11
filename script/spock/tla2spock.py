@@ -790,7 +790,10 @@ class Translator:
                 if o == "AND":
                     conjuncts = [(x, env_c) for x in a] + rest
                     continue
-                if o == "OR" and self.is_action(c, env_c):
+                # TLC enumerates the disjuncts of an action as branches until every variable is
+                # assigned, so `TRUE \\/ e` there evaluates e; after that it evaluates the
+                # conjunct as a Boolean and short-circuits.
+                if o == "OR" and (self.is_action(c, env_c) or len(st.assigned) < len(self.var_names())):
                     arms = [self.action([(x, env_c)] + rest, env, st.copy()) for x in a]
                     return st.prefix() + "any { " + ", ".join(arms) + " }" + st.suffix()
                 if o == "IF_THEN_ELSE" and self.is_action(c, env_c):

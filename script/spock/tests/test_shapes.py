@@ -44,9 +44,10 @@ class Shapes(unittest.TestCase):
         self.assertEqual(triage, {"a": "apalache-printer-009.md", "b": "NEW", "c": "NEW"})
         self.assertEqual(found, {"a": "printer-nested-case-arm", "b": "modulo-by-literal-zero", "c": ""})
 
-    def test_diagnostic_classification_stays(self):
-        triage, _ = self.run_on([["a", "head-of-empty-sequence.md"]], {"a": CASE})
-        self.assertEqual(triage, {"a": "head-of-empty-sequence.md"})
+    def test_printer_shape_wins_over_a_diagnostic_class(self):
+        triage, _ = self.run_on([["a", "case-without-matching-arm.md"], ["b", "head-of-empty-sequence.md"]],
+                                {"a": CASE, "b": OTHER})
+        self.assertEqual(triage, {"a": "apalache-printer-009.md", "b": "head-of-empty-sequence.md"})
 
     def test_ids_name_signatures_of_all_defects(self):
         root = pathlib.Path(__file__).resolve().parents[3]

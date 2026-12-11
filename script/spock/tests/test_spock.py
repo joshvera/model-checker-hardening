@@ -85,6 +85,15 @@ def domain_of(body):
     return eq(op("Set(Str)", "DOMAIN", op("(Str -> Int)", "FUN_CTOR", body, name("Str", "x"), S1)), S1)
 
 
+HEAD_FAILS = eq(op("Int", "Sequences!Head", op("Seq(Int)", "Sequences!Tail", op("Seq(Int)", "TUPLE", I(1)))), I(1))
+ASSIGN_STEP = eq(op("Int", "PRIME", STEP), op("Int", "PLUS", STEP, I(1)))
+
+
+def step_next(*conjuncts):
+    """Next == step < 3 /\\ conjuncts..., with Inv == TRUE."""
+    return {"inv": B(True), "next": op("Bool", "AND", op("Bool", "LT", STEP, I(3)), *conjuncts)}
+
+
 CASES = {
     # 32-bit integers and ^ in closed form
     "pow_minus_one": (eq(op("Int", "POW", I(-1), I(1692523605)), I(-1)), PASS),
@@ -160,6 +169,10 @@ CASES = {
                                   val("Str", "TlaStr", "f0")), val("Str", "TlaStr", "v")), PASS),
     "fun_over_int": (op("Bool", "SET_IN", op("(Int -> Int)", "FUN_CTOR", I(1), name("Int", "a"), INT),
                         op("Set((Int -> Int))", "SET_ENUM")), REFUSED),
+    # TLC enumerates an action's disjuncts until every variable is assigned (TLC exits 255,
+    # FuzzTLA's spec_eval since ADR 0035), then evaluates the rest as Booleans
+    "or_before_prime": (step_next(op("Bool", "OR", B(True), HEAD_FAILS), ASSIGN_STEP), ERROR),
+    "or_after_prime": (step_next(ASSIGN_STEP, op("Bool", "OR", B(True), HEAD_FAILS)), PASS),
 }
 
 
@@ -169,13 +182,17 @@ DIFFERENCES = {"domain_in_tuple": ERROR, "partial_fun_in_record": ERROR}
 
 
 def module(inv):
+    """The module of a case: `inv` is the invariant, or {"inv": ..., "next": ...}."""
+    nxt = op("Bool", "UNCHANGED", STEP)
+    if isinstance(inv, dict) and "next" in inv:
+        inv, nxt = inv["inv"], inv["next"]
     decl = lambda n, body: {"type": "(() => Bool)", "kind": "TlaOperDecl", "name": n,
                             "formalParams": [], "isRecursive": False, "body": body}
     return {"name": "ApalacheIR", "version": "1.0", "modules": [{
         "kind": "TlaModule", "name": "FuzzInput", "declarations": [
             {"type": "Int", "kind": "TlaVarDecl", "name": "step"},
             decl("Init", eq(STEP, I(0))),
-            decl("Next", op("Bool", "UNCHANGED", STEP)),
+            decl("Next", nxt),
             decl("Inv", inv),
         ]}]}
 
