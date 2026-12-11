@@ -173,6 +173,9 @@ CASES = {
     # FuzzTLA's spec_eval since ADR 0035), then evaluates the rest as Booleans
     "or_before_prime": (step_next(op("Bool", "OR", B(True), HEAD_FAILS), ASSIGN_STEP), ERROR),
     "or_after_prime": (step_next(ASSIGN_STEP, op("Bool", "OR", B(True), HEAD_FAILS)), PASS),
+    "or_after_prime_primed": (step_next(ASSIGN_STEP, op("Bool", "OR", B(True), eq(op("Int", "PRIME",
+                                                                                     op("Int", "PLUS", STEP, HEAD_FAILS["args"][0])), I(1)))), PASS),
+    "or_of_assignments": (step_next(op("Bool", "OR", ASSIGN_STEP, eq(op("Int", "PRIME", STEP), I(7)))), PASS),
 }
 
 
