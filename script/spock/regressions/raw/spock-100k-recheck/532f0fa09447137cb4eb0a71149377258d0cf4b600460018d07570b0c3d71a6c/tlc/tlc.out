@@ -1,0 +1,56 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 46 and seed 1051945584414293909 with 1 worker on 16 cores with 27300MB heap and 64MB offheap memory [pid: 36322] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-100k-recheck/532f0fa09447137cb4eb0a71149377258d0cf4b600460018d07570b0c3d71a6c/tlc/FuzzInput.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/Integers.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/Sequences.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/FiniteSets.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/TLC.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/Apalache.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/Variants.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/_TLCTrace.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/Naturals.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-8979871416598331485/TLCExt.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module FuzzInput
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module FuzzInput
+Starting... (2026-12-07 08:05:28)
+Computing initial states...
+Error: Attempted to compute the value of an expression of form
+CHOOSE x \in S: P, but no element of S satisfied P.
+line 712, col 30 to line 840, col 31 of module FuzzInput
+Error: TLC was unable to fingerprint.
+
+Fingerprint Stack Trace:
+0. Line 696, column 3 to line 864, column 15 in FuzzInput
+1. Line 696, column 3 to line 863, column 19 in FuzzInput
+2. Line 696, column 3 to line 862, column 50 in FuzzInput
+3. Line 697, column 11 to line 862, column 50 in FuzzInput
+4. Line 697, column 14 to line 856, column 10 in FuzzInput
+5. Line 697, column 22 to line 856, column 9 in FuzzInput
+6. Line 707, column 13 to line 855, column 13 in FuzzInput
+7. Line 710, column 19 to line 849, column 27 in FuzzInput
+8. Line 710, column 21 to line 844, column 21 in FuzzInput
+9. Line 712, column 24 to line 843, column 35 in FuzzInput
+10. Line 712, column 29 to line 842, column 25 in FuzzInput
+11. Line 712, column 30 to line 840, column 31 in FuzzInput
+
+
+Reason:
+Attempted to compute the value of an expression of form
+CHOOSE x \in S: P, but no element of S satisfied P.
+line 712, col 30 to line 840, col 31 of module FuzzInput
+0 states generated, 0 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 0.
+Finished in 00s at (2026-12-07 08:05:28)

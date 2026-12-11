@@ -1,0 +1,1 @@
+Spock evaluation error: computing the initial states: evaluating State::inv_0: choose found no element for which its condition holds

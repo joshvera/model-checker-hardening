@@ -1,0 +1,964 @@
+{
+  "name": "ApalacheIR",
+  "version": "1.0",
+  "description": "https://apalache-mc.org/docs/adr/005adr-json.html",
+  "modules": [
+    {
+      "kind": "TlaModule",
+      "name": "FuzzInput",
+      "declarations": [
+        {
+          "type": "Seq((Str -> Bool))",
+          "kind": "TlaVarDecl",
+          "name": "var0"
+        },
+        {
+          "type": "Int",
+          "kind": "TlaVarDecl",
+          "name": "step"
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Init",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "AND",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "EQ",
+                "args": [
+                  {
+                    "type": "Seq((Str -> Bool))",
+                    "kind": "NameEx",
+                    "name": "var0"
+                  },
+                  {
+                    "type": "Seq((Str -> Bool))",
+                    "kind": "OperEx",
+                    "oper": "TUPLE",
+                    "args": [
+                      {
+                        "type": "(Str -> Bool)",
+                        "kind": "OperEx",
+                        "oper": "FUN_CTOR",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaBool",
+                              "value": false
+                            }
+                          },
+                          {
+                            "type": "Str",
+                            "kind": "NameEx",
+                            "name": "terminalArg2"
+                          },
+                          {
+                            "type": "Set(Str)",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "1"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "2"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "3"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "(Str -> Bool)",
+                        "kind": "OperEx",
+                        "oper": "FUN_CTOR",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaBool",
+                              "value": false
+                            }
+                          },
+                          {
+                            "type": "Str",
+                            "kind": "NameEx",
+                            "name": "terminalArg3"
+                          },
+                          {
+                            "type": "Set(Str)",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "1"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "2"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "3"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "(Str -> Bool)",
+                        "kind": "OperEx",
+                        "oper": "FUN_CTOR",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaBool",
+                              "value": false
+                            }
+                          },
+                          {
+                            "type": "Str",
+                            "kind": "NameEx",
+                            "name": "terminalArg4"
+                          },
+                          {
+                            "type": "Set(Str)",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "1"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "2"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "3"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "(Str -> Bool)",
+                        "kind": "OperEx",
+                        "oper": "FUN_CTOR",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaBool",
+                              "value": false
+                            }
+                          },
+                          {
+                            "type": "Str",
+                            "kind": "NameEx",
+                            "name": "terminalArg5"
+                          },
+                          {
+                            "type": "Set(Str)",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "1"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "2"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "3"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "(Str -> Bool)",
+                        "kind": "OperEx",
+                        "oper": "FUN_CTOR",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaBool",
+                              "value": false
+                            }
+                          },
+                          {
+                            "type": "Str",
+                            "kind": "NameEx",
+                            "name": "terminalArg6"
+                          },
+                          {
+                            "type": "Set(Str)",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "1"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "2"
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "3"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "EQ",
+                "args": [
+                  {
+                    "type": "Int",
+                    "kind": "NameEx",
+                    "name": "step"
+                  },
+                  {
+                    "type": "Int",
+                    "kind": "ValEx",
+                    "value": {
+                      "kind": "TlaInt",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Next",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "OR",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OR",
+                "args": [
+                  {
+                    "type": "Bool",
+                    "kind": "OperEx",
+                    "oper": "EXISTS3",
+                    "args": [
+                      {
+                        "type": "Seq(Bool)",
+                        "kind": "NameEx",
+                        "name": "actionParam7"
+                      },
+                      {
+                        "type": "Set(Seq(Bool))",
+                        "kind": "OperEx",
+                        "oper": "SET_MAP",
+                        "args": [
+                          {
+                            "type": "Seq(Bool)",
+                            "kind": "OperEx",
+                            "oper": "TUPLE",
+                            "args": [
+                              {
+                                "type": "Bool",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaBool",
+                                  "value": true
+                                }
+                              },
+                              {
+                                "type": "Bool",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaBool",
+                                  "value": false
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Set(Int)",
+                            "kind": "NameEx",
+                            "name": "mapped9"
+                          },
+                          {
+                            "type": "Set(Set(Int))",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Set(Int)",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaIntSet"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Int",
+                            "kind": "NameEx",
+                            "name": "mapped10"
+                          },
+                          {
+                            "type": "Set(Int)",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Int",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaInt",
+                                  "value": 1
+                                }
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaInt",
+                                  "value": 2
+                                }
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaInt",
+                                  "value": 3
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Bool",
+                        "kind": "OperEx",
+                        "oper": "AND",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "OperEx",
+                            "oper": "LT",
+                            "args": [
+                              {
+                                "type": "Int",
+                                "kind": "NameEx",
+                                "name": "step"
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaInt",
+                                  "value": 5
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Bool",
+                            "kind": "OperEx",
+                            "oper": "EQ",
+                            "args": [
+                              {
+                                "type": "Seq((Str -> Bool))",
+                                "kind": "OperEx",
+                                "oper": "PRIME",
+                                "args": [
+                                  {
+                                    "type": "Seq((Str -> Bool))",
+                                    "kind": "NameEx",
+                                    "name": "var0"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Seq((Str -> Bool))",
+                                "kind": "OperEx",
+                                "oper": "TUPLE",
+                                "args": [
+                                  {
+                                    "type": "(Str -> Bool)",
+                                    "kind": "OperEx",
+                                    "oper": "FUN_CTOR",
+                                    "args": [
+                                      {
+                                        "type": "Bool",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaBool",
+                                          "value": true
+                                        }
+                                      },
+                                      {
+                                        "type": "Str",
+                                        "kind": "NameEx",
+                                        "name": "indexedArg11"
+                                      },
+                                      {
+                                        "type": "Set(Str)",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Str",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaStr",
+                                              "value": "1"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "(Str -> Bool)",
+                                    "kind": "OperEx",
+                                    "oper": "FUN_CTOR",
+                                    "args": [
+                                      {
+                                        "type": "Bool",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaBool",
+                                          "value": false
+                                        }
+                                      },
+                                      {
+                                        "type": "Str",
+                                        "kind": "NameEx",
+                                        "name": "indexedArg12"
+                                      },
+                                      {
+                                        "type": "Set(Str)",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Str",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaStr",
+                                              "value": "2"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "(Str -> Bool)",
+                                    "kind": "OperEx",
+                                    "oper": "FUN_CTOR",
+                                    "args": [
+                                      {
+                                        "type": "Bool",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaBool",
+                                          "value": true
+                                        }
+                                      },
+                                      {
+                                        "type": "Str",
+                                        "kind": "NameEx",
+                                        "name": "indexedArg13"
+                                      },
+                                      {
+                                        "type": "Set(Str)",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Str",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaStr",
+                                              "value": "3"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Bool",
+                            "kind": "OperEx",
+                            "oper": "EQ",
+                            "args": [
+                              {
+                                "type": "Int",
+                                "kind": "OperEx",
+                                "oper": "PRIME",
+                                "args": [
+                                  {
+                                    "type": "Int",
+                                    "kind": "NameEx",
+                                    "name": "step"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "OperEx",
+                                "oper": "PLUS",
+                                "args": [
+                                  {
+                                    "type": "Int",
+                                    "kind": "NameEx",
+                                    "name": "step"
+                                  },
+                                  {
+                                    "type": "Int",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaInt",
+                                      "value": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "UNCHANGED",
+                "args": [
+                  {
+                    "type": "<<Seq((Str -> Bool)), Int>>",
+                    "kind": "OperEx",
+                    "oper": "TUPLE",
+                    "args": [
+                      {
+                        "type": "Seq((Str -> Bool))",
+                        "kind": "NameEx",
+                        "name": "var0"
+                      },
+                      {
+                        "type": "Int",
+                        "kind": "NameEx",
+                        "name": "step"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Inv",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "SET_NOT_IN",
+            "args": [
+              {
+                "type": "Int",
+                "kind": "OperEx",
+                "oper": "FUN_APP",
+                "args": [
+                  {
+                    "type": "{ field0: Int, field1: (Seq(Bool) -> Bool) }",
+                    "kind": "OperEx",
+                    "oper": "RECORD",
+                    "args": [
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field0"
+                        }
+                      },
+                      {
+                        "type": "Int",
+                        "kind": "NameEx",
+                        "name": "step"
+                      },
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field1"
+                        }
+                      },
+                      {
+                        "type": "(Seq(Bool) -> Bool)",
+                        "kind": "OperEx",
+                        "oper": "FUN_CTOR",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaBool",
+                              "value": false
+                            }
+                          },
+                          {
+                            "type": "Seq(Bool)",
+                            "kind": "NameEx",
+                            "name": "terminalArg1"
+                          },
+                          {
+                            "type": "Set(Seq(Bool))",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "Seq(Bool)",
+                                "kind": "OperEx",
+                                "oper": "TUPLE",
+                                "args": [
+                                  {
+                                    "type": "Bool",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaBool",
+                                      "value": true
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Seq(Bool)",
+                                "kind": "OperEx",
+                                "oper": "TUPLE",
+                                "args": [
+                                  {
+                                    "type": "Bool",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaBool",
+                                      "value": false
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Str",
+                    "kind": "ValEx",
+                    "value": {
+                      "kind": "TlaStr",
+                      "value": "field0"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "Set(Int)",
+                "kind": "OperEx",
+                "oper": "SET_ENUM",
+                "args": [
+                  {
+                    "type": "Int",
+                    "kind": "ValEx",
+                    "value": {
+                      "kind": "TlaInt",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "type": "Int",
+                    "kind": "ValEx",
+                    "value": {
+                      "kind": "TlaInt",
+                      "value": 2
+                    }
+                  },
+                  {
+                    "type": "Int",
+                    "kind": "ValEx",
+                    "value": {
+                      "kind": "TlaInt",
+                      "value": 3
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Fairness",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "ValEx",
+            "value": {
+              "kind": "TlaBool",
+              "value": true
+            }
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Spec",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "AND",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Init"
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "GLOBALLY",
+                "args": [
+                  {
+                    "type": "Bool",
+                    "kind": "OperEx",
+                    "oper": "STUTTER",
+                    "args": [
+                      {
+                        "type": "Bool",
+                        "kind": "OperEx",
+                        "oper": "OPER_APP",
+                        "args": [
+                          {
+                            "type": "(() => Bool)",
+                            "kind": "NameEx",
+                            "name": "Next"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "<<Seq((Str -> Bool)), Int>>",
+                        "kind": "OperEx",
+                        "oper": "TUPLE",
+                        "args": [
+                          {
+                            "type": "Seq((Str -> Bool))",
+                            "kind": "NameEx",
+                            "name": "var0"
+                          },
+                          {
+                            "type": "Int",
+                            "kind": "NameEx",
+                            "name": "step"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Fairness"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Prop",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "ValEx",
+            "value": {
+              "kind": "TlaBool",
+              "value": true
+            }
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Liveness",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "IMPLIES",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Fairness"
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Prop"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

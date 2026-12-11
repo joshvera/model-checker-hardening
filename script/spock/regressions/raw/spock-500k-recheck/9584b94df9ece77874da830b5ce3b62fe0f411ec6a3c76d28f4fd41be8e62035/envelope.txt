@@ -1,0 +1,155 @@
+kind: module
+gen:
+  generation: 127
+  cohort: 8
+  richness: 232.0
+  parent: 7ea223dd23d99eeb9eee2c277acdd9f21a37dc5309f8dc0ecf81d4bd8cc59912
+  operators: copy
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-07T20:42:55Z
+    endTime: 2026-12-07T20:42:55Z (duration: 0s)
+  generic:
+    verdict: crashed
+    startTime: 2026-12-07T20:42:55Z
+    endTime: 2026-12-07T20:43:56Z (duration: 1m 1s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Set(Seq(Seq(MODEL)));
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    var1
+  
+  VARIABLE
+    (*
+      @type: MODEL;
+    *)
+    var2
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: ((Seq(Str)) => Int);
+  *)
+  Op4(parameter3) ==
+    (CASE label5 :: (Head(<<TRUE, FALSE>>)) -> Head(<<1, 2, 3>>)) % 1
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Act8 ==
+    var1'
+        = (LET (*
+          @type: (() => Int);
+        *)
+        LocalOp9 ==
+          (SubSeq((Tail((Head([
+            <<<<1>>, <<2>>, <<3>>>> EXCEPT
+              ![var1] = <<1, 2, 3>>
+          ])))), 1, var1))[
+            1
+          ]
+        IN
+        var1)
+      /\ UNCHANGED (<<var0, var2>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0
+        \in (LET (*
+          @type: (() => { field1: Set(Set(Seq(Seq(MODEL)))), field2: ({ field0: Str } -> Set(Int)) });
+        *)
+        LocalOp10 ==
+          [field1 |-> { {<<<<"value1_OF_MODEL">>>>}, {<<<<"value2_OF_MODEL">>>>} },
+            field2 |->
+              [
+                terminalArg11 \in
+                  { [field0 |-> "1"], [field0 |-> "2"], [field0 |-> "3"] } |->
+                  { 1, 2, 3 }
+              ]]
+        IN
+        [field1 |-> { {<<<<"value1_OF_MODEL">>>>}, {<<<<"value2_OF_MODEL">>>>} },
+          field2 |->
+            [
+              terminalArg12 \in
+                { [field0 |-> "1"], [field0 |-> "2"], [field0 |-> "3"] } |->
+                { 1, 2, 3 }
+            ]])[
+          "field1"
+        ]
+      /\ var1 = 1
+      /\ var2 = "default_OF_MODEL"
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((step < 5
+          /\ var0' = { <<<<"value1_OF_MODEL">>>>, <<<<"value2_OF_MODEL">>>> }
+          /\ var1'
+            = (LET (*
+              @type: ((Seq(<<Set(Str), <<Str, Str>>, Int>>)) => Seq(Int));
+            *)
+            LocalOp14(parameter13) ==
+              LET (*
+                @type: ((Int, Bool, <<Bool>>) => Seq(Int));
+              *)
+              LocalOp18(parameter15, parameter16, parameter17) == <<1, 2, 3>>
+              IN
+              <<1, 2, 3>>
+            IN
+            Head(<<1, 2, 3>>))
+          /\ var2' = var2
+          /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, var1, var2, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv ==
+    (\A q6 \in UNION (SUBSET ({ (<<TRUE, FALSE>>): mapped7 \in { "1", "2", "3" } }
+      \X { "1", "2", "3" }
+      \X { 1, 2, 3 }
+      \X { <<"value1_OF_MODEL">>, <<"value2_OF_MODEL">> })):
+      FALSE)
+      => FALSE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, var1, var2, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

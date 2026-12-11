@@ -1,0 +1,73 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 50 and seed -2780017605378394282 with 1 worker on 16 cores with 30688MB heap and 64MB offheap memory [pid: 56907] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-500k-stage-tlc/4f7e01fe/FuzzInput.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/Integers.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/Sequences.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/FiniteSets.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/TLC.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/Apalache.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/Variants.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/_TLCTrace.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/Naturals.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-1496204285744772334/TLCExt.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module FuzzInput
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module FuzzInput
+Starting... (2026-12-09 04:08:58)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 04:08:58.
+Error: TLC threw an unexpected exception.
+This was probably caused by an error in the spec or model.
+See the User Output or TLC Console for clues to what happened.
+The exception was a java.lang.RuntimeException
+: Attempted to access index 3 of tuple
+<<TRUE, FALSE>>
+which is out of bounds.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ step = 0
+/\ var0 = "default_OF_MODEL"
+/\ var1 = 1
+/\ var2 = (FALSE :> FALSE @@ TRUE :> FALSE)
+
+Error: TLC was unable to fingerprint.
+
+Fingerprint Stack Trace:
+0. Line 58, column 5 to line 67, column 12 in FuzzInput
+1. Line 58, column 5 to line 61, column 27 in FuzzInput
+2. Line 58, column 5 to line 60, column 37 in FuzzInput
+3. Line 58, column 5 to line 59, column 71 in FuzzInput
+4. Line 58, column 5 to line 58, column 12 in FuzzInput
+5. Line 59, column 12 to line 59, column 71 in FuzzInput
+6. Line 60, column 12 to line 60, column 37 in FuzzInput
+7. Line 60, column 23 to line 60, column 36 in FuzzInput
+8. Line 60, column 25 to line 60, column 28 in FuzzInput
+9. Line 60, column 31 to line 60, column 34 in FuzzInput
+10. Line 61, column 12 to line 61, column 27 in FuzzInput
+11. Line 62, column 13 to line 67, column 11 in FuzzInput
+12. Line 63, column 14 to line 67, column 11 in FuzzInput
+13. Line 63, column 15 to line 65, column 26 in FuzzInput
+14. Line 63, column 16 to line 65, column 24 in FuzzInput
+15. Line 63, column 19 to line 63, column 51 in FuzzInput
+16. Line 63, column 30 to line 63, column 44 in FuzzInput
+
+
+Reason:
+Attempted to access index 3 of tuple
+<<TRUE, FALSE>>
+which is out of bounds.
+4 states generated, 4 distinct states found, 3 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-09 04:08:58)

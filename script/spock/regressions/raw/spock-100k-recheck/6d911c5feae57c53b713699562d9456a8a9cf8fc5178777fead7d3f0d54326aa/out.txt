@@ -1,0 +1,1 @@
+Spock: invariant State::inv_0 violated (3 distinct states)

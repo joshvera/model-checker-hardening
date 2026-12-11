@@ -1,0 +1,151 @@
+kind: module
+gen:
+  generation: 826
+  cohort: 9
+  richness: 360.0
+  parent: 929fec91c4476ff038ebbd28e66660c94d98706e6edb1a4d63f3ba1d8bba5ec9
+  operators: parity_flip
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-10T14:32:45Z
+    endTime: 2026-12-10T14:32:45Z (duration: 0s)
+  tlc:
+    verdict: fail
+    code: 75 (spec_eval)
+    detail: Attempted to compute the value of an expression of form
+    startTime: 2026-12-10T14:32:45Z
+    endTime: 2026-12-10T14:32:47Z (duration: 2s)
+    metrics:
+      phase: explore
+      initStates: 3
+      distinctStates: 6
+      generatedStates: 7
+      projectedStates: 5
+      depth: 1
+      projectedDepth: 1
+      actions: 2
+      actionsFired: 1
+      actionsDiscovering: 1
+      dataActions: 1
+      maxStateNodes: 8
+      maxCardinality: 3
+      maxNesting: 2
+  generic:
+    verdict: counterexample
+    startTime: 2026-12-10T14:32:45Z
+    endTime: 2026-12-10T14:32:46Z (duration: 1s)
+  aggregator:
+    verdict: fail
+    startTime: 2026-12-10T14:32:47Z
+    endTime: 2026-12-10T14:32:47Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Seq({ field0: Str });
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: ((Bool, ((Int) => Seq(Bool))) => Str);
+  *)
+  Op3(parameter1, parameter2(_)) == ""
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Act4 ==
+    var0'
+        \in { (var0 \o var0),
+          <<[field0 |-> "1"], [field0 |-> "2"], [field0 |-> "3"]>>,
+          var0,
+          <<[field0 |-> "1"], [field0 |-> "2"], [field0 |-> "3"]>>,
+          var0,
+          <<[field0 |-> "1"], [field0 |-> "2"], [field0 |-> "3"]>> }
+      \/ var0' = <<[field0 |-> "1"], [field0 |-> "2"], [field0 |-> "3"]>>
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0
+        \in UNION ({
+          ({ <<[field0 |-> "1"]>>, <<[field0 |-> "2"]>>, <<[field0 |-> "3"]>> }):
+            mapped5 \in { TRUE, FALSE },
+            mapped6 \in
+              { [
+                  indexedArg7 \in
+                    {[field1 |-> [ indexedArg8 \in {TRUE} |-> TRUE ]]} |->
+                    TRUE
+                ],
+                [
+                  indexedArg9 \in
+                    {[field1 |-> [ indexedArg10 \in {FALSE} |-> FALSE ]]} |->
+                    FALSE
+                ] }
+        })
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((step < 5
+          /\ (TRUE
+            \/ (\A q11 \in (CHOOSE bound12 \in {
+              filtered13 \in
+                (CHOOSE bound14 \in { { <<{TRUE}, {TRUE}, {TRUE}>>,
+                    <<{TRUE}, {FALSE}>>,
+                    <<{TRUE}, {FALSE}>> },
+                  { <<{TRUE}>>, <<{FALSE}>> },
+                  { <<{TRUE}>>, <<{FALSE}>> },
+                  { <<{TRUE}>>, <<{FALSE}>> },
+                  { <<{TRUE}>>, <<{FALSE}>> },
+                  { <<{TRUE}>>, <<{FALSE}>> } }:
+                  FALSE):
+                FALSE
+            }:
+              FALSE)[
+              1
+            ]:
+              q11))
+          /\ Act4
+          /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv == -Cardinality({ "h", "" }) + step <= 1
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

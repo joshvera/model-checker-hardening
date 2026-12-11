@@ -1,0 +1,165 @@
+kind: module
+gen:
+  generation: 355
+  cohort: 4
+  richness: 275.0
+  parent: b20fc434f3995939d504a274f7b596bc832785b59457e21a37b186069a3f8254
+  operators: random_byte
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-08T08:23:09Z
+    endTime: 2026-12-08T08:23:09Z (duration: 0s)
+  generic:
+    verdict: crashed
+    startTime: 2026-12-08T08:23:09Z
+    endTime: 2026-12-08T08:23:09Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Set((Seq(Str) -> Int));
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: ((Bool, ((MODEL) => { field0: Set(Str), field1: Bool })) => Bool);
+  *)
+  Op3(parameter1, parameter2(_)) == parameter1
+  
+  (*
+    @type: ((Set((Int -> (Str -> Bool)))) => Bool);
+  *)
+  Act5(actionArg4) ==
+    var0'
+      = { [ indexedArg6 \in {<<"1">>} |-> 1 ],
+        [ indexedArg7 \in {<<"2">>} |-> 2 ],
+        [ indexedArg8 \in {<<"3">>} |-> 3 ] }
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0
+        \in SUBSET ([(LET (*
+          @type: ((((<<{ field4: Bool }>>) => Bool)) => Set(Seq(Str)));
+        *)
+        LocalOp10(parameter9(_)) == { <<"1">>, <<"2">>, <<"3">> }
+        IN
+        { <<"1">>, <<"2">>, <<"3">> })
+          -> { 1, 2, 3 }])
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((step < 5
+          /\ Act5([
+            (LET (*
+              @type: (() => ((Bool -> <<Bool, Str>>) -> Set((Int -> (Str -> Bool)))));
+            *)
+            LocalOp11 ==
+              <<
+                <<
+                  [
+                    indexedArg12 \in
+                      {[ indexedArg13 \in {TRUE} |-> <<TRUE, "1">> ]} |->
+                      {[
+                        indexedArg14 \in {1} |->
+                          [ indexedArg15 \in {"1"} |-> TRUE ]
+                      ]}
+                  ], [
+                    indexedArg16 \in
+                      {[ indexedArg17 \in {FALSE} |-> <<FALSE, "2">> ]} |->
+                      {[
+                        indexedArg18 \in {2} |->
+                          [ indexedArg19 \in {"2"} |-> FALSE ]
+                      ]}
+                  ], [
+                    indexedArg20 \in
+                      {[ indexedArg21 \in {TRUE} |-> <<TRUE, "3">> ]} |->
+                      {[
+                        indexedArg22 \in {3} |->
+                          [ indexedArg23 \in {"3"} |-> TRUE ]
+                      ]}
+                  ]
+                >>[
+                  1
+                ]
+              >>[
+                1
+              ]
+            IN
+            [
+              terminalArg24 \in
+                { [ indexedArg25 \in {TRUE} |-> <<TRUE, "1">> ],
+                  [ indexedArg26 \in {FALSE} |-> <<FALSE, "2">> ],
+                  [ indexedArg27 \in {TRUE} |-> <<TRUE, "3">> ] } |->
+                { [ indexedArg28 \in {1} |-> [ indexedArg29 \in {"1"} |-> TRUE ] ],
+                  [
+                    indexedArg30 \in {2} |->
+                      [ indexedArg31 \in {"2"} |-> FALSE ]
+                  ],
+                  [ indexedArg32 \in {3} |-> [ indexedArg33 \in {"3"} |-> TRUE ] ]
+                }
+            ]) EXCEPT
+              ![[ terminalArg34 \in { TRUE, FALSE } |-> <<FALSE, "">> ]] =
+                { [ indexedArg35 \in {1} |-> [ indexedArg36 \in {"1"} |-> TRUE ] ],
+                  [
+                    indexedArg37 \in {2} |->
+                      [ indexedArg38 \in {"2"} |-> FALSE ]
+                  ],
+                  [ indexedArg39 \in {3} |-> [ indexedArg40 \in {"3"} |-> TRUE ] ]
+                }
+          ][
+            [ terminalArg41 \in { TRUE, FALSE } |-> <<FALSE, "">> ]
+          ])
+          /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv ==
+    Head((CASE FALSE
+        -> <<
+          [field2 |-> "value1_OF_MODEL", field3 |-> <<TRUE>>], [field2 |->
+              "value2_OF_MODEL",
+            field3 |-> <<FALSE>>]
+        >>[
+          step
+        ][
+          "field3"
+        ]))
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

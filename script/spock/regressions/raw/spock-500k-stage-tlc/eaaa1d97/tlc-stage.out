@@ -1,0 +1,49 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 5 and seed 9108018504478999379 with 1 worker on 16 cores with 30688MB heap and 64MB offheap memory [pid: 56822] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-500k-stage-tlc/eaaa1d97/FuzzInput.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-3507391740699018949/Integers.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-3507391740699018949/Sequences.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-3507391740699018949/FiniteSets.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-3507391740699018949/TLC.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-3507391740699018949/Apalache.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-3507391740699018949/Variants.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-3507391740699018949/Naturals.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module FuzzInput
+Linting of module Apalache
+Linting of module Variants
+Linting of module FuzzInput
+Starting... (2026-12-09 04:08:51)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 04:08:51.
+Error: Invariant Inv is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ step = 0
+/\ var0 = "default_OF_MODEL"
+/\ var1 = 1
+/\ var2 = (FALSE :> FALSE @@ TRUE :> FALSE)
+
+State 2: <Next line 58, col 5 to line 65, col 12 of module FuzzInput>
+/\ step = 1
+/\ var0 = "default_OF_MODEL"
+/\ var1 = 1
+/\ var2 = (FALSE :> FALSE @@ TRUE :> FALSE)
+
+State 3: <Next line 58, col 5 to line 65, col 12 of module FuzzInput>
+/\ step = 2
+/\ var0 = "default_OF_MODEL"
+/\ var1 = 1
+/\ var2 = (FALSE :> FALSE @@ TRUE :> FALSE)
+
+6 states generated, 5 distinct states found, 2 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-09 04:08:51)

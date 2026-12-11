@@ -1,0 +1,106 @@
+kind: module
+gen:
+  generation: 85
+  cohort: 9
+  richness: 45.0
+  parent: 7276a14894710ef71a41f26ee11b72fde37907ad4f5703913d112627e1bd4451
+  operators: random_byte
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-07T04:29:11Z
+    endTime: 2026-12-07T04:29:11Z (duration: 0s)
+  tlc:
+    verdict: pass
+    startTime: 2026-12-07T04:29:11Z
+    endTime: 2026-12-07T04:29:12Z (duration: 1s)
+    metrics:
+      phase: complete
+      initStates: 2
+      distinctStates: 17
+      generatedStates: 47
+      projectedStates: 3
+      depth: 5
+      projectedDepth: 1
+      actions: 3
+      actionsFired: 3
+      actionsDiscovering: 2
+      dataActions: 1
+      maxStateNodes: 8
+      maxCardinality: 2
+      maxNesting: 3
+  generic:
+    verdict: fail
+    code: 75 (spec_eval)
+    startTime: 2026-12-07T04:29:11Z
+    endTime: 2026-12-07T04:29:12Z (duration: 1s)
+  aggregator:
+    verdict: fail
+    startTime: 2026-12-07T04:29:12Z
+    endTime: 2026-12-07T04:29:12Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Seq(Set(Set(Bool)));
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: ((Int) => Int);
+  *)
+  Op2(parameter1) == 1
+  
+  (*
+    @type: ((Int) => Bool);
+  *)
+  Act4(actionArg3) == var0' = <<{{TRUE}}, {{FALSE}}>>
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init == var0 \in { <<{{TRUE}}>>, <<{{FALSE}}>> } /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((step < 5 /\ var0' \in {var0} /\ step' = step + 1)
+        \/ (step < 5 /\ Act4((1 ^ 1 + 1)) /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv == ~IsFiniteSet(Nat)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

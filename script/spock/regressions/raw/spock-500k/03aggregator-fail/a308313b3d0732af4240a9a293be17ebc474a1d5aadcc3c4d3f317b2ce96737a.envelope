@@ -1,0 +1,114 @@
+kind: module
+gen:
+  generation: 161
+  cohort: 1
+  richness: 29.0
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-07T21:49:41Z
+    endTime: 2026-12-07T21:49:41Z (duration: 0s)
+  tlc:
+    verdict: pass
+    startTime: 2026-12-07T21:49:41Z
+    endTime: 2026-12-07T21:49:42Z (duration: 1s)
+    metrics:
+      phase: complete
+      initStates: 1
+      distinctStates: 1
+      generatedStates: 2
+      projectedStates: 1
+      depth: 0
+      projectedDepth: 0
+      actions: 2
+      actionsFired: 1
+      actionsDiscovering: 0
+      dataActions: 0
+      maxStateNodes: 5
+      maxCardinality: 3
+      maxNesting: 1
+  generic:
+    verdict: fail
+    code: 75 (spec_eval)
+    startTime: 2026-12-07T21:49:41Z
+    endTime: 2026-12-07T21:49:42Z (duration: 1s)
+  aggregator:
+    verdict: fail
+    startTime: 2026-12-07T21:49:42Z
+    endTime: 2026-12-07T21:49:42Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Set(Int);
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: (() => Seq(Set(Str)));
+  *)
+  Op1 == [field0 |-> <<{"1"}, {"2"}, {"3"}>>]["field0"]
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Act2 == var0' = { filtered3 \in [field1 |-> var0]["field1"]: FALSE }
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0
+        = DOMAIN ([
+          terminalArg4 \in { 1, 2, 3 } |->
+            <<
+              [ indexedArg5 \in {TRUE} |-> TRUE ], [
+                indexedArg6 \in {FALSE} |->
+                  FALSE
+              ]
+            >>
+        ])
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((step < 5/\ var0' = Int/\ step' = step + 1/\ FALSE))
+      \/ UNCHANGED (<<var0, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

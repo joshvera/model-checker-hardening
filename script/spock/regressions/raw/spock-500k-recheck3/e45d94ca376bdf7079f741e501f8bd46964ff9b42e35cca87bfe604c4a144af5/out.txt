@@ -1,0 +1,1 @@
+Spock evaluation error: computing the initial states: choose found no element for which its condition holds

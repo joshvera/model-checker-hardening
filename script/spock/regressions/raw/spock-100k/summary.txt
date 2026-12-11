@@ -1,0 +1,75 @@
+Random seed: 7999367159882842052
+Technique: pbt
+Workflow run finished for '~/fuzztla-corpora/spock-100k'
+Counts and elapsed times are cumulative across corpus runs.
+Generation: 99
+Entries (max_entries): 100000/100000
+Replays: 0
+Total elapsed: 3h 39m 29s
+Stop reason: COMPLETED
+
+INPUTS
+  Generated inputs: 100000
+  Candidate attempts: 159073
+  Generator rejected: 0
+  Richness rejected: 11784
+  Duplicate inputs: 1669
+  Mutant clones: 32714
+  Known defects: 12906
+  Min richness: 0
+  Avg richness: 101585.981
+  Max richness: 294984016
+  Generator elapsed: 49m 35s
+
+PARSER
+  Queued: 0
+  Pass 99962
+  Fail 38
+  Crash 0
+  Summed worker time: 31m 58s
+
+TLC
+  Queued: 0
+  Pass 20850
+  Cex 29219
+  Fail 49538
+  Crash 355
+  Summed worker time: 7h 40m 2s
+
+TLC-N
+  Queued: 0
+  Pass 0
+  Cex 0
+  Fail 0
+  Crash 0
+  Summed worker time: 0s
+
+APALACHE
+  Queued: 0
+  Pass 0
+  Cex 0
+  Fail 0
+  Crash 0
+  Summed worker time: 0s
+
+GENERIC
+  Queued: 0
+  Pass 20854
+  Cex 29216
+  Fail 49890
+  Crash 2
+  Summed worker time: 2h 11m 45s
+
+AGGREGATOR
+  Queued: 0
+  Agree 99580
+  Differ 25
+  Summed worker time: 1m 29s
+
+QUALITY
+  Queued: 0
+  Keep 2684
+  Drop 96896
+  Summed worker time: 13m 29s
+Cex: counterexamples; Agree/Differ: checker conformance; Keep/Drop: quality selection.
+Queued counts are the final inventory.

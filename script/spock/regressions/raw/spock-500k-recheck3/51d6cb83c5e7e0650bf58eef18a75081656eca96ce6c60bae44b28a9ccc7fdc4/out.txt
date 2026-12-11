@@ -1,0 +1,1 @@
+Spock evaluation error: computing the initial states: head of an empty sequence

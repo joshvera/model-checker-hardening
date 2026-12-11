@@ -1,0 +1,10 @@
+12bfa64ddbde	1 -> 75	Spock evaluation error: computing the initial states: choose found no element for which its condition holds
+1d6a7d4f071a	12 -> 75	Spock evaluation error: computing the initial states: the key isn't in the map
+7ab50401b281	0 -> 75	Spock evaluation error: computing the successors of a state: choose found no element for which its condition holds
+7f6064eb1976	75 -> 12	Spock: invariant State::inv_0 violated (1 distinct states)
+a7f9a3f31379	0 -> 75	Spock evaluation error: computing the initial states: choose found no element for which its condition holds
+ae8e97e5fa6b	0 -> 75	Spock evaluation error: computing the initial states: choose found no element for which its condition holds
+b44b14b6f9cf	1 -> 75	Spock evaluation error: computing the successors of a state: choose found no element for which its condition holds
+bead00bb6cc1	0 -> 75	Spock evaluation error: computing the initial states: the key isn't in the map
+c9150cf34a64	0 -> 75	Spock evaluation error: computing the initial states: choose found no element for which its condition holds
+ee0b28d194af	0 -> 75	Spock evaluation error: computing the initial states: choose found no element for which its condition holds
