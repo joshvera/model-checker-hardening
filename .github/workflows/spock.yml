@@ -15,10 +15,8 @@ on:
       entries:
         description: max_entries of the campaign
         default: "200"
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  # Pull requests and pushes to main run it through gate.yml.
+  workflow_call:
 
 permissions:
   contents: read

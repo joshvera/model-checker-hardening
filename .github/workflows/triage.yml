@@ -1,24 +1,8 @@
 name: Corpus triage
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "script/**"
-      - "findings/**"
-      - "conformance/**"
-      # The campaign report reads the export-db schema.
-      - "src/main/java/io/github/tlaplus/hardening/database/**"
-      - ".github/workflows/triage.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "script/**"
-      - "findings/**"
-      - "conformance/**"
-      # The campaign report reads the export-db schema.
-      - "src/main/java/io/github/tlaplus/hardening/database/**"
-      - ".github/workflows/triage.yml"
+  # Pull requests and pushes to main run it through gate.yml, which holds its paths.
+  workflow_call:
   workflow_dispatch:
 
 concurrency:
