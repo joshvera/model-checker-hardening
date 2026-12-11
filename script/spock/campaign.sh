@@ -3,9 +3,11 @@
 # as the generic checker against TLC, run it, and print the disagreements. Run `make package
 # spock-build` first. MAX_CPUS caps the cores the run uses (default: all of them).
 #
-# Exits nonzero when the run fails or Spock crashes other than by refusing a module
-# (`Spock translation: unsupported`) or timing out; disagreements with TLC are reported, not
-# failed on, since some are known (conformance/).
+# Exits nonzero when the run fails, when Spock crashes other than by refusing a module
+# (`Spock translation: unsupported`) or timing out, or when Spock disagrees with TLC on an
+# entry that no finding or conformance note explains (gate.py: triager label NEW). Known
+# disagreements pass. MIN_AGREE and MIN_VERDICTS (default 0) fail a run that compared fewer
+# entries, or got fewer Spock verdicts, than that. SEED fixes the generator's seed.
 set -euo pipefail
 corpus=$1 mode=$2 entries=$3
 here=$(cd "$(dirname "$0")" && pwd)
@@ -13,7 +15,7 @@ mch=$(cd "$here/../.." && pwd)
 if [ "$mode" = capture ]; then toml=$here/capture.toml; export FUZZTLA_CAPTURE=$PWD/capture
 else toml=$mch/generic/spock.toml; fi
 "$mch/bin/fuzztla" init --how=pbt --corpus "$corpus" --generic "$toml"
-python3 "$here/configure.py" "$corpus/config.toml" "$entries" "${MAX_CPUS:-}"
+python3 "$here/configure.py" "$corpus/config.toml" "$entries" "${MAX_CPUS:-}" "${SEED:-}"
 "$mch/bin/fuzztla" run --corpus "$corpus" ${MAX_CPUS:+--max-cpus="$MAX_CPUS"} 2>&1 | tail -80 | tee "$corpus/summary.txt"
 # The modules behind each disagreement, and in capture mode TLC's verdict of every entry.
 dirs="03aggregator-fail 02gen-crash"
@@ -44,6 +46,7 @@ if [ "$mode" != capture ]; then
   python3 "$here/shapes.py" "$corpus" || status=1
   cp "$corpus"/02gen-crash/*.stacktrace "$corpus/differ/02gen-crash/" 2>/dev/null || true
   python3 "$here/crashes.py" "$corpus/02gen-crash" || status=1
+  python3 "$here/gate.py" "$corpus" --min-agree "${MIN_AGREE:-0}" --min-verdicts "${MIN_VERDICTS:-0}" || status=1
 fi
 # Artifacts don't reach every reader, so on CI the log carries them too, as a base64 tarball.
 if [ -z "${CI:-}" ]; then

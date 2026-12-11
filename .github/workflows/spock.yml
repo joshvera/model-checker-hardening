@@ -1,6 +1,9 @@
 # Spock as the generic checker (script/spock, joshvera's fork only): the translator's tests and a
-# 200-entry smoke campaign, Spock vs TLC, when a change touches it. Real campaigns run on a big
-# machine (script/spock/run-local.sh); their reports are docs/reports/spock-NN-pbt.md.
+# 200-entry smoke campaign, Spock vs TLC, on every pull request and push to main. The smoke
+# campaign has a fixed seed and fails on a disagreement no finding explains (gate.py), and when
+# fewer than 180 entries agree or Spock gives fewer than 40 verdicts (195 and 49 at 07d728b).
+# Real campaigns run on a big machine (script/spock/run-local.sh); their reports are
+# docs/reports/spock-NN-pbt.md.
 name: Spock
 
 on:
@@ -14,10 +17,8 @@ on:
         default: "200"
   pull_request:
     branches: [main]
-    paths: [script/spock/**, generic/spock.toml, Makefile, .github/workflows/spock.yml]
   push:
     branches: [main]
-    paths: [script/spock/**, generic/spock.toml, Makefile, .github/workflows/spock.yml]
 
 permissions:
   contents: read
@@ -29,6 +30,11 @@ defaults:
 env:
   MODE: ${{ inputs.mode || 'campaign' }}
   ENTRIES: ${{ inputs.entries || '200' }}
+  # The floors and the seed hold for the default 200-entry smoke; a dispatch with other
+  # entries draws freely and sets no floor.
+  SEED: ${{ (inputs.entries || '200') == '200' && '6494404880368089643' || '' }}
+  MIN_AGREE: ${{ (inputs.entries || '200') == '200' && '180' || '0' }}
+  MIN_VERDICTS: ${{ (inputs.entries || '200') == '200' && '40' || '0' }}
 
 jobs:
   spock:
