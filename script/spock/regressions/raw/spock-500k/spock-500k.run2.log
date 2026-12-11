@@ -1,0 +1,76 @@
+Random seed: 4007729851273737474
+Technique: pbt
+fuzztla: warning: continuing corpus '~/fuzztla-corpora/spock-500k', which is now marked as not reproducible (.not-reproducible)
+Workflow run finished for '~/fuzztla-corpora/spock-500k'
+Counts and elapsed times are cumulative across corpus runs.
+Generation: 499
+Entries (max_entries): 500000/500000
+Replays: 0
+Total elapsed: 19h 59m 50s
+Stop reason: COMPLETED
+
+INPUTS
+  Generated inputs: 500000
+  Candidate attempts: 745617
+  Generator rejected: 0
+  Richness rejected: 58294
+  Duplicate inputs: 10465
+  Mutant clones: 124484
+  Known defects: 52374
+  Min richness: 0
+  Avg richness: 45894.39
+  Max richness: 411471329
+  Generator elapsed: 3h 17m 9s
+
+PARSER
+  Queued: 0
+  Pass 499798
+  Fail 202
+  Crash 0
+  Summed worker time: 3h 11m 43s
+
+TLC
+  Queued: 0
+  Pass 143717
+  Cex 91780
+  Fail 261647
+  Crash 2654
+  Summed worker time: 3d 14h 34m 44s
+
+TLC-N
+  Queued: 0
+  Pass 0
+  Cex 0
+  Fail 0
+  Crash 0
+  Summed worker time: 0s
+
+APALACHE
+  Queued: 0
+  Pass 0
+  Cex 0
+  Fail 0
+  Crash 0
+  Summed worker time: 0s
+
+GENERIC
+  Queued: 0
+  Pass 143710
+  Cex 91752
+  Fail 263559
+  Crash 777
+  Summed worker time: 19h 33m
+
+AGGREGATOR
+  Queued: 0
+  Agree 496331
+  Differ 44
+  Summed worker time: 12m 10s
+
+QUALITY
+  Queued: 0
+  Keep 7260
+  Drop 489071
+  Summed worker time: 6h 47m 34s
+Cex: counterexamples; Agree/Differ: checker conformance; Keep/Drop: quality selection.
+Queued counts are the final inventory.

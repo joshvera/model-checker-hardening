@@ -1,0 +1,116 @@
+kind: module
+gen:
+  generation: 459
+  cohort: 4
+  richness: 154.0
+  parent: f365398bdb620e989549bdd280574bbdb0b845718d5bff94d6824e8e59aec685
+  operators: copy
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-08T11:28:42Z
+    endTime: 2026-12-08T11:28:42Z (duration: 0s)
+  generic:
+    verdict: crashed
+    startTime: 2026-12-08T11:28:42Z
+    endTime: 2026-12-08T11:28:42Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Set((Int -> Str));
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Bool;
+    *)
+    var1
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: ((Bool, { field0: Str }, <<Bool, Bool>>) => Bool);
+  *)
+  Op5(parameter2, parameter3, parameter4) == parameter2
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Act7 ==
+    var1'
+      \in { (IsFiniteSet((Head((Append(<<{"1"}, {"2"}, {"3"}>>, { "1", "2", "3" })))))),
+        var1 }
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0 \in SUBSET ([<<{ 1, 2, 3 }>>[1] -> { "1", "2", "3" }])
+      /\ var1 = FALSE
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((\E actionParam8 \in { (Head((Append(((LET (*
+            @type: (() => Seq(<<Bool, Str>>));
+          *)
+          LocalOp9 ==
+            CASE CASE ~({ TRUE, FALSE } \subseteq { TRUE, FALSE }) -> FALSE
+                -> <<<<TRUE, "1">>, <<FALSE, "2">>, <<TRUE, "3">>>>
+          IN
+          Append(<<<<TRUE, "1">>, <<FALSE, "2">>, <<TRUE, "3">>>>, <<var1, "">>))),
+          <<FALSE, "">>)))),
+          <<var1, "">>,
+          <<FALSE, "">> }:
+          step < 5
+            /\ var0'
+              = { [ indexedArg10 \in {1} |-> "1" ],
+                [ indexedArg11 \in {2} |-> "2" ],
+                [ indexedArg12 \in {3} |-> "3" ] }
+            /\ UNCHANGED var1
+            /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, var1, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv ==
+    <<"1", "2", "3">>
+      \notin {([
+        [ terminalArg6 \in { TRUE, FALSE } |-> <<"1", "2", "3">> ][FALSE] EXCEPT
+          ![step] = ""
+      ]
+        \o <<"1", "2", "3">>)}
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, var1, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

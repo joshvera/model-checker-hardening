@@ -1,0 +1,139 @@
+kind: module
+gen:
+  generation: 33
+  cohort: 7
+  richness: 20.0
+  parent: 215b378f6ba47976e0cae9b9624641d4e18a0bc2a348ce04d2f9f704cf3d289d
+  operators: random_byte
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-07T02:32:12Z
+    endTime: 2026-12-07T02:32:12Z (duration: 0s)
+  tlc:
+    verdict: counterexample
+    startTime: 2026-12-07T02:32:12Z
+    endTime: 2026-12-07T02:32:12Z (duration: 0s)
+    metrics:
+      phase: init
+      initStates: 1
+      distinctStates: 1
+      generatedStates: 1
+      projectedStates: 1
+      depth: 0
+      projectedDepth: 0
+      actions: 2
+      actionsFired: 0
+      actionsDiscovering: 0
+      dataActions: 0
+      maxStateNodes: 13
+      maxCardinality: 2
+      maxNesting: 3
+      traceLength: 0
+  generic:
+    verdict: fail
+    code: 75 (spec_eval)
+    startTime: 2026-12-07T02:32:12Z
+    endTime: 2026-12-07T02:32:12Z (duration: 0s)
+  aggregator:
+    verdict: fail
+    startTime: 2026-12-07T02:32:12Z
+    endTime: 2026-12-07T02:32:12Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: MODEL;
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: ((Set(Bool) -> Bool) -> Bool);
+    *)
+    var1
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0
+        \in DOMAIN ([
+          [
+            arg2 \in
+              { "value1_OF_MODEL", "value2_OF_MODEL" }
+                \union { "value1_OF_MODEL", "value2_OF_MODEL" } |->
+              FALSE
+          ] EXCEPT
+            !["default_OF_MODEL"] = FALSE
+        ])
+      /\ var1
+        = [
+          terminalArg3 \in
+            { [ indexedArg4 \in {{TRUE}} |-> TRUE ],
+              [ indexedArg5 \in {{FALSE}} |-> FALSE ] } |->
+            FALSE
+        ]
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((\E actionParam6 \in {((LET (*
+          @type: (() => Int);
+        *)
+        LocalOp7 ==
+          -(1
+            ^ (IF (LET (*
+                @type: ((Int, Int, Bool) => Bool);
+              *)
+              LocalOp11(parameter8, parameter9, parameter10) == parameter10
+              IN
+              FALSE)
+            THEN 1
+            ELSE 1))
+        IN
+        1)
+          <= 1)}:
+          step < 5
+            /\ var0' = "default_OF_MODEL"
+            /\ UNCHANGED var1
+            /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, var1, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv == step + (IF IsFiniteSet(Nat) THEN step ELSE 1) <= step
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, var1, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

@@ -1,0 +1,49 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 46 and seed 5027533366972254070 with 1 worker on 16 cores with 27300MB heap and 64MB offheap memory [pid: 51695] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-100k-recheck/12bfa64ddbdeb65622e4aad46edb673d1a85eae1ea09f89b0ee672b4ffe1543e/tlc/FuzzInput.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/Integers.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/Sequences.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/FiniteSets.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/TLC.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/Apalache.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/Variants.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/_TLCTrace.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/Naturals.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-17340516504073187217/TLCExt.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module FuzzInput
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module FuzzInput
+Starting... (2026-12-07 08:14:04)
+Computing initial states...
+Error: Attempted to evaluate a CASE with no conditions true.
+line 227, col 17 to line 370, col 56 of module FuzzInput
+Error: The error occurred when TLC was evaluating the nested
+expressions at the following positions:
+0. Line 223, column 3 to line 381, column 15 in FuzzInput
+1. Line 223, column 3 to line 380, column 7 in FuzzInput
+2. Line 224, column 9 to line 380, column 7 in FuzzInput
+3. Line 226, column 13 to line 378, column 17 in FuzzInput
+4. Line 227, column 16 to line 378, column 17 in FuzzInput
+5. Line 227, column 16 to line 377, column 17 in FuzzInput
+6. Line 227, column 16 to line 376, column 13 in FuzzInput
+7. Line 227, column 16 to line 374, column 13 in FuzzInput
+8. Line 227, column 16 to line 372, column 13 in FuzzInput
+9. Line 227, column 17 to line 370, column 56 in FuzzInput
+
+
+0 states generated, 0 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 0.
+Finished in 01s at (2026-12-07 08:14:05)
+exit 75

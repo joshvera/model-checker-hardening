@@ -1,0 +1,76 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 46 and seed 6998062065784439659 with 1 worker on 16 cores with 27300MB heap and 64MB offheap memory [pid: 26619] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-500k-recheck3/90a7795f245fa12e17b3d93ce310b96feb995d1f9f8b9fd478ee5a6aabfe9b1e/tlc/FuzzInput.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/Integers.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/Sequences.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/FiniteSets.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/TLC.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/Apalache.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/Variants.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/_TLCTrace.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/Naturals.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-10296731412951188837/TLCExt.tla (jar:file:~/github/fuzztla-spock-fork/target/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module FuzzInput
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module FuzzInput
+Starting... (2026-12-08 08:44:48)
+Computing initial states...
+Error: Attempted to evaluate a CASE with no conditions true.
+line 1368, col 39 to line 1847, col 81 of module FuzzInput
+While working on the initial state:
+/\ step = 0
+/\ var0 = "1"
+
+Error: The error occurred when TLC was evaluating the nested
+expressions at the following positions:
+0. Line 417, column 9 to line 417, column 80 in FuzzInput
+1. Line 417, column 9 to line 417, column 68 in FuzzInput
+2. Line 417, column 73 to line 417, column 80 in FuzzInput
+3. Line 1335, column 3 to line 1876, column 12 in FuzzInput
+4. Line 1335, column 4 to line 1875, column 12 in FuzzInput
+5. Line 1335, column 4 to line 1874, column 12 in FuzzInput
+6. Line 1335, column 4 to line 1873, column 12 in FuzzInput
+7. Line 1335, column 4 to line 1872, column 12 in FuzzInput
+8. Line 1335, column 4 to line 1871, column 12 in FuzzInput
+9. Line 1335, column 4 to line 1870, column 12 in FuzzInput
+10. Line 1335, column 5 to line 1869, column 7 in FuzzInput
+11. Line 1336, column 7 to line 1869, column 7 in FuzzInput
+12. Line 1337, column 10 to line 1868, column 17 in FuzzInput
+13. Line 1337, column 13 to line 1866, column 17 in FuzzInput
+14. Line 1337, column 13 to line 1865, column 11 in FuzzInput
+15. Line 1338, column 13 to line 1865, column 11 in FuzzInput
+16. Line 1338, column 14 to line 1863, column 28 in FuzzInput
+17. Line 1338, column 19 to line 1862, column 21 in FuzzInput
+18. Line 1338, column 20 to line 1861, column 15 in FuzzInput
+19. Line 1339, column 15 to line 1861, column 15 in FuzzInput
+20. Line 1339, column 15 to line 1859, column 15 in FuzzInput
+21. Line 1339, column 16 to line 1857, column 20 in FuzzInput
+22. Line 1340, column 18 to line 1857, column 19 in FuzzInput
+23. Line 1340, column 23 to line 1857, column 18 in FuzzInput
+24. Line 1341, column 19 to line 1856, column 48 in FuzzInput
+25. Line 1342, column 23 to line 1853, column 34 in FuzzInput
+26. Line 1343, column 28 to line 1853, column 33 in FuzzInput
+27. Line 1343, column 31 to line 1851, column 33 in FuzzInput
+28. Line 1354, column 31 to line 1851, column 32 in FuzzInput
+29. Line 1355, column 30 to line 1851, column 31 in FuzzInput
+30. Line 1356, column 34 to line 1851, column 31 in FuzzInput
+31. Line 1357, column 34 to line 1849, column 33 in FuzzInput
+32. Line 1368, column 38 to line 1849, column 33 in FuzzInput
+33. Line 1368, column 39 to line 1847, column 81 in FuzzInput
+
+
+1 states generated, 1 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 1.
+Finished in 00s at (2026-12-08 08:44:48)

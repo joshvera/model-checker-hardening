@@ -1,0 +1,133 @@
+kind: module
+gen:
+  generation: 232
+  cohort: 2
+  richness: 277.0
+  parent: 103b5aa2fc71699213b12d2a29ef3f33079df845013b83e08cd8e14a48801fc8
+  operators: copy
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-08T02:37:35Z
+    endTime: 2026-12-08T02:37:35Z (duration: 0s)
+  tlc:
+    verdict: fail
+    code: 75 (spec_eval)
+    detail: Attempted to compare overridden value Int with non-overridden value:
+    startTime: 2026-12-08T02:37:35Z
+    endTime: 2026-12-08T02:37:36Z (duration: 1s)
+    metrics:
+      phase: init
+      initStates: 1
+      distinctStates: 1
+      generatedStates: 1
+      projectedStates: 1
+      depth: 0
+      projectedDepth: 0
+      actions: 4
+      actionsFired: 0
+      actionsDiscovering: 0
+      dataActions: 0
+      maxStateNodes: 8
+      maxCardinality: 2
+      maxNesting: 3
+  generic:
+    verdict: pass
+    startTime: 2026-12-08T02:37:35Z
+    endTime: 2026-12-08T02:37:36Z (duration: 1s)
+    metrics:
+      phase: complete
+      distinctStates: 36
+  aggregator:
+    verdict: fail
+    startTime: 2026-12-08T02:37:36Z
+    endTime: 2026-12-08T02:37:36Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Seq(<<{ field0: Bool }>>);
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: ((<<Str>>) => MODEL);
+  *)
+  Op2(parameter1) == "default_OF_MODEL"
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Act3 ==
+    var0'
+      = [
+        (Append(var0, <<[field0 |-> FALSE]>>)) EXCEPT
+          ![1] = <<[field0 |-> FALSE]>>
+      ]
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0
+        \in { <<
+            <<[field0 |-> FALSE]>>, <<[field0 |-> FALSE]>>, <<[field0 |-> FALSE]>>,
+            <<[field0 |-> FALSE]>>, <<[field0 |-> FALSE]>>
+          >>,
+          <<<<[field0 |-> TRUE]>>, <<[field0 |-> FALSE]>>>>,
+          <<<<[field0 |-> TRUE]>>, <<[field0 |-> FALSE]>>>>,
+          <<<<[field0 |-> TRUE]>>, <<[field0 |-> FALSE]>>>>,
+          <<<<[field0 |-> TRUE]>>, <<[field0 |-> FALSE]>>>>,
+          <<<<[field0 |-> TRUE]>>, <<[field0 |-> FALSE]>>>>,
+          <<<<[field0 |-> TRUE]>>, <<[field0 |-> FALSE]>>>> }
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((step < 5 /\ (Act3 \/ var0' \in {var0}) /\ step' = step + 1)
+        \/ (\E actionParam4 \in DOMAIN ([
+          terminalArg5 \in { TRUE, FALSE } |->
+            FALSE
+        ]):
+          step < 5
+            /\ var0' = <<<<[field0 |-> TRUE]>>, <<[field0 |-> FALSE]>>>>
+            /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv == {} \notin { Int, { 1, 2, 3 } }
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

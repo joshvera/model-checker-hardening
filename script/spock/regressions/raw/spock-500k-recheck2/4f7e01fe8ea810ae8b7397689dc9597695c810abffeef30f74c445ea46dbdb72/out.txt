@@ -1,0 +1,1 @@
+Spock evaluation error: computing the successors of a state: index 2 is out of range for a sequence of length 2

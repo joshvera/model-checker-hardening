@@ -1,0 +1,45 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 85 and seed 4991617410198293557 with 1 worker on 16 cores with 30688MB heap and 64MB offheap memory [pid: 57402] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-500k-stage-tlc/min/m4/M.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-7997680177060058136/Integers.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-7997680177060058136/Sequences.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-7997680177060058136/_TLCTrace.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-7997680177060058136/Naturals.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-7997680177060058136/TLC.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-7997680177060058136/TLCExt.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-7997680177060058136/FiniteSets.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module M
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module M
+Starting... (2026-12-09 04:09:14)
+Warning: The invariant Inv is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 04:09:14.
+Error: Attempted to apply Head to the empty sequence.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+x = 0
+
+Error: The error occurred when TLC was evaluating the nested
+expressions at the following positions:
+0. Line 5, column 9 to line 5, column 55 in M
+1. Line 5, column 9 to line 5, column 41 in M
+2. Line 5, column 9 to line 5, column 13 in M
+3. Line 5, column 19 to line 5, column 40 in M
+4. Line 5, column 27 to line 5, column 40 in M
+5. Line 5, column 27 to line 5, column 36 in M
+
+
+2 states generated, 2 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-09 04:09:14)

@@ -1,0 +1,1 @@
+Spock evaluation error: computing the initial states: the key isn't in the map

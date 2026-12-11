@@ -1,0 +1,27 @@
+0b4ee514e442	75	Spock evaluation error: computing the successors of a state: choose found no element for which its condition holds
+0bb39e3079f4	12	Spock: invariant State::inv_0 violated (1 distinct states)
+1d6a7d4f071a	12	Spock: invariant State::inv_0 violated (1 distinct states)
+26f0a7629376	12	Spock: invariant State::inv_0 violated (1 distinct states)
+327929ddd138	12	Spock: invariant State::inv_0 violated (1 distinct states)
+3caa1200f1ba	0	18 states generated, 8 distinct states found, 0 states left on queue.
+4dad13c0a510	0	47 states generated, 17 distinct states found, 0 states left on queue.
+532f0fa09447	12	Spock: invariant State::inv_0 violated (1 distinct states)
+5456503442b9	12	Spock: invariant State::inv_0 violated (1 distinct states)
+5f56f2d8a556	12	Spock: invariant State::inv_0 violated (1 distinct states)
+6d911c5feae5	12	Spock: invariant State::inv_0 violated (3 distinct states)
+79065812f782	12	Spock: invariant State::inv_0 violated (5 distinct states)
+7ab50401b281	0	4 states generated, 2 distinct states found, 0 states left on queue.
+7f095de880e0	75	Spock evaluation error: computing the initial states: evaluating State::inv_0: the key isn't in the map
+7f6064eb1976	75	Spock evaluation error: computing the initial states: evaluating State::inv_0: tail of an empty sequence
+8426d9acd5f5	12	Spock: invariant State::inv_0 violated (1 distinct states)
+9ecea8615f7c	12	Spock: invariant State::inv_0 violated (5 distinct states)
+a7f9a3f31379	0	0 states generated, 0 distinct states found, 0 states left on queue.
+ae8e97e5fa6b	0	0 states generated, 0 distinct states found, 0 states left on queue.
+b670e51469a1	75	Spock evaluation error: computing the initial states: evaluating State::inv_0: the key isn't in the map
+bead00bb6cc1	0	0 states generated, 0 distinct states found, 0 states left on queue.
+c9150cf34a64	0	0 states generated, 0 distinct states found, 0 states left on queue.
+ee0b28d194af	0	0 states generated, 0 distinct states found, 0 states left on queue.
+f323eddaf652	0	22 states generated, 6 distinct states found, 0 states left on queue.
+f486eb31f4c5	0	0 states generated, 0 distinct states found, 0 states left on queue.
+12bfa64ddbde	1	Spock exited with status 150: error limit: computing the initial states: a recursion deeper than 100000 calls
+b44b14b6f9cf	1	Spock exited with status 150: error limit: computing the initial states: a recursion deeper than 100000 calls

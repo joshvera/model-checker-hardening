@@ -1,0 +1,1 @@
+Spock translation: unsupported: function over Int, Nat or STRING as a value
