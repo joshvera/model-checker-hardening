@@ -70,8 +70,12 @@ jobs:
         run: SPOCK=$(ls -d target/checkers/spock-[0-9a-f]*/spock | head -1) python3 -m unittest discover -s script/spock/tests -v
       - name: Replay the campaign disagreements
         if: env.MODE != 'capture'
+        # The tla2tools snapshot leaves out javax.mail, which tlc2.TLC.main loads; FuzzTLA
+        # never calls main, so only this step needs it.
         run: |
-          python3 script/spock/regressions/replay.py --tlc target/tla2tools.jar \
+          mvn -B -q dependency:copy -Dartifact=com.sun.mail:mailapi:1.6.2 \
+            -DoutputDirectory=target -Dmdep.stripVersion=true
+          python3 script/spock/regressions/replay.py --tlc target/tla2tools.jar:target/mailapi.jar \
             --spock-tlc "$(ls -d target/checkers/spock-[0-9a-f]*/spock_tlc.py | head -1)"
       - name: Campaign
         run: script/spock/campaign.sh "$PWD/corpus" "$MODE" "$ENTRIES"

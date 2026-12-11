@@ -244,13 +244,16 @@ def load():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tlc", required=True, help="tla2tools.jar")
+    ap.add_argument("--tlc", required=True,
+                    help="TLC classpath: tla2tools.jar, plus mailapi.jar when the JAR is the Maven "
+                         "snapshot, which leaves out the javax.mail classes tlc2.TLC.main loads")
     ap.add_argument("--spock-tlc", required=True, help="spock_tlc.py of a spock-build bundle")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     ap.add_argument("--only", default="", help="comma-separated hash prefixes")
     ap.add_argument("--observe", help="write the observed verdicts to this TSV")
     a = ap.parse_args()
-    a.tlc, a.spock_tlc = (str(pathlib.Path(p).resolve()) for p in (a.tlc, a.spock_tlc))
+    a.tlc = os.pathsep.join(str(pathlib.Path(p).resolve()) for p in a.tlc.split(os.pathsep))
+    a.spock_tlc = str(pathlib.Path(a.spock_tlc).resolve())
     cases = load()
     if a.only:
         keep = tuple(a.only.split(","))
