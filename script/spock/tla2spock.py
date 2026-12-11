@@ -275,8 +275,10 @@ class Translator:
         if k == "TlaBoolSet":
             return "{false, true}"
         if k in ("TlaIntSet", "TlaNatSet", "TlaStrSet"):
-            # Only membership in these is translated (see SET_IN); TLC can't enumerate them.
-            return self.fail(t)
+            # Only membership in these, and the operators that test it, are translated (see
+            # SET_IN). Anywhere else TLC may still hold the set as a value and only test
+            # membership later (a CASE arm, a tuple element), so refuse rather than fail.
+            raise Unsupported("Int, Nat or STRING as a value")
         raise Unsupported(f"value {k}")
 
     def name(self, n, env, ctx):
@@ -477,7 +479,7 @@ class Translator:
             return f"({P(0)} == {P(0)})"  # evaluates its operand, as TLC does
         # quantifiers and choice
         if o in ("EXISTS3", "FORALL3", "CHOOSE3"):
-            dom = X(1)
+            dom = self.bound(a[1], env, ctx)
             x, env2 = self.bind(a[0], env)
             body = self.expr(a[2], env2, ctx)
             kw = {"EXISTS3": "exists", "FORALL3": "all", "CHOOSE3": "choose"}[o]
@@ -508,10 +510,6 @@ class Translator:
         if o == "EXCEPT":
             return self.except_(a, env, ctx)
         if o == "TUPLE":
-            if any(domain_of_fun_ctor(x) for x in a):
-                # TLC takes DOMAIN [x \\in S |-> e] inside a tuple without evaluating e, but
-                # evaluates e everywhere else (DOMAIN alone, in a set, in a comparison).
-                raise Unsupported("DOMAIN of a function constructor inside a tuple")
             if t[0] == "Seq":
                 if not a:
                     return self.helper("empty_seq", t) + "()"
@@ -591,10 +589,16 @@ class Translator:
             return out
         raise Unsupported("UNCHANGED of an expression")
 
+    def bound(self, e, env, ctx):
+        """A binder's domain. Int, Nat or STRING there is an error, as TLC can't enumerate it."""
+        if is_infinite(e):
+            return self.fail(parse_type(e["type"]))
+        return self.expr(e, env, ctx)
+
     def binders(self, pairs, env, ctx):
         """Binders `x in S, y in T`, and the lets that evaluate every domain first, as TLC does
         (an empty S does not spare T's errors)."""
-        doms = [self.paren(self.expr(pairs[i + 1], env, ctx)) for i in range(0, len(pairs), 2)]
+        doms = [self.paren(self.bound(pairs[i + 1], env, ctx)) for i in range(0, len(pairs), 2)]
         if len(doms) > 1:
             ds = [self.new_name("d") for _ in doms]
             lets = "".join(f"let {d} = {x}; " for d, x in zip(ds, doms))
@@ -786,7 +790,11 @@ class Translator:
                 if o == "AND":
                     conjuncts = [(x, env_c) for x in a] + rest
                     continue
-                if o == "OR" and self.is_action(c, env_c):
+                # TLC enumerates the disjuncts of an action as branches until every variable is
+                # assigned, so `TRUE \\/ e` there evaluates e; after that it evaluates the
+                # conjunct as a Boolean and short-circuits.
+                # A primed subexpression then only reads an assigned value.
+                if o == "OR" and len(st.assigned) < len(self.var_names()):
                     arms = [self.action([(x, env_c)] + rest, env, st.copy()) for x in a]
                     return st.prefix() + "any { " + ", ".join(arms) + " }" + st.suffix()
                 if o == "IF_THEN_ELSE" and self.is_action(c, env_c):
@@ -1074,21 +1082,6 @@ def read_cfg(text):
 
 def is_fun_ctor(e):
     return e["kind"] == "OperEx" and e["oper"] == "FUN_CTOR" and len(e["args"]) == 3
-
-
-def domain_of_fun_ctor(e):
-    """Whether e contains DOMAIN [x \\in S |-> b]."""
-    stack = [e]
-    while stack:
-        x = stack.pop()
-        if x.get("kind") == "OperEx":
-            if x["oper"] == "DOMAIN" and is_fun_ctor(x["args"][0]):
-                return True
-            stack.extend(y for y in x["args"] if isinstance(y, dict))
-        elif x.get("kind") == "LetInEx":
-            stack.append(x["body"])
-            stack.extend(d["body"] for d in x.get("decls", []) if isinstance(d, dict) and "body" in d)
-    return False
 
 
 INFINITE_SETS = ("TlaIntSet", "TlaNatSet", "TlaStrSet")

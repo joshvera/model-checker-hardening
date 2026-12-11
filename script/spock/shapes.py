@@ -6,8 +6,9 @@ completes with its own verdict, and the entry stays NEW. campaign.sh writes, for
 03aggregator-fail, the known-defect signatures of signatures/all-defects.toml that its module
 matches (`fuzztla print --known-defects`, CORPUS/differ/03aggregator-fail/<hash>.known).
 
-This script rewrites the triager's NEW rows whose module matches a printer signature in
-PRINTER_FINDINGS to that finding, writing CORPUS/differ/03aggregator-fail-triage.csv, and lists
+This script rewrites the triager's rows whose module matches a printer signature in
+PRINTER_FINDINGS to that finding, whatever the triager's diagnostic class (in spock-04, 17
+printer-009 entries matched case-without-matching-arm first), writing CORPUS/differ/03aggregator-fail-triage.csv, and lists
 every entry's matches in CORPUS/differ/03aggregator-fail-shapes.csv. A signature is a shape, not
 a proof: the deviation together with the shape attributes the entry, as the 17 printer-009
 entries of spock-03 were attributed by hand."""
@@ -31,9 +32,9 @@ def signature_ids(report):
 
 
 def attribute(issue, ids):
-    if issue != NEW:
-        return issue
-    return next((PRINTER_FINDINGS[i] for i in ids if i in PRINTER_FINDINGS), NEW)
+    """A printer shape wins over a diagnostic class: TLC checked a different module, so its
+    diagnostic (often "CASE with no conditions true") is a symptom of the printer defect."""
+    return next((PRINTER_FINDINGS[i] for i in ids if i in PRINTER_FINDINGS), issue)
 
 
 def main(corpus):
