@@ -82,7 +82,8 @@ operator, LET and LAMBDA where it is applied and keeps TLC's semantics where Spo
   as in TLC.
   Testing membership in an enumeration that holds one (`x \in {Int, S}`) is an error, as TLC's
   comparison of a value with `Int` is; so is `S \intersect {Int, T}` for a nonempty `S`.
-  As a value TLC can hold, they are refused (exit 1, unsupported): a set element (`{Int}`),
+  As a value TLC can hold, they are refused (exit 1, unsupported): anywhere outside those
+  operators and a binder's domain, such as a CASE arm or a tuple element; a set element (`{Int}`),
   `Int \union S`,
   the element in `Int \in S`, the left side of `Int \subseteq S`, a variable's value
   (`x' = Int`), and a function over them (`[x \in Int |-> e]`) other than one applied at once.
@@ -91,9 +92,11 @@ operator, LET and LAMBDA where it is applied and keeps TLC's semantics where Spo
   more than 1,000,000 elements; `x \in SUBSET S` is tested as `x \subseteq S`, as in TLC.
   `UNION SUBSET S` is `S`, an error from 17 elements on: TLC sums the members' sizes
   (n * 2^(n-1)) against the same limit.
-- `DOMAIN [x \in S |-> e]` evaluates `e` at every `x`, as TLC does, except inside a tuple,
-  where TLC skips `e` (`<<DOMAIN [a \in {1} |-> Head(<<>>)]>>[1]` passes in TLC). That shape is
-  refused rather than copied.
+- TLC builds `[x \in S |-> e]` without evaluating `e` until something forces the function
+  (applying, comparing or fingerprinting it); Spock builds maps eagerly. A constructor applied
+  at once, or picked out of a tuple by `<<...>>[i]`, is translated to match. One whose body may
+  fail (any operator outside a small total set) as an element of a tuple or record, and
+  `DOMAIN [x \in S |-> e]` inside a tuple, are refused, since TLC may never evaluate the body.
 - `^` with base 0, 1 or -1 is computed in closed form; any other base overflows by exponent 32.
 
 What the translator can't handle exits 1 (a crash in FuzzTLA's terms) with

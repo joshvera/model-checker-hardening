@@ -275,8 +275,10 @@ class Translator:
         if k == "TlaBoolSet":
             return "{false, true}"
         if k in ("TlaIntSet", "TlaNatSet", "TlaStrSet"):
-            # Only membership in these is translated (see SET_IN); TLC can't enumerate them.
-            return self.fail(t)
+            # Only membership in these, and the operators that test it, are translated (see
+            # SET_IN). Anywhere else TLC may still hold the set as a value and only test
+            # membership later (a CASE arm, a tuple element), so refuse rather than fail.
+            raise Unsupported("Int, Nat or STRING as a value")
         raise Unsupported(f"value {k}")
 
     def name(self, n, env, ctx):
@@ -477,7 +479,7 @@ class Translator:
             return f"({P(0)} == {P(0)})"  # evaluates its operand, as TLC does
         # quantifiers and choice
         if o in ("EXISTS3", "FORALL3", "CHOOSE3"):
-            dom = X(1)
+            dom = self.bound(a[1], env, ctx)
             x, env2 = self.bind(a[0], env)
             body = self.expr(a[2], env2, ctx)
             kw = {"EXISTS3": "exists", "FORALL3": "all", "CHOOSE3": "choose"}[o]
@@ -508,6 +510,8 @@ class Translator:
         if o == "EXCEPT":
             return self.except_(a, env, ctx)
         if o == "TUPLE":
+            if any(unforced_partial_fun(x) for x in a):
+                raise Unsupported("function with a partial body inside a tuple")
             if any(domain_of_fun_ctor(x) for x in a):
                 # TLC takes DOMAIN [x \\in S |-> e] inside a tuple without evaluating e, but
                 # evaluates e everywhere else (DOMAIN alone, in a set, in a comparison).
@@ -521,6 +525,8 @@ class Translator:
                 return f"{st} {{ " + ", ".join(f"_{i + 1}: {X(i)}" for i in range(len(a))) + " }"
             raise Unsupported(f"tuple of type {t}")
         if o == "RECORD":
+            if any(unforced_partial_fun(a[i]) for i in range(1, len(a), 2)):
+                raise Unsupported("function with a partial body inside a record")
             st = self.sp(t)
             fs = []
             for i in range(0, len(a), 2):
@@ -591,10 +597,16 @@ class Translator:
             return out
         raise Unsupported("UNCHANGED of an expression")
 
+    def bound(self, e, env, ctx):
+        """A binder's domain. Int, Nat or STRING there is an error, as TLC can't enumerate it."""
+        if is_infinite(e):
+            return self.fail(parse_type(e["type"]))
+        return self.expr(e, env, ctx)
+
     def binders(self, pairs, env, ctx):
         """Binders `x in S, y in T`, and the lets that evaluate every domain first, as TLC does
         (an empty S does not spare T's errors)."""
-        doms = [self.paren(self.expr(pairs[i + 1], env, ctx)) for i in range(0, len(pairs), 2)]
+        doms = [self.paren(self.bound(pairs[i + 1], env, ctx)) for i in range(0, len(pairs), 2)]
         if len(doms) > 1:
             ds = [self.new_name("d") for _ in doms]
             lets = "".join(f"let {d} = {x}; " for d, x in zip(ds, doms))
@@ -1074,6 +1086,26 @@ def read_cfg(text):
 
 def is_fun_ctor(e):
     return e["kind"] == "OperEx" and e["oper"] == "FUN_CTOR" and len(e["args"]) == 3
+
+
+# Operators that can't fail in TLC, whatever their (well-typed) operands.
+TOTAL = frozenset(("AND", "OR", "NOT", "IMPLIES", "EQUIV", "EQ", "NE", "LT", "LE", "GT", "GE",
+                   "IF_THEN_ELSE", "SET_ENUM", "TUPLE", "RECORD", "INT_RANGE", "Sequences!Len"))
+
+
+def total(e):
+    """Whether e cannot fail: literals, names and TOTAL operators only."""
+    if e.get("kind") in ("ValEx", "NameEx"):
+        return True
+    return e.get("kind") == "OperEx" and e["oper"] in TOTAL and \
+        all(total(x) for x in e["args"] if isinstance(x, dict))
+
+
+def unforced_partial_fun(e):
+    """[x \\in S |-> b] whose body b may fail, as an element of a tuple or record. TLC builds it
+    without evaluating b until something forces the function (applying, comparing or
+    fingerprinting it), so an error in b can stay hidden; Spock builds maps eagerly."""
+    return is_fun_ctor(e) and not total(e["args"][0])
 
 
 def domain_of_fun_ctor(e):
