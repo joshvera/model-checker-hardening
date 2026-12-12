@@ -1,0 +1,1 @@
+Spock exited with status 150: error limit: computing the initial states: evaluating State::inv_0: a recursion deeper than 100000 calls

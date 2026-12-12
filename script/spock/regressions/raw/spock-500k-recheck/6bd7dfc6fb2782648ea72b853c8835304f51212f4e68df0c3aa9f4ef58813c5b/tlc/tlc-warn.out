@@ -1,0 +1,35 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 46 and seed -5049441947933118079 with 1 worker on 16 cores with 27300MB heap and 64MB offheap memory [pid: 57757] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-500k-recheck/6bd7dfc6fb2782648ea72b853c8835304f51212f4e68df0c3aa9f4ef58813c5b/tlc/FuzzInput.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/Integers.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/Sequences.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/FiniteSets.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/TLC.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/Apalache.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/Variants.tla (jar:file:~/github/fuzztla-spock-fork/target/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/_TLCTrace.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/Naturals.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-15225604235047427339/TLCExt.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module FuzzInput
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module FuzzInput
+Starting... (2026-12-09 04:09:41)
+Computing initial states...
+Error: Invariant Inv is violated by the initial state:
+/\ step = 0
+/\ var0 = "1"
+/\ var1 = [field0 |-> ([field1 |-> "value1_OF_MODEL"] :> <<"value1_OF_MODEL", "value2_OF_MODEL">> @@ [field1 |-> "value2_OF_MODEL"] :> <<"value1_OF_MODEL", "value2_OF_MODEL">>), field2 |-> <<<<TRUE>>, <<FALSE>>>>, field3 |-> [field4 |-> ""], field5 |-> {FALSE, TRUE}, field6 |-> <<[value1_OF_MODEL |-> "default_OF_MODEL", value2_OF_MODEL |-> "default_OF_MODEL"], [field7 |-> 1, field8 |-> FALSE, field9 |-> FALSE, field10 |-> 1, field11 |-> FALSE]>>, field12 |-> <<[field13 |-> FALSE]>>, field14 |-> [field15 |-> "default_OF_MODEL", field16 |-> ("1" :> "default_OF_MODEL" @@ "2" :> "default_OF_MODEL" @@ "3" :> "default_OF_MODEL")]]
+
+Finished in 00s at (2026-12-09 04:09:41)

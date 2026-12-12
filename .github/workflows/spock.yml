@@ -1,5 +1,7 @@
-# Spock as the generic checker (script/spock, joshvera's fork only): the translator's tests and a
-# 200-entry smoke campaign, Spock vs TLC, on every pull request and push to main. The smoke
+# Spock as the generic checker (script/spock, joshvera's fork only): the translator's tests, a
+# replay of every campaign disagreement (script/spock/regressions) against TLC and Spock, and a
+# 200-entry smoke campaign, Spock vs TLC, on every pull request and push to main, and weekly,
+# since FuzzTLA's TLC is a snapshot that moves. The smoke
 # campaign has a fixed seed and fails on a disagreement no finding explains (gate.py), and when
 # fewer than 180 entries agree or Spock gives fewer than 40 verdicts (195 and 49 at 07d728b).
 # Real campaigns run on a big machine (script/spock/run-local.sh); their reports are
@@ -17,6 +19,8 @@ on:
         default: "200"
   # Pull requests and pushes to main run it through gate.yml.
   workflow_call:
+  schedule:
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: read
@@ -68,6 +72,18 @@ jobs:
       - name: Translator tests, end to end
         if: env.MODE != 'capture'
         run: SPOCK=$(ls -d target/checkers/spock-[0-9a-f]*/spock | head -1) python3 -m unittest discover -s script/spock/tests -v
+      - name: Replay the campaign disagreements
+        if: env.MODE != 'capture'
+        # The tla2tools snapshot leaves out javax.mail and Gson, which tlc2.TLC loads. FuzzTLA
+        # never calls its main and takes Gson from pom.xml, so only this step needs them.
+        run: |
+          mvn -B -q dependency:copy-dependencies -DincludeArtifactIds=gson \
+            -DoutputDirectory=target/tlc-deps -Dmdep.stripVersion=true
+          mvn -B -q dependency:copy -Dartifact=com.sun.mail:mailapi:1.6.2 \
+            -DoutputDirectory=target/tlc-deps -Dmdep.stripVersion=true
+          python3 script/spock/regressions/replay.py \
+            --tlc target/tla2tools.jar:target/tlc-deps/gson.jar:target/tlc-deps/mailapi.jar \
+            --spock-tlc "$(ls -d target/checkers/spock-[0-9a-f]*/spock_tlc.py | head -1)"
       - name: Campaign
         run: script/spock/campaign.sh "$PWD/corpus" "$MODE" "$ENTRIES"
       - uses: actions/upload-artifact@v4

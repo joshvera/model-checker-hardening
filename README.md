@@ -7,6 +7,33 @@ FuzzTLA is work-in-progress on the grant "Hardened Testing of TLA+ Model Checker
 
 The project uses Apalache's Java façade for its TLA+ intermediate representation to synthesize TLA+ specifications.
 
+## This fork
+
+joshvera/model-checker-hardening is a fork of
+[tlaplus/model-checker-hardening](https://github.com/tlaplus/model-checker-hardening)
+(last upstream commit `fba7108`). FuzzTLA, its findings, conformance reports, ADRs 0001
+to 0034, the corpus reports `corpus*.md` and the TLAPM proofs are upstream's work, by
+Igor Konnov and contributors. They are not results of this fork.
+
+The fork adds Spock as a generic checker and nothing else:
+
+- the TLA<sup>+</sup>-to-Spock translator and campaign scripts in
+  [`script/spock`](script/spock/README.md), `generic/spock.toml` and `make spock-build`;
+- four Spock-vs-TLC campaigns, [`spock-01`](docs/reports/spock-01-pbt.md) to
+  [`spock-04`](docs/reports/spock-04-pbt.md);
+- two conformance notes,
+  [initial-state order](conformance/initial-state-order-error-or-violation.md) and the Spock
+  section of [lazy function constructors](conformance/lazy-function-constructor.md);
+- one harness change, [ADR 0035](docs/decisions/0035-tlc-module-errors.md) (TLC module
+  errors at exit 255 are evaluation failures).
+
+No disagreement from these campaigns has been attributed to a Spock defect.
+[`script/spock/regressions`](script/spock/regressions/README.md) holds
+every disagreement with its cause, and CI replays each one against TLC and Spock and, for
+most causes, checks the cause too. Nothing
+in [`findings/`](findings/) came from these campaigns, and no finding has been filed
+upstream from this fork.
+
 > [!TIP]
 > Read a short [blog post](https://protocols-made-fun.com/who-checks-the-model-checkers.html) or the [detailed report](https://arxiv.org/abs/2612.06013) on the tool design and findings.
 
@@ -16,7 +43,8 @@ The project uses Apalache's Java façade for its TLA+ intermediate representatio
   between TLC and Apalache, with counts, classifications, and reduced TLA+
   examples.
 - [Filed findings](./findings/) document confirmed defects in the checked tools,
-  grouped by subsystem and accompanied by reproductions.
+  grouped by subsystem and accompanied by reproductions. All of them are
+  upstream's (see [This fork](#this-fork)).
 
 ## Documentation
 

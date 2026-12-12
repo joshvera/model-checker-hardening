@@ -1,0 +1,51 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 36 and seed 8232394756879679924 with 1 worker on 16 cores with 30688MB heap and 64MB offheap memory [pid: 57359] (Mac OS X 27.2 aarch64, Homebrew 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/fuzztla-corpora/spock-500k-stage-tlc/min/m2/M.tla
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-11943247091894500442/Integers.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-11943247091894500442/Sequences.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-11943247091894500442/_TLCTrace.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-11943247091894500442/Naturals.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-11943247091894500442/TLC.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-11943247091894500442/TLCExt.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/tlc-11943247091894500442/FiniteSets.tla (jar:file:~/fuzztla-corpora/spock-500k/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module M
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module M
+Starting... (2026-12-09 04:09:13)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 04:09:13.
+Error: TLC threw an unexpected exception.
+This was probably caused by an error in the spec or model.
+See the User Output or TLC Console for clues to what happened.
+The exception was a java.lang.RuntimeException
+: In computing next states, TLC encountered a CASE with no conditions true.
+line 5, col 42 to line 5, col 60 of module M
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+x = 0
+
+State 2: <Next line 5, col 9 to line 5, col 62 of module M>
+x = 1
+
+Error: The error occurred when TLC was evaluating the nested
+expressions at the following positions:
+0. Line 5, column 9 to line 5, column 62 in M
+1. Line 5, column 9 to line 5, column 27 in M
+2. Line 5, column 9 to line 5, column 13 in M
+3. Line 5, column 18 to line 5, column 27 in M
+4. Line 5, column 33 to line 5, column 61 in M
+5. Line 5, column 42 to line 5, column 60 in M
+
+
+4 states generated, 3 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-09 04:09:13)
+Trace exploration spec path: ./M_TTrace_1796810953.tla

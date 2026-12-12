@@ -1,0 +1,70 @@
+kind: module
+gen:
+  generation: 229
+  cohort: 0
+  richness: 3.0
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-08T00:39:39Z
+    endTime: 2026-12-08T00:39:39Z (duration: 0s)
+  generic:
+    verdict: crashed
+    startTime: 2026-12-08T00:39:40Z
+    endTime: 2026-12-08T01:52:31Z (duration: 1h 12m 51s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Bool;
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init == var0 = FALSE /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((\E actionParam1 \in { "1", "2", "3" }:
+          step < 5 /\ var0' = FALSE /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv == var0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

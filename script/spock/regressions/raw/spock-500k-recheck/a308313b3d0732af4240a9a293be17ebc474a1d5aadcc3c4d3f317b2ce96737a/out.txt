@@ -1,0 +1,1 @@
+Spock evaluation error: computing the successors of a state: choose found no element for which its condition holds

@@ -1,0 +1,122 @@
+kind: module
+gen:
+  generation: 99
+  cohort: 3
+  richness: 67.0
+  parent: 6d6bb882ae8c6f3dc5871c41c510d5420cf4c71931d7dd09f38ef47cc56b74b5
+  operators: random_byte
+stages:
+  parser:
+    verdict: pass
+    startTime: 2026-12-07T04:57:41Z
+    endTime: 2026-12-07T04:57:41Z (duration: 0s)
+  tlc:
+    verdict: counterexample
+    startTime: 2026-12-07T04:57:41Z
+    endTime: 2026-12-07T04:57:41Z (duration: 0s)
+    metrics:
+      phase: explore
+      initStates: 1
+      distinctStates: 2
+      generatedStates: 2
+      projectedStates: 2
+      depth: 1
+      projectedDepth: 1
+      actions: 2
+      actionsFired: 1
+      actionsDiscovering: 1
+      dataActions: 1
+      maxStateNodes: 37
+      maxCardinality: 5
+      maxNesting: 2
+      traceLength: 1
+  generic:
+    verdict: fail
+    code: 75 (spec_eval)
+    startTime: 2026-12-07T04:57:41Z
+    endTime: 2026-12-07T04:57:41Z (duration: 0s)
+  aggregator:
+    verdict: fail
+    startTime: 2026-12-07T04:57:41Z
+    endTime: 2026-12-07T04:57:41Z (duration: 0s)
+input:
+  ------------------------------- MODULE FuzzInput -------------------------------
+  
+  EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
+  
+  VARIABLE
+    (*
+      @type: Seq((Str -> Bool));
+    *)
+    var0
+  
+  VARIABLE
+    (*
+      @type: Int;
+    *)
+    step
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Init ==
+    var0
+        = <<
+          [ terminalArg2 \in { "1", "2", "3" } |-> FALSE ], [
+            terminalArg3 \in { "1", "2", "3" } |->
+              FALSE
+          ], [ terminalArg4 \in { "1", "2", "3" } |-> FALSE ], [
+            terminalArg5 \in { "1", "2", "3" } |->
+              FALSE
+          ], [ terminalArg6 \in { "1", "2", "3" } |-> FALSE ]
+        >>
+      /\ step = 0
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Next ==
+    ((\E actionParam7 \in label8 ::
+          { (<<TRUE, FALSE>>): mapped9 \in {Int}, mapped10 \in { 1, 2, 3 } }:
+          step < 5
+            /\ var0'
+              = <<
+                [ indexedArg11 \in {"1"} |-> TRUE ], [
+                  indexedArg12 \in {"2"} |->
+                    FALSE
+                ], [ indexedArg13 \in {"3"} |-> TRUE ]
+              >>
+            /\ step' = step + 1))
+      \/ UNCHANGED (<<var0, step>>)
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Inv ==
+    [field0 |-> step,
+      field1 |-> [ terminalArg1 \in { <<TRUE>>, <<FALSE>> } |-> FALSE ]][
+      "field0"
+    ]
+      \notin { 1, 2, 3 }
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Fairness == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Spec == Init /\ []([Next]_(<<var0, step>>)) /\ Fairness
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Prop == TRUE
+  
+  (*
+    @type: (() => Bool);
+  *)
+  Liveness == Fairness => Prop
+  
+  ================================================================================

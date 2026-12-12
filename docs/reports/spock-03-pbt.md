@@ -9,8 +9,10 @@ the run. It now lives in this repository, at [`script/spock`](../../script/spock
 
 ## Summary
 
-- **No Spock defect found.** 496,375 entries were compared, and 44 disagreed. Every Spock-side
-  cause was in the translator or in a value Spock cannot express. 777 entries crashed in Spock.
+- **No disagreement was attributed to Spock; 4 were unexplained when this report was
+  written.** 496,375 entries were compared, and 44 disagreed. Every cause located was in the
+  translator, the harness, or a value Spock cannot express. The 4 unexplained are the 3 TLC
+  stage entries and `a939ad02` (see [After the report](#after-the-report)). 777 entries crashed in Spock.
   770 of those are the translator refusing `{Int}` as a set element, as intended.
 - **The translator is fixed for 18 of the 44.** joshvera/spock
   [PR 93](https://github.com/joshvera/spock/pull/93) and this repository's `script/spock` at
@@ -114,3 +116,21 @@ it fed an initial state that a later conjunct ruled out, so TLC passed while Spo
 - Locate the TLC stage's difference from TLC run alone (item 3).
 - Give the triager a signature for aggregator disagreements caused by apalache-printer-009.
   Those make up 17 of the 26 remaining disagreements.
+
+## After the report
+
+- The 3 TLC stage entries (item 3) are explained: the standalone reruns passed
+  `-nowarning`, under which TLC evaluates `e` in `TRUE \/ e` after all primed variables are
+  assigned. Default TLC short-circuits, as the TLC stage did, and Spock is stricter than
+  default TLC on these entries (fork issue #9).
+- The lazy function constructor gap (item 4) is an intended difference: Spock builds maps
+  eagerly and can fail where TLC passes
+  ([conformance note](../../conformance/lazy-function-constructor.md)). The translator refused
+  `DOMAIN [x \in S |-> e]` inside a tuple for a while (fork PR 10); spock-04 dropped that
+  refusal. Of the 3 spock-03 entries it covered, `51d6cb83` is a lazy constructor,
+  `810f0c40` is apalache-printer-009, and Spock now agrees with TLC on `5d02721c`. `a939ad02` was later traced to a lazy constructor.
+- Every one of the 44 entries is now a case in
+  [`script/spock/regressions`](../../script/spock/regressions/README.md), replayed in CI
+  against TLC and Spock at `SPOCK_REV`. Its `cases.tsv`, not this list, is the current count.
+- A 1,000,000-entry run became [spock-04](spock-04-pbt.md). The 43 disagreements of its
+  first 945,277 entries are cases too.

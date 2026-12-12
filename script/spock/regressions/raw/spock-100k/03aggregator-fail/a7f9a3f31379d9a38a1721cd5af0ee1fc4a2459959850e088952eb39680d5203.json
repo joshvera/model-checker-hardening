@@ -1,0 +1,2888 @@
+{
+  "name": "ApalacheIR",
+  "version": "1.0",
+  "description": "https://apalache-mc.org/docs/adr/005adr-json.html",
+  "modules": [
+    {
+      "kind": "TlaModule",
+      "name": "FuzzInput",
+      "declarations": [
+        {
+          "type": "MODEL",
+          "kind": "TlaVarDecl",
+          "name": "var0"
+        },
+        {
+          "type": "Int",
+          "kind": "TlaVarDecl",
+          "name": "step"
+        },
+        {
+          "type": "(() => Int)",
+          "kind": "TlaOperDecl",
+          "name": "Op1",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Int",
+            "kind": "OperEx",
+            "oper": "FUN_APP",
+            "args": [
+              {
+                "type": "(Set({ field0: Seq(Str), field1: MODEL }) -> Int)",
+                "kind": "OperEx",
+                "oper": "IF_THEN_ELSE",
+                "args": [
+                  {
+                    "type": "Bool",
+                    "kind": "OperEx",
+                    "oper": "EQUIV",
+                    "args": [
+                      {
+                        "type": "Bool",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaBool",
+                          "value": false
+                        }
+                      },
+                      {
+                        "type": "Bool",
+                        "kind": "OperEx",
+                        "oper": "SET_NOT_IN",
+                        "args": [
+                          {
+                            "type": "{ field2: MODEL, field3: Int, field4: Seq((Int -> Str)) }",
+                            "kind": "OperEx",
+                            "oper": "RECORD",
+                            "args": [
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "field2"
+                                }
+                              },
+                              {
+                                "type": "MODEL",
+                                "kind": "OperEx",
+                                "oper": "FUN_APP",
+                                "args": [
+                                  {
+                                    "type": "<<MODEL, Int, Set(Bool)>>",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "MODEL",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "default_OF_MODEL"
+                                        }
+                                      },
+                                      {
+                                        "type": "Int",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaInt",
+                                          "value": 1
+                                        }
+                                      },
+                                      {
+                                        "type": "Set(Bool)",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Bool",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaBool",
+                                              "value": true
+                                            }
+                                          },
+                                          {
+                                            "type": "Bool",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaBool",
+                                              "value": false
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Int",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaInt",
+                                      "value": 1
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "field3"
+                                }
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaInt",
+                                  "value": 1
+                                }
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "field4"
+                                }
+                              },
+                              {
+                                "type": "Seq((Int -> Str))",
+                                "kind": "OperEx",
+                                "oper": "TUPLE",
+                                "args": [
+                                  {
+                                    "type": "(Int -> Str)",
+                                    "kind": "OperEx",
+                                    "oper": "FUN_CTOR",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "1"
+                                        }
+                                      },
+                                      {
+                                        "type": "Int",
+                                        "kind": "NameEx",
+                                        "name": "indexedArg2"
+                                      },
+                                      {
+                                        "type": "Set(Int)",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Int",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaInt",
+                                              "value": 1
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "(Int -> Str)",
+                                    "kind": "OperEx",
+                                    "oper": "FUN_CTOR",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "2"
+                                        }
+                                      },
+                                      {
+                                        "type": "Int",
+                                        "kind": "NameEx",
+                                        "name": "indexedArg3"
+                                      },
+                                      {
+                                        "type": "Set(Int)",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Int",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaInt",
+                                              "value": 2
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "(Int -> Str)",
+                                    "kind": "OperEx",
+                                    "oper": "FUN_CTOR",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "3"
+                                        }
+                                      },
+                                      {
+                                        "type": "Int",
+                                        "kind": "NameEx",
+                                        "name": "indexedArg4"
+                                      },
+                                      {
+                                        "type": "Set(Int)",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Int",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaInt",
+                                              "value": 3
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Set({ field2: MODEL, field3: Int, field4: Seq((Int -> Str)) })",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "{ field2: MODEL, field3: Int, field4: Seq((Int -> Str)) }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field2"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value1_OF_MODEL"
+                                    }
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field3"
+                                    }
+                                  },
+                                  {
+                                    "type": "Int",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaInt",
+                                      "value": 1
+                                    }
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field4"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq((Int -> Str))",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "(Int -> Str)",
+                                        "kind": "OperEx",
+                                        "oper": "FUN_CTOR",
+                                        "args": [
+                                          {
+                                            "type": "Str",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaStr",
+                                              "value": "1"
+                                            }
+                                          },
+                                          {
+                                            "type": "Int",
+                                            "kind": "NameEx",
+                                            "name": "indexedArg5"
+                                          },
+                                          {
+                                            "type": "Set(Int)",
+                                            "kind": "OperEx",
+                                            "oper": "SET_ENUM",
+                                            "args": [
+                                              {
+                                                "type": "Int",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaInt",
+                                                  "value": 1
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "{ field2: MODEL, field3: Int, field4: Seq((Int -> Str)) }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field2"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value2_OF_MODEL"
+                                    }
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field3"
+                                    }
+                                  },
+                                  {
+                                    "type": "Int",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaInt",
+                                      "value": 2
+                                    }
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field4"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq((Int -> Str))",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "(Int -> Str)",
+                                        "kind": "OperEx",
+                                        "oper": "FUN_CTOR",
+                                        "args": [
+                                          {
+                                            "type": "Str",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaStr",
+                                              "value": "2"
+                                            }
+                                          },
+                                          {
+                                            "type": "Int",
+                                            "kind": "NameEx",
+                                            "name": "indexedArg6"
+                                          },
+                                          {
+                                            "type": "Set(Int)",
+                                            "kind": "OperEx",
+                                            "oper": "SET_ENUM",
+                                            "args": [
+                                              {
+                                                "type": "Int",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaInt",
+                                                  "value": 2
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "{ field2: MODEL, field3: Int, field4: Seq((Int -> Str)) }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field2"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value3_OF_MODEL"
+                                    }
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field3"
+                                    }
+                                  },
+                                  {
+                                    "type": "Int",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaInt",
+                                      "value": 3
+                                    }
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field4"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq((Int -> Str))",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "(Int -> Str)",
+                                        "kind": "OperEx",
+                                        "oper": "FUN_CTOR",
+                                        "args": [
+                                          {
+                                            "type": "Str",
+                                            "kind": "ValEx",
+                                            "value": {
+                                              "kind": "TlaStr",
+                                              "value": "3"
+                                            }
+                                          },
+                                          {
+                                            "type": "Int",
+                                            "kind": "NameEx",
+                                            "name": "indexedArg7"
+                                          },
+                                          {
+                                            "type": "Set(Int)",
+                                            "kind": "OperEx",
+                                            "oper": "SET_ENUM",
+                                            "args": [
+                                              {
+                                                "type": "Int",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaInt",
+                                                  "value": 3
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "(Set({ field0: Seq(Str), field1: MODEL }) -> Int)",
+                    "kind": "OperEx",
+                    "oper": "FUN_CTOR",
+                    "args": [
+                      {
+                        "type": "Int",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaInt",
+                          "value": 1
+                        }
+                      },
+                      {
+                        "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                        "kind": "NameEx",
+                        "name": "terminalArg8"
+                      },
+                      {
+                        "type": "Set(Set({ field0: Seq(Str), field1: MODEL }))",
+                        "kind": "OperEx",
+                        "oper": "SET_ENUM",
+                        "args": [
+                          {
+                            "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "{ field0: Seq(Str), field1: MODEL }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field0"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq(Str)",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "1"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field1"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value1_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "{ field0: Seq(Str), field1: MODEL }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field0"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq(Str)",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "2"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field1"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value2_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "{ field0: Seq(Str), field1: MODEL }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field0"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq(Str)",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "3"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field1"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value3_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "(Set({ field0: Seq(Str), field1: MODEL }) -> Int)",
+                    "kind": "OperEx",
+                    "oper": "FUN_CTOR",
+                    "args": [
+                      {
+                        "type": "Int",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaInt",
+                          "value": 1
+                        }
+                      },
+                      {
+                        "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                        "kind": "NameEx",
+                        "name": "terminalArg9"
+                      },
+                      {
+                        "type": "Set(Set({ field0: Seq(Str), field1: MODEL }))",
+                        "kind": "OperEx",
+                        "oper": "SET_ENUM",
+                        "args": [
+                          {
+                            "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "{ field0: Seq(Str), field1: MODEL }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field0"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq(Str)",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "1"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field1"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value1_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "{ field0: Seq(Str), field1: MODEL }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field0"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq(Str)",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "2"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field1"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value2_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "{ field0: Seq(Str), field1: MODEL }",
+                                "kind": "OperEx",
+                                "oper": "RECORD",
+                                "args": [
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field0"
+                                    }
+                                  },
+                                  {
+                                    "type": "Seq(Str)",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "3"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Str",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "field1"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value3_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Set({ field0: Seq(Str), field1: MODEL })",
+                "kind": "OperEx",
+                "oper": "SET_ENUM",
+                "args": [
+                  {
+                    "type": "{ field0: Seq(Str), field1: MODEL }",
+                    "kind": "OperEx",
+                    "oper": "RECORD",
+                    "args": [
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field0"
+                        }
+                      },
+                      {
+                        "type": "Seq(Str)",
+                        "kind": "OperEx",
+                        "oper": "TUPLE",
+                        "args": [
+                          {
+                            "type": "Str",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaStr",
+                              "value": "1"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field1"
+                        }
+                      },
+                      {
+                        "type": "MODEL",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "value1_OF_MODEL"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "{ field0: Seq(Str), field1: MODEL }",
+                    "kind": "OperEx",
+                    "oper": "RECORD",
+                    "args": [
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field0"
+                        }
+                      },
+                      {
+                        "type": "Seq(Str)",
+                        "kind": "OperEx",
+                        "oper": "TUPLE",
+                        "args": [
+                          {
+                            "type": "Str",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaStr",
+                              "value": "2"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field1"
+                        }
+                      },
+                      {
+                        "type": "MODEL",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "value2_OF_MODEL"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "{ field0: Seq(Str), field1: MODEL }",
+                    "kind": "OperEx",
+                    "oper": "RECORD",
+                    "args": [
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field0"
+                        }
+                      },
+                      {
+                        "type": "Seq(Str)",
+                        "kind": "OperEx",
+                        "oper": "TUPLE",
+                        "args": [
+                          {
+                            "type": "Str",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaStr",
+                              "value": "3"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Str",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "field1"
+                        }
+                      },
+                      {
+                        "type": "MODEL",
+                        "kind": "ValEx",
+                        "value": {
+                          "kind": "TlaStr",
+                          "value": "value3_OF_MODEL"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Act15",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "EQ",
+            "args": [
+              {
+                "type": "MODEL",
+                "kind": "OperEx",
+                "oper": "PRIME",
+                "args": [
+                  {
+                    "type": "MODEL",
+                    "kind": "NameEx",
+                    "name": "var0"
+                  }
+                ]
+              },
+              {
+                "type": "MODEL",
+                "kind": "ValEx",
+                "value": {
+                  "kind": "TlaStr",
+                  "value": "model16_OF_MODEL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "((((((Str -> Int) -> MODEL)) => Str), MODEL) => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Act19",
+          "formalParams": [
+            {
+              "kind": "OperParam",
+              "name": "actionArg17",
+              "arity": 1
+            },
+            {
+              "kind": "OperParam",
+              "name": "actionArg18",
+              "arity": 0
+            }
+          ],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "EQ",
+            "args": [
+              {
+                "type": "MODEL",
+                "kind": "OperEx",
+                "oper": "PRIME",
+                "args": [
+                  {
+                    "type": "MODEL",
+                    "kind": "NameEx",
+                    "name": "var0"
+                  }
+                ]
+              },
+              {
+                "type": "MODEL",
+                "kind": "ValEx",
+                "value": {
+                  "kind": "TlaStr",
+                  "value": "model20_OF_MODEL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Init",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "AND",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "SET_IN",
+                "args": [
+                  {
+                    "type": "MODEL",
+                    "kind": "NameEx",
+                    "name": "var0"
+                  },
+                  {
+                    "type": "Set(MODEL)",
+                    "kind": "OperEx",
+                    "oper": "SET_MAP",
+                    "args": [
+                      {
+                        "type": "MODEL",
+                        "kind": "NameEx",
+                        "name": "mapped22"
+                      },
+                      {
+                        "type": "Set(Bool)",
+                        "kind": "NameEx",
+                        "name": "mapped21"
+                      },
+                      {
+                        "type": "Set(Set(Bool))",
+                        "kind": "OperEx",
+                        "oper": "SET_ENUM",
+                        "args": []
+                      },
+                      {
+                        "type": "MODEL",
+                        "kind": "NameEx",
+                        "name": "mapped22"
+                      },
+                      {
+                        "type": "Set(MODEL)",
+                        "kind": "OperEx",
+                        "oper": "SET_UNION2",
+                        "args": [
+                          {
+                            "type": "Set(MODEL)",
+                            "kind": "OperEx",
+                            "oper": "SET_INTERSECT",
+                            "args": [
+                              {
+                                "type": "Set(MODEL)",
+                                "kind": "OperEx",
+                                "oper": "SET_ENUM",
+                                "args": [
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "OperEx",
+                                    "oper": "CHOOSE3",
+                                    "args": [
+                                      {
+                                        "type": "MODEL",
+                                        "kind": "NameEx",
+                                        "name": "bound23"
+                                      },
+                                      {
+                                        "type": "Set(MODEL)",
+                                        "kind": "LetInEx",
+                                        "body": {
+                                          "type": "Set(MODEL)",
+                                          "kind": "OperEx",
+                                          "oper": "SET_ENUM",
+                                          "args": [
+                                            {
+                                              "type": "MODEL",
+                                              "kind": "ValEx",
+                                              "value": {
+                                                "kind": "TlaStr",
+                                                "value": "value1_OF_MODEL"
+                                              }
+                                            },
+                                            {
+                                              "type": "MODEL",
+                                              "kind": "ValEx",
+                                              "value": {
+                                                "kind": "TlaStr",
+                                                "value": "value2_OF_MODEL"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "decls": [
+                                          {
+                                            "type": "(() => (Str -> Str))",
+                                            "kind": "TlaOperDecl",
+                                            "name": "LocalOp24",
+                                            "formalParams": [],
+                                            "isRecursive": false,
+                                            "body": {
+                                              "type": "(Str -> Str)",
+                                              "kind": "LetInEx",
+                                              "body": {
+                                                "type": "(Str -> Str)",
+                                                "kind": "OperEx",
+                                                "oper": "FUN_CTOR",
+                                                "args": [
+                                                  {
+                                                    "type": "Str",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaStr",
+                                                      "value": ""
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "Str",
+                                                    "kind": "NameEx",
+                                                    "name": "terminalArg29"
+                                                  },
+                                                  {
+                                                    "type": "Set(Str)",
+                                                    "kind": "OperEx",
+                                                    "oper": "SET_ENUM",
+                                                    "args": [
+                                                      {
+                                                        "type": "Str",
+                                                        "kind": "ValEx",
+                                                        "value": {
+                                                          "kind": "TlaStr",
+                                                          "value": "1"
+                                                        }
+                                                      },
+                                                      {
+                                                        "type": "Str",
+                                                        "kind": "ValEx",
+                                                        "value": {
+                                                          "kind": "TlaStr",
+                                                          "value": "2"
+                                                        }
+                                                      },
+                                                      {
+                                                        "type": "Str",
+                                                        "kind": "ValEx",
+                                                        "value": {
+                                                          "kind": "TlaStr",
+                                                          "value": "3"
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "decls": [
+                                                {
+                                                  "type": "((((Int, (MODEL -> Bool), Seq(Str)) => Set(Bool)), (Bool -> Bool)) => (Str -> Str))",
+                                                  "kind": "TlaOperDecl",
+                                                  "name": "LocalOp27",
+                                                  "formalParams": [
+                                                    {
+                                                      "kind": "OperParam",
+                                                      "name": "parameter25",
+                                                      "arity": 3
+                                                    },
+                                                    {
+                                                      "kind": "OperParam",
+                                                      "name": "parameter26",
+                                                      "arity": 0
+                                                    }
+                                                  ],
+                                                  "isRecursive": false,
+                                                  "body": {
+                                                    "type": "(Str -> Str)",
+                                                    "kind": "OperEx",
+                                                    "oper": "FUN_CTOR",
+                                                    "args": [
+                                                      {
+                                                        "type": "Str",
+                                                        "kind": "ValEx",
+                                                        "value": {
+                                                          "kind": "TlaStr",
+                                                          "value": ""
+                                                        }
+                                                      },
+                                                      {
+                                                        "type": "Str",
+                                                        "kind": "NameEx",
+                                                        "name": "terminalArg28"
+                                                      },
+                                                      {
+                                                        "type": "Set(Str)",
+                                                        "kind": "OperEx",
+                                                        "oper": "SET_ENUM",
+                                                        "args": [
+                                                          {
+                                                            "type": "Str",
+                                                            "kind": "ValEx",
+                                                            "value": {
+                                                              "kind": "TlaStr",
+                                                              "value": "1"
+                                                            }
+                                                          },
+                                                          {
+                                                            "type": "Str",
+                                                            "kind": "ValEx",
+                                                            "value": {
+                                                              "kind": "TlaStr",
+                                                              "value": "2"
+                                                            }
+                                                          },
+                                                          {
+                                                            "type": "Str",
+                                                            "kind": "ValEx",
+                                                            "value": {
+                                                              "kind": "TlaStr",
+                                                              "value": "3"
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "Bool",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaBool",
+                                          "value": false
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "default_OF_MODEL"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "default_OF_MODEL"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "default_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Set(MODEL)",
+                                "kind": "OperEx",
+                                "oper": "SET_ENUM",
+                                "args": [
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value1_OF_MODEL"
+                                    }
+                                  },
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaStr",
+                                      "value": "value2_OF_MODEL"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Set(MODEL)",
+                            "kind": "OperEx",
+                            "oper": "SET_ENUM",
+                            "args": [
+                              {
+                                "type": "MODEL",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "value1_OF_MODEL"
+                                }
+                              },
+                              {
+                                "type": "MODEL",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "value2_OF_MODEL"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "EQ",
+                "args": [
+                  {
+                    "type": "Int",
+                    "kind": "NameEx",
+                    "name": "step"
+                  },
+                  {
+                    "type": "Int",
+                    "kind": "ValEx",
+                    "value": {
+                      "kind": "TlaInt",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Next",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "OR",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OR",
+                "args": [
+                  {
+                    "type": "Bool",
+                    "kind": "OperEx",
+                    "oper": "EXISTS3",
+                    "args": [
+                      {
+                        "type": "Seq(Bool)",
+                        "kind": "NameEx",
+                        "name": "actionParam30"
+                      },
+                      {
+                        "type": "Set(Seq(Bool))",
+                        "kind": "OperEx",
+                        "oper": "SET_ENUM",
+                        "args": [
+                          {
+                            "type": "Seq(Bool)",
+                            "kind": "OperEx",
+                            "oper": "FUN_APP",
+                            "args": [
+                              {
+                                "type": "{ field10: Seq(Bool) }",
+                                "kind": "OperEx",
+                                "oper": "FUN_APP",
+                                "args": [
+                                  {
+                                    "type": "(<<Str, MODEL, Set(Set(Int))>> -> { field10: Seq(Bool) })",
+                                    "kind": "OperEx",
+                                    "oper": "CASE",
+                                    "args": [
+                                      {
+                                        "type": "Bool",
+                                        "kind": "OperEx",
+                                        "oper": "NOT",
+                                        "args": [
+                                          {
+                                            "type": "Bool",
+                                            "kind": "OperEx",
+                                            "oper": "CASE",
+                                            "args": [
+                                              {
+                                                "type": "Bool",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaBool",
+                                                  "value": true
+                                                }
+                                              },
+                                              {
+                                                "type": "Bool",
+                                                "kind": "OperEx",
+                                                "oper": "FORALL3",
+                                                "args": [
+                                                  {
+                                                    "type": "{ field11: <<Bool>> }",
+                                                    "kind": "NameEx",
+                                                    "name": "q33"
+                                                  },
+                                                  {
+                                                    "type": "Set({ field11: <<Bool>> })",
+                                                    "kind": "OperEx",
+                                                    "oper": "SET_ENUM",
+                                                    "args": [
+                                                      {
+                                                        "type": "{ field11: <<Bool>> }",
+                                                        "kind": "OperEx",
+                                                        "oper": "IF_THEN_ELSE",
+                                                        "args": [
+                                                          {
+                                                            "type": "Bool",
+                                                            "kind": "LetInEx",
+                                                            "body": {
+                                                              "type": "Bool",
+                                                              "kind": "ValEx",
+                                                              "value": {
+                                                                "kind": "TlaBool",
+                                                                "value": false
+                                                              }
+                                                            },
+                                                            "decls": [
+                                                              {
+                                                                "type": "((Str, Str, ((MODEL, Set((MODEL -> MODEL))) => Set(Str)), (Set(Str) -> MODEL), ((Set(<<Bool>>), MODEL) => ({ field12: Bool } -> MODEL)), Set(MODEL), ((Seq(Int), <<<<Int>>, Int>>) => Set(Int)), Seq(Set({ field13: Bool }))) => Bool)",
+                                                                "kind": "TlaOperDecl",
+                                                                "name": "LocalOp42",
+                                                                "formalParams": [
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter34",
+                                                                    "arity": 0
+                                                                  },
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter35",
+                                                                    "arity": 0
+                                                                  },
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter36",
+                                                                    "arity": 2
+                                                                  },
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter37",
+                                                                    "arity": 0
+                                                                  },
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter38",
+                                                                    "arity": 2
+                                                                  },
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter39",
+                                                                    "arity": 0
+                                                                  },
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter40",
+                                                                    "arity": 2
+                                                                  },
+                                                                  {
+                                                                    "kind": "OperParam",
+                                                                    "name": "parameter41",
+                                                                    "arity": 0
+                                                                  }
+                                                                ],
+                                                                "isRecursive": false,
+                                                                "body": {
+                                                                  "type": "Bool",
+                                                                  "kind": "OperEx",
+                                                                  "oper": "CASE",
+                                                                  "args": [
+                                                                    {
+                                                                      "type": "Bool",
+                                                                      "kind": "OperEx",
+                                                                      "oper": "NE",
+                                                                      "args": [
+                                                                        {
+                                                                          "type": "Bool",
+                                                                          "kind": "ValEx",
+                                                                          "value": {
+                                                                            "kind": "TlaBool",
+                                                                            "value": false
+                                                                          }
+                                                                        },
+                                                                        {
+                                                                          "type": "Bool",
+                                                                          "kind": "ValEx",
+                                                                          "value": {
+                                                                            "kind": "TlaBool",
+                                                                            "value": false
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "type": "Bool",
+                                                                      "kind": "ValEx",
+                                                                      "value": {
+                                                                        "kind": "TlaBool",
+                                                                        "value": false
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "type": "{ field11: <<Bool>> }",
+                                                            "kind": "OperEx",
+                                                            "oper": "RECORD",
+                                                            "args": [
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field11"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "<<Bool>>",
+                                                                "kind": "OperEx",
+                                                                "oper": "TUPLE",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Bool",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaBool",
+                                                                      "value": false
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "type": "{ field11: <<Bool>> }",
+                                                            "kind": "OperEx",
+                                                            "oper": "RECORD",
+                                                            "args": [
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field11"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "<<Bool>>",
+                                                                "kind": "OperEx",
+                                                                "oper": "TUPLE",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Bool",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaBool",
+                                                                      "value": false
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "type": "Bool",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaBool",
+                                                      "value": false
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "(<<Str, MODEL, Set(Set(Int))>> -> { field10: Seq(Bool) })",
+                                        "kind": "OperEx",
+                                        "oper": "FUN_CTOR",
+                                        "args": [
+                                          {
+                                            "type": "{ field10: Seq(Bool) }",
+                                            "kind": "OperEx",
+                                            "oper": "RECORD",
+                                            "args": [
+                                              {
+                                                "type": "Str",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaStr",
+                                                  "value": "field10"
+                                                }
+                                              },
+                                              {
+                                                "type": "Seq(Bool)",
+                                                "kind": "OperEx",
+                                                "oper": "TUPLE",
+                                                "args": [
+                                                  {
+                                                    "type": "Bool",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaBool",
+                                                      "value": true
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "Bool",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaBool",
+                                                      "value": false
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "type": "<<Str, MODEL, Set(Set(Int))>>",
+                                            "kind": "NameEx",
+                                            "name": "terminalArg43"
+                                          },
+                                          {
+                                            "type": "Set(<<Str, MODEL, Set(Set(Int))>>)",
+                                            "kind": "OperEx",
+                                            "oper": "SET_ENUM",
+                                            "args": [
+                                              {
+                                                "type": "<<Str, MODEL, Set(Set(Int))>>",
+                                                "kind": "OperEx",
+                                                "oper": "TUPLE",
+                                                "args": [
+                                                  {
+                                                    "type": "Str",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaStr",
+                                                      "value": "1"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "MODEL",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaStr",
+                                                      "value": "value1_OF_MODEL"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "Set(Set(Int))",
+                                                    "kind": "OperEx",
+                                                    "oper": "SET_ENUM",
+                                                    "args": [
+                                                      {
+                                                        "type": "Set(Int)",
+                                                        "kind": "OperEx",
+                                                        "oper": "SET_ENUM",
+                                                        "args": [
+                                                          {
+                                                            "type": "Int",
+                                                            "kind": "ValEx",
+                                                            "value": {
+                                                              "kind": "TlaInt",
+                                                              "value": 1
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "type": "<<Str, MODEL, Set(Set(Int))>>",
+                                                "kind": "OperEx",
+                                                "oper": "TUPLE",
+                                                "args": [
+                                                  {
+                                                    "type": "Str",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaStr",
+                                                      "value": "2"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "MODEL",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaStr",
+                                                      "value": "value2_OF_MODEL"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "Set(Set(Int))",
+                                                    "kind": "OperEx",
+                                                    "oper": "SET_ENUM",
+                                                    "args": [
+                                                      {
+                                                        "type": "Set(Int)",
+                                                        "kind": "OperEx",
+                                                        "oper": "SET_ENUM",
+                                                        "args": [
+                                                          {
+                                                            "type": "Int",
+                                                            "kind": "ValEx",
+                                                            "value": {
+                                                              "kind": "TlaInt",
+                                                              "value": 2
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "type": "<<Str, MODEL, Set(Set(Int))>>",
+                                                "kind": "OperEx",
+                                                "oper": "TUPLE",
+                                                "args": [
+                                                  {
+                                                    "type": "Str",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaStr",
+                                                      "value": "3"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "MODEL",
+                                                    "kind": "ValEx",
+                                                    "value": {
+                                                      "kind": "TlaStr",
+                                                      "value": "value3_OF_MODEL"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "Set(Set(Int))",
+                                                    "kind": "OperEx",
+                                                    "oper": "SET_ENUM",
+                                                    "args": [
+                                                      {
+                                                        "type": "Set(Int)",
+                                                        "kind": "OperEx",
+                                                        "oper": "SET_ENUM",
+                                                        "args": [
+                                                          {
+                                                            "type": "Int",
+                                                            "kind": "ValEx",
+                                                            "value": {
+                                                              "kind": "TlaInt",
+                                                              "value": 3
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "<<Str, MODEL, Set(Set(Int))>>",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Str",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": ""
+                                        }
+                                      },
+                                      {
+                                        "type": "MODEL",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaStr",
+                                          "value": "default_OF_MODEL"
+                                        }
+                                      },
+                                      {
+                                        "type": "Set(Set(Int))",
+                                        "kind": "OperEx",
+                                        "oper": "SET_ENUM",
+                                        "args": [
+                                          {
+                                            "type": "Set(Int)",
+                                            "kind": "OperEx",
+                                            "oper": "SET_ENUM",
+                                            "args": [
+                                              {
+                                                "type": "Int",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaInt",
+                                                  "value": 1
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "type": "Set(Int)",
+                                            "kind": "OperEx",
+                                            "oper": "SET_ENUM",
+                                            "args": [
+                                              {
+                                                "type": "Int",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaInt",
+                                                  "value": 2
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "type": "Set(Int)",
+                                            "kind": "OperEx",
+                                            "oper": "SET_ENUM",
+                                            "args": [
+                                              {
+                                                "type": "Int",
+                                                "kind": "ValEx",
+                                                "value": {
+                                                  "kind": "TlaInt",
+                                                  "value": 3
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Str",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "field10"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Bool",
+                        "kind": "OperEx",
+                        "oper": "AND",
+                        "args": [
+                          {
+                            "type": "Bool",
+                            "kind": "OperEx",
+                            "oper": "LT",
+                            "args": [
+                              {
+                                "type": "Int",
+                                "kind": "NameEx",
+                                "name": "step"
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaInt",
+                                  "value": 5
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Bool",
+                            "kind": "OperEx",
+                            "oper": "EQ",
+                            "args": [
+                              {
+                                "type": "MODEL",
+                                "kind": "OperEx",
+                                "oper": "PRIME",
+                                "args": [
+                                  {
+                                    "type": "MODEL",
+                                    "kind": "NameEx",
+                                    "name": "var0"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "MODEL",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaStr",
+                                  "value": "default_OF_MODEL"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Bool",
+                            "kind": "OperEx",
+                            "oper": "EQ",
+                            "args": [
+                              {
+                                "type": "Int",
+                                "kind": "OperEx",
+                                "oper": "PRIME",
+                                "args": [
+                                  {
+                                    "type": "Int",
+                                    "kind": "NameEx",
+                                    "name": "step"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "OperEx",
+                                "oper": "PLUS",
+                                "args": [
+                                  {
+                                    "type": "Int",
+                                    "kind": "NameEx",
+                                    "name": "step"
+                                  },
+                                  {
+                                    "type": "Int",
+                                    "kind": "ValEx",
+                                    "value": {
+                                      "kind": "TlaInt",
+                                      "value": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "UNCHANGED",
+                "args": [
+                  {
+                    "type": "<<MODEL, Int>>",
+                    "kind": "OperEx",
+                    "oper": "TUPLE",
+                    "args": [
+                      {
+                        "type": "MODEL",
+                        "kind": "NameEx",
+                        "name": "var0"
+                      },
+                      {
+                        "type": "Int",
+                        "kind": "NameEx",
+                        "name": "step"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Inv",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "FiniteSets!IsFiniteSet",
+            "args": [
+              {
+                "type": "Set({ field5: Bool })",
+                "kind": "OperEx",
+                "oper": "SET_ENUM",
+                "args": [
+                  {
+                    "type": "{ field5: Bool }",
+                    "kind": "OperEx",
+                    "oper": "CASE",
+                    "args": [
+                      {
+                        "type": "Bool",
+                        "kind": "OperEx",
+                        "oper": "FUN_APP",
+                        "args": [
+                          {
+                            "type": "Seq(Bool)",
+                            "kind": "OperEx",
+                            "oper": "FUN_APP",
+                            "args": [
+                              {
+                                "type": "<<Seq(Bool)>>",
+                                "kind": "OperEx",
+                                "oper": "FUN_APP",
+                                "args": [
+                                  {
+                                    "type": "(Seq(Bool) -> <<Seq(Bool)>>)",
+                                    "kind": "LetInEx",
+                                    "body": {
+                                      "type": "(Seq(Bool) -> <<Seq(Bool)>>)",
+                                      "kind": "OperEx",
+                                      "oper": "FUN_CTOR",
+                                      "args": [
+                                        {
+                                          "type": "<<Seq(Bool)>>",
+                                          "kind": "OperEx",
+                                          "oper": "TUPLE",
+                                          "args": [
+                                            {
+                                              "type": "Seq(Bool)",
+                                              "kind": "OperEx",
+                                              "oper": "TUPLE",
+                                              "args": [
+                                                {
+                                                  "type": "Bool",
+                                                  "kind": "ValEx",
+                                                  "value": {
+                                                    "kind": "TlaBool",
+                                                    "value": true
+                                                  }
+                                                },
+                                                {
+                                                  "type": "Bool",
+                                                  "kind": "ValEx",
+                                                  "value": {
+                                                    "kind": "TlaBool",
+                                                    "value": false
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "Seq(Bool)",
+                                          "kind": "NameEx",
+                                          "name": "terminalArg14"
+                                        },
+                                        {
+                                          "type": "Set(Seq(Bool))",
+                                          "kind": "OperEx",
+                                          "oper": "SET_ENUM",
+                                          "args": [
+                                            {
+                                              "type": "Seq(Bool)",
+                                              "kind": "OperEx",
+                                              "oper": "TUPLE",
+                                              "args": [
+                                                {
+                                                  "type": "Bool",
+                                                  "kind": "ValEx",
+                                                  "value": {
+                                                    "kind": "TlaBool",
+                                                    "value": true
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "Seq(Bool)",
+                                              "kind": "OperEx",
+                                              "oper": "TUPLE",
+                                              "args": [
+                                                {
+                                                  "type": "Bool",
+                                                  "kind": "ValEx",
+                                                  "value": {
+                                                    "kind": "TlaBool",
+                                                    "value": false
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "decls": [
+                                      {
+                                        "type": "(() => { field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool })",
+                                        "kind": "TlaOperDecl",
+                                        "name": "LocalOp10",
+                                        "formalParams": [],
+                                        "isRecursive": false,
+                                        "body": {
+                                          "type": "{ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool }",
+                                          "kind": "OperEx",
+                                          "oper": "Sequences!Head",
+                                          "args": [
+                                            {
+                                              "type": "Seq({ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool })",
+                                              "kind": "OperEx",
+                                              "oper": "Sequences!SubSeq",
+                                              "args": [
+                                                {
+                                                  "type": "Seq({ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool })",
+                                                  "kind": "LetInEx",
+                                                  "body": {
+                                                    "type": "Seq({ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool })",
+                                                    "kind": "OperEx",
+                                                    "oper": "CASE",
+                                                    "args": [
+                                                      {
+                                                        "type": "Bool",
+                                                        "kind": "ValEx",
+                                                        "value": {
+                                                          "kind": "TlaBool",
+                                                          "value": false
+                                                        }
+                                                      },
+                                                      {
+                                                        "type": "Seq({ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool })",
+                                                        "kind": "OperEx",
+                                                        "oper": "TUPLE",
+                                                        "args": [
+                                                          {
+                                                            "type": "{ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool }",
+                                                            "kind": "OperEx",
+                                                            "oper": "RECORD",
+                                                            "args": [
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field6"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "{ field7: Set(MODEL) }",
+                                                                "kind": "OperEx",
+                                                                "oper": "RECORD",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Str",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaStr",
+                                                                      "value": "field7"
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "Set(MODEL)",
+                                                                    "kind": "OperEx",
+                                                                    "oper": "SET_ENUM",
+                                                                    "args": [
+                                                                      {
+                                                                        "type": "MODEL",
+                                                                        "kind": "ValEx",
+                                                                        "value": {
+                                                                          "kind": "TlaStr",
+                                                                          "value": "value1_OF_MODEL"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field8"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "<<Set(Str), Bool>>",
+                                                                "kind": "OperEx",
+                                                                "oper": "TUPLE",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Set(Str)",
+                                                                    "kind": "OperEx",
+                                                                    "oper": "SET_ENUM",
+                                                                    "args": [
+                                                                      {
+                                                                        "type": "Str",
+                                                                        "kind": "ValEx",
+                                                                        "value": {
+                                                                          "kind": "TlaStr",
+                                                                          "value": "1"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  {
+                                                                    "type": "Bool",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaBool",
+                                                                      "value": true
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field9"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "Bool",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaBool",
+                                                                  "value": true
+                                                                }
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "type": "{ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool }",
+                                                            "kind": "OperEx",
+                                                            "oper": "RECORD",
+                                                            "args": [
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field6"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "{ field7: Set(MODEL) }",
+                                                                "kind": "OperEx",
+                                                                "oper": "RECORD",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Str",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaStr",
+                                                                      "value": "field7"
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "Set(MODEL)",
+                                                                    "kind": "OperEx",
+                                                                    "oper": "SET_ENUM",
+                                                                    "args": [
+                                                                      {
+                                                                        "type": "MODEL",
+                                                                        "kind": "ValEx",
+                                                                        "value": {
+                                                                          "kind": "TlaStr",
+                                                                          "value": "value2_OF_MODEL"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field8"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "<<Set(Str), Bool>>",
+                                                                "kind": "OperEx",
+                                                                "oper": "TUPLE",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Set(Str)",
+                                                                    "kind": "OperEx",
+                                                                    "oper": "SET_ENUM",
+                                                                    "args": [
+                                                                      {
+                                                                        "type": "Str",
+                                                                        "kind": "ValEx",
+                                                                        "value": {
+                                                                          "kind": "TlaStr",
+                                                                          "value": "2"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  {
+                                                                    "type": "Bool",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaBool",
+                                                                      "value": false
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field9"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "Bool",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaBool",
+                                                                  "value": false
+                                                                }
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "type": "{ field6: { field7: Set(MODEL) }, field8: <<Set(Str), Bool>>, field9: Bool }",
+                                                            "kind": "OperEx",
+                                                            "oper": "RECORD",
+                                                            "args": [
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field6"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "{ field7: Set(MODEL) }",
+                                                                "kind": "OperEx",
+                                                                "oper": "RECORD",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Str",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaStr",
+                                                                      "value": "field7"
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "Set(MODEL)",
+                                                                    "kind": "OperEx",
+                                                                    "oper": "SET_ENUM",
+                                                                    "args": [
+                                                                      {
+                                                                        "type": "MODEL",
+                                                                        "kind": "ValEx",
+                                                                        "value": {
+                                                                          "kind": "TlaStr",
+                                                                          "value": "value3_OF_MODEL"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field8"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "<<Set(Str), Bool>>",
+                                                                "kind": "OperEx",
+                                                                "oper": "TUPLE",
+                                                                "args": [
+                                                                  {
+                                                                    "type": "Set(Str)",
+                                                                    "kind": "OperEx",
+                                                                    "oper": "SET_ENUM",
+                                                                    "args": [
+                                                                      {
+                                                                        "type": "Str",
+                                                                        "kind": "ValEx",
+                                                                        "value": {
+                                                                          "kind": "TlaStr",
+                                                                          "value": "3"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  {
+                                                                    "type": "Bool",
+                                                                    "kind": "ValEx",
+                                                                    "value": {
+                                                                      "kind": "TlaBool",
+                                                                      "value": true
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "type": "Str",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaStr",
+                                                                  "value": "field9"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "Bool",
+                                                                "kind": "ValEx",
+                                                                "value": {
+                                                                  "kind": "TlaBool",
+                                                                  "value": true
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  "decls": [
+                                                    {
+                                                      "type": "((Set(Int), Seq(<<Int>>)) => MODEL)",
+                                                      "kind": "TlaOperDecl",
+                                                      "name": "LocalOp13",
+                                                      "formalParams": [
+                                                        {
+                                                          "kind": "OperParam",
+                                                          "name": "parameter11",
+                                                          "arity": 0
+                                                        },
+                                                        {
+                                                          "kind": "OperParam",
+                                                          "name": "parameter12",
+                                                          "arity": 0
+                                                        }
+                                                      ],
+                                                      "isRecursive": false,
+                                                      "body": {
+                                                        "type": "MODEL",
+                                                        "kind": "NameEx",
+                                                        "name": "var0"
+                                                      }
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "Int",
+                                                  "kind": "NameEx",
+                                                  "name": "step"
+                                                },
+                                                {
+                                                  "type": "Int",
+                                                  "kind": "ValEx",
+                                                  "value": {
+                                                    "kind": "TlaInt",
+                                                    "value": 1
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "Seq(Bool)",
+                                    "kind": "OperEx",
+                                    "oper": "TUPLE",
+                                    "args": [
+                                      {
+                                        "type": "Bool",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaBool",
+                                          "value": true
+                                        }
+                                      },
+                                      {
+                                        "type": "Bool",
+                                        "kind": "ValEx",
+                                        "value": {
+                                          "kind": "TlaBool",
+                                          "value": false
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Int",
+                                "kind": "ValEx",
+                                "value": {
+                                  "kind": "TlaInt",
+                                  "value": 1
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Int",
+                            "kind": "NameEx",
+                            "name": "step"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "{ field5: Bool }",
+                        "kind": "OperEx",
+                        "oper": "RECORD",
+                        "args": [
+                          {
+                            "type": "Str",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaStr",
+                              "value": "field5"
+                            }
+                          },
+                          {
+                            "type": "Bool",
+                            "kind": "ValEx",
+                            "value": {
+                              "kind": "TlaBool",
+                              "value": false
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Fairness",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "ValEx",
+            "value": {
+              "kind": "TlaBool",
+              "value": true
+            }
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Spec",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "AND",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Init"
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "GLOBALLY",
+                "args": [
+                  {
+                    "type": "Bool",
+                    "kind": "OperEx",
+                    "oper": "STUTTER",
+                    "args": [
+                      {
+                        "type": "Bool",
+                        "kind": "OperEx",
+                        "oper": "OPER_APP",
+                        "args": [
+                          {
+                            "type": "(() => Bool)",
+                            "kind": "NameEx",
+                            "name": "Next"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "<<MODEL, Int>>",
+                        "kind": "OperEx",
+                        "oper": "TUPLE",
+                        "args": [
+                          {
+                            "type": "MODEL",
+                            "kind": "NameEx",
+                            "name": "var0"
+                          },
+                          {
+                            "type": "Int",
+                            "kind": "NameEx",
+                            "name": "step"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Fairness"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Prop",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "ValEx",
+            "value": {
+              "kind": "TlaBool",
+              "value": true
+            }
+          }
+        },
+        {
+          "type": "(() => Bool)",
+          "kind": "TlaOperDecl",
+          "name": "Liveness",
+          "formalParams": [],
+          "isRecursive": false,
+          "body": {
+            "type": "Bool",
+            "kind": "OperEx",
+            "oper": "IMPLIES",
+            "args": [
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Fairness"
+                  }
+                ]
+              },
+              {
+                "type": "Bool",
+                "kind": "OperEx",
+                "oper": "OPER_APP",
+                "args": [
+                  {
+                    "type": "(() => Bool)",
+                    "kind": "NameEx",
+                    "name": "Prop"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
