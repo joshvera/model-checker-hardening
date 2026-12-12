@@ -8,13 +8,15 @@ docstring and pinned by `../tests/test_regressions.py`.
 
 ```
 make package spock-build
-mvn -q dependency:copy -Dartifact=com.sun.mail:mailapi:1.6.2 -DoutputDirectory=target -Dmdep.stripVersion=true
-python3 script/spock/regressions/replay.py --tlc target/tla2tools.jar:target/mailapi.jar \
+mvn -q dependency:copy-dependencies -DincludeArtifactIds=gson -DoutputDirectory=target/tlc-deps -Dmdep.stripVersion=true
+mvn -q dependency:copy -Dartifact=com.sun.mail:mailapi:1.6.2 -DoutputDirectory=target/tlc-deps -Dmdep.stripVersion=true
+python3 script/spock/regressions/replay.py \
+  --tlc target/tla2tools.jar:target/tlc-deps/gson.jar:target/tlc-deps/mailapi.jar \
   --spock-tlc target/checkers/spock-<rev>/spock_tlc.py
 ```
 
-`--tlc` is a classpath. The Maven snapshot of `tla2tools.jar` leaves out `javax.mail`, which
-`tlc2.TLC.main` loads, so it needs `mailapi.jar` beside it; a release `tla2tools.jar` does not.
+`--tlc` is a classpath. The Maven snapshot of `tla2tools.jar` leaves out `javax.mail` and Gson,
+which `tlc2.TLC` loads, so it needs both beside it; a release `tla2tools.jar` does not.
 
 The replay prints one line per case and the number that hold. `.github/workflows/spock.yml`
 runs it on every change to `script/spock`, `SPOCK_REV` or `pom.xml` (which pins TLC), and weekly.

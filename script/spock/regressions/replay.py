@@ -245,8 +245,8 @@ def load():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tlc", required=True,
-                    help="TLC classpath: tla2tools.jar, plus mailapi.jar when the JAR is the Maven "
-                         "snapshot, which leaves out the javax.mail classes tlc2.TLC.main loads")
+                    help="TLC classpath: tla2tools.jar, plus Gson and mailapi when the JAR is the "
+                         "Maven snapshot, which leaves them out")
     ap.add_argument("--spock-tlc", required=True, help="spock_tlc.py of a spock-build bundle")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     ap.add_argument("--only", default="", help="comma-separated hash prefixes")
