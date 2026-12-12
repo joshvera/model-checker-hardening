@@ -19,16 +19,16 @@ The fork adds Spock as a generic checker and nothing else:
 
 - the TLA<sup>+</sup>-to-Spock translator and campaign scripts in
   [`script/spock`](script/spock/README.md), `generic/spock.toml` and `make spock-build`;
-- three Spock-vs-TLC campaigns, [`spock-01`](docs/reports/spock-01-pbt.md) to
-  [`spock-03`](docs/reports/spock-03-pbt.md);
-- one conformance note,
-  [initial-state order](conformance/initial-state-order-error-or-violation.md);
+- four Spock-vs-TLC campaigns, [`spock-01`](docs/reports/spock-01-pbt.md) to
+  [`spock-04`](docs/reports/spock-04-pbt.md);
+- two conformance notes,
+  [initial-state order](conformance/initial-state-order-error-or-violation.md) and the Spock
+  section of [lazy function constructors](conformance/lazy-function-constructor.md);
 - one harness change, [ADR 0035](docs/decisions/0035-tlc-module-errors.md) (TLC module
   errors at exit 255 are evaluation failures).
 
-No disagreement from these campaigns has been attributed to a Spock defect. A fourth run of
-1,000,000 entries stopped early and has no report; its disagreements were triaged with the
-others. [`script/spock/regressions`](script/spock/regressions/README.md) holds
+No disagreement from these campaigns has been attributed to a Spock defect.
+[`script/spock/regressions`](script/spock/regressions/README.md) holds
 every disagreement with its cause, and CI replays each one against TLC and Spock and, for
 most causes, checks the cause too. Nothing
 in [`findings/`](findings/) came from these campaigns, and no finding has been filed

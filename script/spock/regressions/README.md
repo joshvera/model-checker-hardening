@@ -23,9 +23,8 @@ runs it on every change to `script/spock`, `SPOCK_REV` or `pom.xml` (which pins 
 
 - `spock-100k`: [spock-02](../../../docs/reports/spock-02-pbt.md).
 - `spock-500k`: [spock-03](../../../docs/reports/spock-03-pbt.md).
-- `spock-1m`: 1,000,000 entries at `SPOCK_REV` 07d728b, translator at 5642879. The run
-  stopped early and was never triaged; its cases were classified when they were committed
-  (2026-12-11).
+- `spock-1m`: the first 945,277 entries of [spock-04](../../../docs/reports/spock-04-pbt.md),
+  `SPOCK_REV` 07d728b, translator at 5642879, before the run stopped and was resumed.
 
 ## Causes
 
@@ -45,6 +44,12 @@ Where it can, a cause is something the replay checks, not a judgement typed in:
 - `infinite-value`: a translator gap found by reading the modules (`Int` or `Nat` held as a
   value); only Spock's verdict is pinned.
 - `unexplained`: a disagreement nobody has traced; only Spock's verdict is pinned.
+
+The translator changes in spock-04 (`2d0ba55` refuses `Int` as a value, `ff89c00` evaluates
+`TRUE \/ e` like TLC, `b1de116` drops fork PR 10's refusal) turned every `tlc-nowarning`,
+`tlc-next-disjunct` and `infinite-value` case into `fixed` or `refused`, and the 3 entries PR 10
+refused (810f0c40, 0af9c012, f661a1f2) back into disagreements, which are `printer-009`. The
+three causes keep their checks for later campaigns.
 
 When a change to the translator or Spock moves a case, the replay fails. Record the new
 outcome in `cases.tsv` (`--observe OUT.tsv` writes what was seen) together with the change.

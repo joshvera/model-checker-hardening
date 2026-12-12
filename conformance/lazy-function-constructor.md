@@ -64,3 +64,35 @@ TLC exits 0 and everystate 76.
 
 WarpSpec evaluates such a constructor's body where TLC does not, and fails where TLC passes;
 this is the WarpSpec defect [`warpspec-003`](../findings/warpspec/warpspec-003.md).
+
+## Spock
+
+Spock, the generic checker of joshvera's fork, builds maps eagerly by design (joshvera/spock
+RFD0004, "No lazy values"). `script/spock` translates `[x \in S |-> e]` as a map built from
+every `x`, so Spock evaluates `e` wherever the constructor occurs. Where TLC never forces the
+function, an undefined `e` stops Spock and not TLC. The difference only runs that way: Spock
+fails with `spec_eval` where TLC passes or finds a counterexample.
+
+The translator matches TLC in two places: a constructor applied at once, and one picked out
+of a tuple by `<<...>>[i]` (only the picked element is evaluated). It does not refuse other
+shapes. A refusal of every constructor with a partial body inside a tuple or record cost 13%
+of a 5,000-entry sample of agreeing entries, and it still missed bodies supplied as operator
+arguments.
+
+Observed in [spock-04](../docs/reports/spock-04-pbt.md) on `09d36bbf`, `60f8e7f3`, `8aa3c546`
+and `9582c67a`, and in spock-03 on `51d6cb83`. Spock
+`07d728b` (joshvera/spock `07d728b24dd824eed546970dc6912a8641f03ce9`), TLC 2026.12.06.053005
+(rev `ee917f6`), FuzzTLA fork `5642879`.
+
+```tla
+---- MODULE LazyRecordField ----
+EXTENDS Integers, Sequences
+VARIABLE x
+Init == x = "d"
+Next == x' = [f0 |-> "v", f1 |-> [t \in {1} |-> Head(Tail(<<1>>))]]["f0"]
+Inv == TRUE
+====
+```
+
+TLC exits 0, and Spock exits 75 with "head of an empty sequence". Writing `.f0` for `["f0"]`
+makes TLC fail as well.

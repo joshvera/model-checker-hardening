@@ -123,12 +123,14 @@ it fed an initial state that a later conjunct ruled out, so TLC passed while Spo
   `-nowarning`, under which TLC evaluates `e` in `TRUE \/ e` after all primed variables are
   assigned. Default TLC short-circuits, as the TLC stage did, and Spock is stricter than
   default TLC on these entries (fork issue #9).
-- The lazy function constructor gap (item 4) is a semantic difference only for
-  `DOMAIN [x \in S |-> e]` inside a tuple; the translator refuses that shape (fork PR 10).
-  `f23fdd20` and `a939ad02` were not reduced, so `a939ad02` stays unexplained.
+- The lazy function constructor gap (item 4) is an intended difference: Spock builds maps
+  eagerly and can fail where TLC passes
+  ([conformance note](../../conformance/lazy-function-constructor.md)). The translator refused
+  `DOMAIN [x \in S |-> e]` inside a tuple for a while (fork PR 10); spock-04 dropped that
+  refusal. Of the 3 spock-03 entries it covered, `51d6cb83` is a lazy constructor,
+  `810f0c40` is apalache-printer-009, and Spock now agrees with TLC on `5d02721c`. `a939ad02` was later traced to a lazy constructor.
 - Every one of the 44 entries is now a case in
   [`script/spock/regressions`](../../script/spock/regressions/README.md), replayed in CI
   against TLC and Spock at `SPOCK_REV`. Its `cases.tsv`, not this list, is the current count.
-- A 1,000,000-entry run at the pinned `SPOCK_REV` stopped early (a TLC worker did not start
-  within 30 s) and predates ADR 0035. Its 43 disagreements are cases too; most are not
-  explained.
+- A 1,000,000-entry run became [spock-04](spock-04-pbt.md). The 43 disagreements of its
+  first 945,277 entries are cases too.

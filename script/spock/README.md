@@ -13,8 +13,9 @@ for `generic/spock.toml`.
 | `tla2spock.py` | FuzzTLA's typed JSON IR (`{ir}`) to a `.spock` spec |
 | `spock_tlc.py` | the generic checker: translate, `spock check --json --workers 1`, TLC's exit statuses and statistics line |
 | `campaign.sh` | init a corpus with Spock vs TLC, run it, print the disagreements (TLA+ and IR) and triage them; fails on an unexpected Spock crash |
-| `shapes.py` | names a NEW disagreement after a printer defect when its module has that defect's shape in `signatures/all-defects.toml` (apalache-printer-009) |
+| `shapes.py` | names a disagreement after a printer defect when its module has that defect's shape in `signatures/all-defects.toml` (apalache-printer-009) |
 | `crashes.py` | that check: a Spock crash other than a refusal or a timeout, read from each crash's `.stacktrace` |
+| `gate.py` | fail a campaign on a NEW disagreement, or one that compared too little |
 | `run-local.sh` | build FuzzTLA and spock, then run `campaign.sh`, on a Mac or any big machine |
 | `configure.py` | the campaign's settings in a fresh corpus's `config.toml` |
 | `capture.sh`, `capture.toml` | a stand-in checker that keeps FuzzTLA's inputs, for developing the translator |
@@ -35,9 +36,11 @@ Translator gaps are fixed here. Nothing is filed on tlaplus/model-checker-harden
 Josh's say-so.
 
 GitHub Actions (`.github/workflows/spock.yml`) runs the tests and a 200-entry smoke campaign
-when a change touches this directory, `generic/spock.toml` or `SPOCK_REV`. Its disagreements
-are the `spock-campaign` artifact, and a base64 tarball between `BEGIN-TARBALL` and
-`END-TARBALL` in the Campaign step's log.
+with a fixed seed on every pull request and push to main. `gate.py` fails it on a Spock-vs-TLC
+disagreement that no finding or conformance note explains (triager label `NEW`), and when
+fewer than 180 entries agree or Spock gives fewer than 40 verdicts, so a campaign in which
+Spock refuses everything does not pass. Its disagreements are the `spock-campaign` artifact,
+and a base64 tarball between `BEGIN-TARBALL` and `END-TARBALL` in the Campaign step's log.
 
 FuzzTLA limits each checker's memory with a systemd user scope, which CI runners and macOS
 lack, so campaigns set `[workflow.generic] max_heap_mb = 0` and `spock_tlc.py` limits spock's
@@ -79,7 +82,8 @@ operator, LET and LAMBDA where it is applied and keeps TLC's semantics where Spo
   as in TLC.
   Testing membership in an enumeration that holds one (`x \in {Int, S}`) is an error, as TLC's
   comparison of a value with `Int` is; so is `S \intersect {Int, T}` for a nonempty `S`.
-  As a value TLC can hold, they are refused (exit 1, unsupported): a set element (`{Int}`),
+  As a value TLC can hold, they are refused (exit 1, unsupported): anywhere outside those
+  operators and a binder's domain, such as a CASE arm or a tuple element; a set element (`{Int}`),
   `Int \union S`,
   the element in `Int \in S`, the left side of `Int \subseteq S`, a variable's value
   (`x' = Int`), and a function over them (`[x \in Int |-> e]`) other than one applied at once.
@@ -88,9 +92,12 @@ operator, LET and LAMBDA where it is applied and keeps TLC's semantics where Spo
   more than 1,000,000 elements; `x \in SUBSET S` is tested as `x \subseteq S`, as in TLC.
   `UNION SUBSET S` is `S`, an error from 17 elements on: TLC sums the members' sizes
   (n * 2^(n-1)) against the same limit.
-- `DOMAIN [x \in S |-> e]` evaluates `e` at every `x`, as TLC does, except inside a tuple,
-  where TLC skips `e` (`<<DOMAIN [a \in {1} |-> Head(<<>>)]>>[1]` passes in TLC). That shape is
-  refused rather than copied.
+- TLC builds `[x \in S |-> e]` without evaluating `e` until something forces the function
+  (applying, comparing or fingerprinting it); Spock builds maps eagerly. A constructor applied
+  at once, or picked out of a tuple by `<<...>>[i]`, is translated to match. Elsewhere, such as
+  a constructor stored in a record or tuple that nothing forces, Spock evaluates `e` and may
+  fail where TLC passes: an intended difference
+  ([conformance note](../../conformance/lazy-function-constructor.md)).
 - `^` with base 0, 1 or -1 is computed in closed form; any other base overflows by exponent 32.
 
 What the translator can't handle exits 1 (a crash in FuzzTLA's terms) with
